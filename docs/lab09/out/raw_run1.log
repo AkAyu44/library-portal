@@ -1,0 +1,1475 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-03T13:22:48.389+05:00  INFO 26996 --- [library-portal] [  restartedMain] k.iitu.library.LibraryPortalApplication  : Starting LibraryPortalApplication using Java 25.0.2 with PID 26996 (C:\Users\kuatw\code\library-portal\target\classes started by kuatw in C:\Users\kuatw\code\library-portal)
+2026-11-03T13:22:48.395+05:00  INFO 26996 --- [library-portal] [  restartedMain] k.iitu.library.LibraryPortalApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-03T13:22:48.466+05:00  INFO 26996 --- [library-portal] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-03T13:22:48.467+05:00  INFO 26996 --- [library-portal] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-03T13:22:49.818+05:00  INFO 26996 --- [library-portal] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-03T13:22:49.919+05:00  INFO 26996 --- [library-portal] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 5 JPA repository interfaces.
+2026-11-03T13:22:50.943+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-03T13:22:50.963+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-03T13:22:50.963+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-03T13:22:51.023+05:00  INFO 26996 --- [library-portal] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2556 ms
+2026-11-03T13:22:51.462+05:00  INFO 26996 --- [library-portal] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-03T13:22:51.662+05:00  INFO 26996 --- [library-portal] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@356a63db
+2026-11-03T13:22:51.662+05:00  INFO 26996 --- [library-portal] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-03T13:22:51.685+05:00  INFO 26996 --- [library-portal] [  restartedMain] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab (PostgreSQL 16.14)
+2026-11-03T13:22:51.762+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-03T13:22:51.768+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.025s)
+2026-11-03T13:22:51.792+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-03T13:22:51.857+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-03T13:22:51.869+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create accounts"
+2026-11-03T13:22:51.907+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add status"
+2026-11-03T13:22:51.915+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create catalogue"
+2026-11-03T13:22:51.957+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - create transfer audit"
+2026-11-03T13:22:51.972+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.064s)
+2026-11-03T13:22:52.113+05:00  INFO 26996 --- [library-portal] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-03T13:22:52.203+05:00  INFO 26996 --- [library-portal] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-03T13:22:52.765+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-03T13:22:52.906+05:00  INFO 26996 --- [library-portal] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.14
+	Default catalog/schema: springlab/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-03T13:22:54.192+05:00  INFO 26996 --- [library-portal] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-03T13:22:54.251+05:00  INFO 26996 --- [library-portal] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-03T13:22:54.384+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-03T13:22:55.434+05:00  INFO 26996 --- [library-portal] [  restartedMain] kz.iitu.library.notify.HtmlNotifier      : HTML notifier initialized
+2026-11-03T13:22:55.621+05:00  INFO 26996 --- [library-portal] [  restartedMain] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-03 13:22:55 1. Constructor called
+2026-11-03T13:22:55.622+05:00  INFO 26996 --- [library-portal] [  restartedMain] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-03 13:22:55 2. @PostConstruct executed
+2026-11-03T13:22:55.968+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-03T13:22:56.810+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-11-03T13:22:56.909+05:00  INFO 26996 --- [library-portal] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-03T13:22:56.919+05:00  INFO 26996 --- [library-portal] [  restartedMain] k.iitu.library.LibraryPortalApplication  : Started LibraryPortalApplication in 9.03 seconds (process running for 9.713)
+Hibernate: 
+    select
+        count(*) 
+    from
+        author a1_0
+Hibernate: 
+    insert 
+    into
+        tag
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        tag
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        tag
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        tag
+        (name) 
+    values
+        (?)
+Hibernate: 
+    insert 
+    into
+        author
+        (country, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        author
+        (country, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        author
+        (country, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        count(*) 
+    from
+        author a1_0
+Hibernate: 
+    select
+        count(*) 
+    from
+        tag t1_0
+2026-11-03T13:22:57.190+05:00  INFO 26996 --- [library-portal] [  restartedMain] kz.iitu.library.persistence.DataSeeder   : Lab 8 seed: 3 authors, 8 books, 4 tags
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        book_tag
+        (book_id, tag_id) 
+    values
+        (?, ?)
+2026-11-03T13:22:57.206+05:00  INFO 26996 --- [library-portal] [  restartedMain] kz.iitu.library.config.ContainerReport   : Bean definitions in total: 555
+2026-11-03T13:22:57.207+05:00  INFO 26996 --- [library-portal] [  restartedMain] kz.iitu.library.config.ContainerReport   : Notifier implementations: [console, email, html, noop]
+2026-11-03T13:22:57.207+05:00  INFO 26996 --- [library-portal] [  restartedMain] kz.iitu.library.config.ContainerReport   : Type of the bookService bean: kz.iitu.library.service.BookService$$SpringCGLIB$$1
+2026-11-03T13:22:57.208+05:00  WARN 26996 --- [library-portal] [  restartedMain] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-03T13:22:57.208+05:00  WARN 26996 --- [library-portal] [  restartedMain] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-03T13:23:10.436+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-03T13:23:10.436+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-03T13:23:10.440+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2026-11-03T13:23:10.490+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.findAll() args=[]
+2026-11-03T13:23:10.493+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.findAll()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T13:23:10.550+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.findAll()
+2026-11-03T13:23:10.551+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 60 ms
+2026-11-03T13:23:10.552+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=0}, Account{id=2, owner='Bob', balance=500.00, version=0}]
+2026-11-03T13:23:10.701+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:10.702+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.714+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.715+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 12 ms
+2026-11-03T13:23:10.715+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=1000.00, version=0}
+2026-11-03T13:23:10.715+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:10.716+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.718+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.719+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:10.719+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=500.00, version=0}
+2026-11-03T13:23:10.721+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transfer(..) args=[1, 2, 100.00]
+2026-11-03T13:23:10.721+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transfer(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.734+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transfer(..)
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+2026-11-03T13:23:10.751+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transfer(..) - 30 ms
+2026-11-03T13:23:10.752+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- TransferService.transfer(..) returned=null
+2026-11-03T13:23:10.752+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:10.752+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.755+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.756+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:10.756+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=900.00, version=1}
+2026-11-03T13:23:10.756+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:10.757+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.759+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.760+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:10.761+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:10.876+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:10.877+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.880+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.881+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:10.881+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=900.00, version=1}
+2026-11-03T13:23:10.882+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:10.882+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.885+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.886+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:10.886+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:10.887+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transfer(..) args=[1, 2, 5000.00]
+2026-11-03T13:23:10.887+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transfer(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.891+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transfer(..)
+2026-11-03T13:23:10.893+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transfer(..) - 6 ms
+2026-11-03T13:23:10.893+05:00 ERROR 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transfer(..) exception=IllegalStateException message=Insufficient funds: Alice has 900.00, needs 5000.00
+2026-11-03T13:23:10.894+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:10.894+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.897+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:10.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=900.00, version=1}
+2026-11-03T13:23:10.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:10.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:10.902+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:10.903+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:10.903+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:11.066+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.067+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.069+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.070+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.070+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=900.00, version=1}
+2026-11-03T13:23:11.070+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.071+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.073+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.074+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.074+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:11.075+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferFailingAfterDebit(..) args=[1, 2, 100.00]
+2026-11-03T13:23:11.075+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferFailingAfterDebit(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+2026-11-03T13:23:11.082+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferFailingAfterDebit(..)
+2026-11-03T13:23:11.083+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferFailingAfterDebit(..) - 9 ms
+2026-11-03T13:23:11.083+05:00 ERROR 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferFailingAfterDebit(..) exception=SimulatedFailureException message=Simulated failure after the debit of Alice, before the credit of Bob
+2026-11-03T13:23:11.083+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.085+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.087+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.087+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 2 ms
+2026-11-03T13:23:11.087+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=900.00, version=1}
+2026-11-03T13:23:11.087+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.088+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.090+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.092+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:11.092+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:11.251+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.252+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.253+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.255+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.256+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=900.00, version=1}
+2026-11-03T13:23:11.256+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.257+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.259+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.260+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.260+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:11.260+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferRejectedChecked(..) args=[1, 2, 100.00]
+2026-11-03T13:23:11.260+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferRejectedChecked(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+2026-11-03T13:23:11.267+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferRejectedChecked(..)
+2026-11-03T13:23:11.269+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferRejectedChecked(..) - 8 ms
+2026-11-03T13:23:11.269+05:00 ERROR 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferRejectedChecked(..) exception=TransferRejectedException message=Transfer to Bob rejected after the debit (checked)
+2026-11-03T13:23:11.269+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.270+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.273+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.273+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.274+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=800.00, version=2}
+2026-11-03T13:23:11.274+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.274+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.276+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.277+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:11.278+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:11.429+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.430+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.433+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.434+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:11.435+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=800.00, version=2}
+2026-11-03T13:23:11.435+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.435+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.437+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.439+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:11.439+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:11.440+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferRejectedWithRollbackFor(..) args=[1, 2, 100.00]
+2026-11-03T13:23:11.440+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferRejectedWithRollbackFor(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+2026-11-03T13:23:11.447+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferRejectedWithRollbackFor(..)
+2026-11-03T13:23:11.448+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferRejectedWithRollbackFor(..) - 8 ms
+2026-11-03T13:23:11.449+05:00 ERROR 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferRejectedWithRollbackFor(..) exception=TransferRejectedException message=Transfer to Bob rejected after the debit (checked, rollbackFor)
+2026-11-03T13:23:11.449+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.449+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.451+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.452+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.453+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=800.00, version=2}
+2026-11-03T13:23:11.453+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.453+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.456+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.457+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.457+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=600.00, version=1}
+2026-11-03T13:23:11.618+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:23:11.619+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T13:23:11.621+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+2026-11-03T13:23:11.625+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 6 ms
+2026-11-03T13:23:11.626+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:23:11.626+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.findAll() args=[]
+2026-11-03T13:23:11.626+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.findAll()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T13:23:11.628+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.findAll()
+2026-11-03T13:23:11.629+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 3 ms
+2026-11-03T13:23:11.629+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=3}, Account{id=2, owner='Bob', balance=500.00, version=2}]
+2026-11-03T13:23:11.683+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.findAll() args=[]
+2026-11-03T13:23:11.683+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.findAll()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T13:23:11.685+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.findAll()
+2026-11-03T13:23:11.686+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 4 ms
+2026-11-03T13:23:11.687+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=3}, Account{id=2, owner='Bob', balance=500.00, version=2}]
+2026-11-03T13:23:11.687+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.688+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.689+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.690+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.691+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=1000.00, version=3}
+2026-11-03T13:23:11.691+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.691+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.693+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.695+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.695+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=500.00, version=2}
+Hibernate: 
+    select
+        count(ta1_0.id) 
+    from
+        transfer_audit ta1_0 
+    where
+        ta1_0.message=?
+2026-11-03T13:23:11.750+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferAuditThenFail(..) args=[1, 2, 10.00, REQUIRED, transfer 10.00 REQUIRED #179bc42b]
+2026-11-03T13:23:11.751+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferAuditThenFail(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.757+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferAuditService.recordRequired(..) args=[transfer 10.00 REQUIRED #179bc42b]
+2026-11-03T13:23:11.757+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> TransferAuditService.recordRequired(..)
+Hibernate: 
+    insert 
+    into
+        transfer_audit
+        (created_at, message, propagation) 
+    values
+        (?, ?, ?)
+2026-11-03T13:23:11.761+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- TransferAuditService.recordRequired(..)
+2026-11-03T13:23:11.761+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferAuditService.recordRequired(..) - 3 ms
+2026-11-03T13:23:11.761+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- TransferAuditService.recordRequired(..) returned=null
+2026-11-03T13:23:11.761+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferAuditThenFail(..)
+2026-11-03T13:23:11.762+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferAuditThenFail(..) - 11 ms
+2026-11-03T13:23:11.762+05:00 ERROR 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferAuditThenFail(..) exception=SimulatedFailureException message=Outer transaction fails after the audit record (REQUIRED)
+Hibernate: 
+    select
+        count(ta1_0.id) 
+    from
+        transfer_audit ta1_0 
+    where
+        ta1_0.message=?
+2026-11-03T13:23:11.764+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.766+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.768+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.768+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 2 ms
+2026-11-03T13:23:11.768+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=1000.00, version=3}
+2026-11-03T13:23:11.768+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.769+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.770+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.771+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 2 ms
+2026-11-03T13:23:11.772+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=500.00, version=2}
+2026-11-03T13:23:11.865+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.findAll() args=[]
+2026-11-03T13:23:11.865+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.findAll()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T13:23:11.868+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.findAll()
+2026-11-03T13:23:11.869+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 4 ms
+2026-11-03T13:23:11.869+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=3}, Account{id=2, owner='Bob', balance=500.00, version=2}]
+2026-11-03T13:23:11.869+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.870+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.872+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.873+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.873+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=1000.00, version=3}
+2026-11-03T13:23:11.873+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.873+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.875+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.875+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 2 ms
+2026-11-03T13:23:11.875+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=500.00, version=2}
+Hibernate: 
+    select
+        count(ta1_0.id) 
+    from
+        transfer_audit ta1_0 
+    where
+        ta1_0.message=?
+2026-11-03T13:23:11.878+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferAuditThenFail(..) args=[1, 2, 10.00, REQUIRES_NEW, transfer 10.00 REQUIRES_NEW #00e5de92]
+2026-11-03T13:23:11.879+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferAuditThenFail(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.883+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferAuditService.recordRequiresNew(..) args=[transfer 10.00 REQUIRES_NEW #00e5de92]
+2026-11-03T13:23:11.885+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> TransferAuditService.recordRequiresNew(..)
+Hibernate: 
+    insert 
+    into
+        transfer_audit
+        (created_at, message, propagation) 
+    values
+        (?, ?, ?)
+2026-11-03T13:23:11.890+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- TransferAuditService.recordRequiresNew(..)
+2026-11-03T13:23:11.892+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferAuditService.recordRequiresNew(..) - 8 ms
+2026-11-03T13:23:11.892+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- TransferAuditService.recordRequiresNew(..) returned=null
+2026-11-03T13:23:11.892+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferAuditThenFail(..)
+2026-11-03T13:23:11.893+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferAuditThenFail(..) - 14 ms
+2026-11-03T13:23:11.893+05:00 ERROR 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferAuditThenFail(..) exception=SimulatedFailureException message=Outer transaction fails after the audit record (REQUIRES_NEW)
+Hibernate: 
+    select
+        count(ta1_0.id) 
+    from
+        transfer_audit ta1_0 
+    where
+        ta1_0.message=?
+2026-11-03T13:23:11.896+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[1]
+2026-11-03T13:23:11.897+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 3 ms
+2026-11-03T13:23:11.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=1, owner='Alice', balance=1000.00, version=3}
+2026-11-03T13:23:11.899+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.find(..) args=[2]
+2026-11-03T13:23:11.900+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.find(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:11.903+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.find(..)
+2026-11-03T13:23:11.904+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.find(..) - 4 ms
+2026-11-03T13:23:11.904+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.find(..) returned=Account{id=2, owner='Bob', balance=500.00, version=2}
+2026-11-03T13:23:12.030+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferAuditService.recordMandatory(..) args=[mandatory without a transaction]
+2026-11-03T13:23:12.031+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferAuditService.recordMandatory(..) - 0 ms
+2026-11-03T13:23:12.031+05:00 ERROR 26996 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferAuditService.recordMandatory(..) exception=IllegalTransactionStateException message=No existing transaction found for transaction marked with propagation 'mandatory'
+Hibernate: 
+    select
+        ta1_0.id,
+        ta1_0.created_at,
+        ta1_0.message,
+        ta1_0.propagation 
+    from
+        transfer_audit ta1_0 
+    order by
+        ta1_0.id desc 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        accounts
+        (balance, owner_name, status, version) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    show transaction_isolation
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts a1_0 
+    set
+        balance=(a1_0.balance+?) 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts a1_0 
+    set
+        balance=(a1_0.balance+?) 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    delete 
+    from
+        accounts 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    insert 
+    into
+        accounts
+        (balance, owner_name, status, version) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    show transaction_isolation
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts a1_0 
+    set
+        balance=(a1_0.balance+?) 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts a1_0 
+    set
+        balance=(a1_0.balance+?) 
+    where
+        a1_0.id=?
+2026-11-03T13:23:12.658+05:00  WARN 26996 --- [library-portal] [nio-8080-exec-4] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 40001
+2026-11-03T13:23:12.658+05:00  WARN 26996 --- [library-portal] [nio-8080-exec-4] org.hibernate.orm.jdbc.error             : ERROR: could not serialize access due to concurrent update
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    delete 
+    from
+        accounts 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    insert 
+    into
+        accounts
+        (balance, owner_name, status, version) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    show transaction_isolation
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts a1_0 
+    set
+        balance=(a1_0.balance+?) 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts a1_0 
+    set
+        balance=(a1_0.balance+?) 
+    where
+        a1_0.id=?
+2026-11-03T13:23:12.818+05:00  WARN 26996 --- [library-portal] [nio-8080-exec-9] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 40001
+2026-11-03T13:23:12.818+05:00  WARN 26996 --- [library-portal] [nio-8080-exec-9] org.hibernate.orm.jdbc.error             : ERROR: could not serialize access due to concurrent update
+Hibernate: 
+    select
+        a1_0.balance 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    delete 
+    from
+        accounts 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    insert 
+    into
+        accounts
+        (balance, owner_name, status, version) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    update
+        accounts 
+    set
+        balance=?,
+        owner_name=?,
+        status=?,
+        version=? 
+    where
+        id=? 
+        and version=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+Hibernate: 
+    delete 
+    from
+        accounts 
+    where
+        id=? 
+        and version=?
+2026-11-03T13:23:13.124+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.findAll() args=[]
+2026-11-03T13:23:13.125+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.findAll()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T13:23:13.127+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.findAll()
+2026-11-03T13:23:13.127+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 3 ms
+2026-11-03T13:23:13.128+05:00  INFO 26996 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=3}, Account{id=2, owner='Bob', balance=500.00, version=2}]
+2026-11-03T13:23:13.391+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.rename(..) args=[1, Alice, 0]
+2026-11-03T13:23:13.392+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.rename(..)
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    where
+        a1_0.id=?
+2026-11-03T13:23:13.397+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.rename(..)
+2026-11-03T13:23:13.398+05:00  INFO 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.rename(..) - 6 ms
+2026-11-03T13:23:13.399+05:00 ERROR 26996 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! AccountService.rename(..) exception=ObjectOptimisticLockingFailureException message=Object of class [kz.iitu.library.domain.Account] with identifier [1]: optimistic locking failed
+2026-11-03T13:23:13.428+05:00  WARN 26996 --- [library-portal] [nio-8080-exec-2] .m.m.a.ExceptionHandlerExceptionResolver : Resolved [org.springframework.orm.ObjectOptimisticLockingFailureException: Object of class [kz.iitu.library.domain.Account] with identifier [1]: optimistic locking failed]
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.1.1:run (default-cli) on project library-portal: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

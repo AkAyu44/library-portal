@@ -1,0 +1,12 @@
+{
+  "experiment": "Task C · REPEATABLE_READ on PostgreSQL",
+  "verdict": "Repeatable; the UPDATE was refused — T1 must be retried as a whole",
+  "steps": [
+    "T1 begins, PostgreSQL reports transaction_isolation = repeatable read",
+    "T1 first read: balance = 100.00",
+    "T2 (REQUIRES_NEW, own connection): balance + 50.00, COMMIT",
+    "T1 second read: balance = 100.00 — the same value: T1 still reads its snapshot",
+    "T1 updates the same row (+1.00): CannotAcquireLockException — ERROR: could not serialize access due to concurrent update",
+    "Final balance in the database: 150.00"
+  ]
+}

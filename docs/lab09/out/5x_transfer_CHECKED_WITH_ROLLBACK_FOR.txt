@@ -1,0 +1,30 @@
+TX   Creating new transaction with name [AccountService.find]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+TX   Creating new transaction with name [AccountService.find]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+CALL TransferService.transferRejectedWithRollbackFor(..) args=[1, 2, 100.00]
+TX   Creating new transaction with name [TransferService.transferRejectedWithRollbackFor]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-TransferRejectedException
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Participating in existing transaction
+SQL  update accounts set balance=?, owner_name=?, status=?, version=? where id=? and version=?
+TX   Initiating transaction rollback
+TX   Rolling back JPA transaction on EntityManager
+TX   Creating new transaction with name [AccountService.find]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+TX   Creating new transaction with name [AccountService.find]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager

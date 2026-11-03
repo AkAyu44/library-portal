@@ -1,0 +1,8 @@
+{
+  "experiment": "Task B · MANDATORY",
+  "verdict": "MANDATORY refused to run: it only joins an existing transaction and never starts one",
+  "steps": [
+    "Call recordMandatory(...) from a class that is not @Transactional",
+    "Thrown: IllegalTransactionStateException: No existing transaction found for transaction marked with propagation 'mandatory'"
+  ]
+}

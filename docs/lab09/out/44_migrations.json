@@ -1,0 +1,42 @@
+[
+  {
+    "rank": 1,
+    "version": "1",
+    "description": "create accounts",
+    "script": "V1__create_accounts.sql",
+    "checksum": -596643003,
+    "installedOn": "2026-11-03T13:22:51.850002",
+    "executionTimeMs": 23,
+    "success": true
+  },
+  {
+    "rank": 2,
+    "version": "2",
+    "description": "add status",
+    "script": "V2__add_status.sql",
+    "checksum": -1851265433,
+    "installedOn": "2026-11-03T13:22:51.89759",
+    "executionTimeMs": 3,
+    "success": true
+  },
+  {
+    "rank": 3,
+    "version": "3",
+    "description": "create catalogue",
+    "script": "V3__create_catalogue.sql",
+    "checksum": 1041118743,
+    "installedOn": "2026-11-03T13:22:51.911174",
+    "executionTimeMs": 31,
+    "success": true
+  },
+  {
+    "rank": 4,
+    "version": "4",
+    "description": "create transfer audit",
+    "script": "V4__create_transfer_audit.sql",
+    "checksum": 1344406587,
+    "installedOn": "2026-11-03T13:22:51.951477",
+    "executionTimeMs": 7,
+    "success": true
+  }
+]

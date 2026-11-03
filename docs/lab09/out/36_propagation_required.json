@@ -1,0 +1,10 @@
+{
+  "experiment": "Task B · REQUIRED",
+  "verdict": "Audit row ROLLED BACK together with the transfer — REQUIRED joined the outer transaction",
+  "steps": [
+    "Before: {Alice=1000.00, Bob=500.00}, audit rows with this marker: 0",
+    "Outer @Transactional(REQUIRED): transfer 10.00, then the inner audit with REQUIRED, marker \"transfer 10.00 REQUIRED #179bc42b\"",
+    "The outer method threw after the inner one returned: Outer transaction fails after the audit record (REQUIRED) -> rollback",
+    "After: {Alice=1000.00, Bob=500.00}, audit rows with this marker: 0"
+  ]
+}

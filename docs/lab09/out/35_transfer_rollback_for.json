@@ -1,0 +1,10 @@
+{
+  "experiment": "Task A · CHECKED_WITH_ROLLBACK_FOR",
+  "verdict": "ROLLED BACK — neither balance changed (TransferRejectedException)",
+  "steps": [
+    "Before: {Alice=800.00, Bob=600.00}",
+    "Call: CHECKED_WITH_ROLLBACK_FOR — Checked exception after the debit, rollbackFor = TransferRejectedException, amount 100.00",
+    "Thrown: TransferRejectedException: Transfer to Bob rejected after the debit (checked, rollbackFor)",
+    "After (read in a new transaction): {Alice=800.00, Bob=600.00}"
+  ]
+}

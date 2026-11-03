@@ -1,0 +1,10 @@
+{
+  "experiment": "Task A · FAIL_AFTER_DEBIT",
+  "verdict": "ROLLED BACK — neither balance changed (SimulatedFailureException)",
+  "steps": [
+    "Before: {Alice=900.00, Bob=600.00}",
+    "Call: FAIL_AFTER_DEBIT — RuntimeException after the debit, before the credit, amount 100.00",
+    "Thrown: SimulatedFailureException: Simulated failure after the debit of Alice, before the credit of Bob",
+    "After (read in a new transaction): {Alice=900.00, Bob=600.00}"
+  ]
+}

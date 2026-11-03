@@ -4,7 +4,7 @@ spring:
       on-profile: prod
 
   # Lab 8: production never creates or drops tables; the schema must already match the entities
-  # (in a real project it is created by migrations — Flyway/Liquibase)
+  # Lab 9: since this lab it is created by the Flyway migrations, as in every profile
   jpa:
     hibernate:
       ddl-auto: validate

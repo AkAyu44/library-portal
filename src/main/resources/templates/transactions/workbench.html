@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transactions workbench</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('transactions', '/transactions')}"></div>
+
+<main class="page">
+    <p class="eyebrow"><span>Lab 9 ·</span> <span class="nowrap">Transactions &amp; Flyway</span></p>
+    <h1>Transactions workbench</h1>
+    <p class="muted wb-intro">Every task of laboratory work 9 behind a button. Each run is a real transaction
+        against PostgreSQL; the result shows what happened step by step and what was actually committed.
+        The raw JSON of the same experiments is under <a th:href="@{/swagger-ui.html}">Swagger UI → Lab 9</a>.</p>
+
+    <!-- the result of the last POST, carried over the redirect as a flash attribute -->
+    <section th:if="${report}" class="wb-result" th:classappend="'wb-' + ${tone}" aria-live="polite">
+        <p class="wb-result-kicker" th:text="${report.experiment}">Task A · NORMAL</p>
+        <p class="wb-verdict" th:text="${report.verdict}">COMMITTED</p>
+        <ol class="timeline" th:if="${!report.steps.isEmpty()}">
+            <li th:each="s : ${report.steps}" th:text="${s}">step</li>
+        </ol>
+    </section>
+
+    <div class="wb-grid">
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Accounts</h2>
+                <form th:action="@{/transactions/reset}" method="post">
+                    <button type="submit" class="btn-ghost">Reset balances</button>
+                </form>
+            </div>
+            <div class="table-wrap">
+                <table class="wb-table">
+                    <tr><th>#</th><th>Owner</th><th class="num">Balance</th><th>Status</th><th class="num">@Version</th></tr>
+                    <tr th:each="a : ${accounts}">
+                        <td th:text="${a.id}">1</td>
+                        <td>
+                            <!-- Task D in a form: the version travels in a hidden field and comes back on submit -->
+                            <form class="rename" th:action="@{/transactions/accounts/{id}/rename(id=${a.id})}" method="post">
+                                <input type="text" name="ownerName" th:value="${a.ownerName}" maxlength="120"
+                                       aria-label="Owner name" required>
+                                <input type="hidden" name="version" th:value="${a.version}">
+                                <button type="submit" class="btn-small" title="Save with the version shown in this row">Save</button>
+                            </form>
+                        </td>
+                        <td class="num money" th:text="${#numbers.formatDecimal(a.balance, 1, 'COMMA', 2, 'POINT')}">1,000.00</td>
+                        <td><span class="pill" th:text="${a.status}">ACTIVE</span></td>
+                        <td class="num"><code th:text="${a.version}">0</code></td>
+                    </tr>
+                </table>
+            </div>
+            <p class="hint">Open this page in two tabs and rename the same account in both: the second save carries
+                an old version and is refused instead of overwriting the first.</p>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task A</span>Transfer &amp; rollback</h2></div>
+            <form class="wb-form" th:action="@{/transactions/transfer}" method="post">
+                <label>From
+                    <select name="from">
+                        <option th:each="a, it : ${accounts}" th:value="${a.id}" th:text="${a.ownerName}"
+                                th:selected="${it.index == 0}">Alice</option>
+                    </select>
+                </label>
+                <label>To
+                    <select name="to">
+                        <option th:each="a, it : ${accounts}" th:value="${a.id}" th:text="${a.ownerName}"
+                                th:selected="${it.index == 1}">Bob</option>
+                    </select>
+                </label>
+                <label>Amount
+                    <input type="number" name="amount" value="100.00" min="0.01" step="0.01" required>
+                </label>
+                <fieldset class="modes">
+                    <legend>Test case</legend>
+                    <label th:each="m, it : ${modes}" class="mode">
+                        <input type="radio" name="mode" th:value="${m}" th:checked="${it.first}">
+                        <span><strong th:text="${m}">NORMAL</strong><br>
+                            <span class="muted" th:text="${m.description}">description</span></span>
+                    </label>
+                </fieldset>
+                <button type="submit">Run transfer</button>
+            </form>
+            <p class="hint">Try 5000.00 for the insufficient-funds case.</p>
+        </section>
+    </div>
+
+    <div class="wb-grid wb-grid-3">
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task B</span>Propagation</h2></div>
+            <p class="muted">The outer method transfers 10.00, calls the audit bean, then throws. Is the audit row still there?</p>
+            <div class="btn-col">
+                <form th:action="@{/transactions/propagation}" method="post">
+                    <input type="hidden" name="inner" value="REQUIRED">
+                    <button type="submit">Inner REQUIRED</button>
+                </form>
+                <form th:action="@{/transactions/propagation}" method="post">
+                    <input type="hidden" name="inner" value="REQUIRES_NEW">
+                    <button type="submit">Inner REQUIRES_NEW</button>
+                </form>
+                <form th:action="@{/transactions/mandatory}" method="post">
+                    <button type="submit" class="btn-ghost">MANDATORY without a transaction</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task C</span>Isolation</h2></div>
+            <p class="muted">T1 reads, T2 commits +50.00 on its own connection, T1 reads again and updates the row.</p>
+            <div class="btn-col">
+                <form th:each="l : ${ {'READ_COMMITTED', 'REPEATABLE_READ', 'SERIALIZABLE'} }"
+                      th:action="@{/transactions/isolation}" method="post">
+                    <input type="hidden" name="level" th:value="${l}">
+                    <button type="submit" th:text="${l}">READ_COMMITTED</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task D</span>Optimistic locking</h2></div>
+            <p class="muted">Two persistence contexts load the same row; the first commits, the stale second one flushes.</p>
+            <div class="btn-col">
+                <form th:action="@{/transactions/optimistic-lock}" method="post">
+                    <button type="submit">Run the conflict</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="wb-grid">
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task E</span>flyway_schema_history</h2></div>
+            <div class="table-wrap">
+                <table class="wb-table">
+                    <tr><th>Rank</th><th>Version</th><th>Description</th><th class="num">Checksum</th><th>Installed</th><th class="num">ms</th><th>OK</th></tr>
+                    <tr th:each="m : ${migrations}">
+                        <td th:text="${m.rank}">1</td>
+                        <td><code th:text="${m.version} ? 'V' + ${m.version} : '—'">V1</code></td>
+                        <td th:text="${m.description}">create accounts</td>
+                        <td class="num"><code th:text="${m.checksum}">123</code></td>
+                        <td th:text="${#temporals.format(m.installedOn, 'yyyy-MM-dd HH:mm:ss')}">2026-11-03</td>
+                        <td class="num" th:text="${m.executionTimeMs}">5</td>
+                        <td th:text="${m.success} ? '✓' : '✗'">✓</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head"><h2>Audit rows <span class="muted">(last 10)</span></h2></div>
+            <p th:if="${audits.isEmpty()}" class="muted">No audit rows yet — run the propagation experiment.</p>
+            <div class="table-wrap" th:unless="${audits.isEmpty()}">
+                <table class="wb-table">
+                    <tr><th>#</th><th>Message</th><th>Propagation</th></tr>
+                    <tr th:each="a : ${audits}">
+                        <td th:text="${a.id}">1</td>
+                        <td th:text="${a.message}">transfer</td>
+                        <td><span class="pill" th:text="${a.propagation}">REQUIRES_NEW</span></td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

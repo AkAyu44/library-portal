@@ -1,0 +1,43 @@
+TX   Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+TX   Participating in existing transaction
+SQL  insert into accounts (balance, owner_name, status, version) values (?, ?, ?, ?)
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+TX   Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Suspending current transaction, creating new transaction with name [null]
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+SQL  update accounts set balance=?, owner_name=?, status=?, version=? where id=? and version=?
+TX   Participating in existing transaction
+SQL  update accounts set balance=?, owner_name=?, status=?, version=? where id=? and version=?
+TX   Participating transaction failed - marking existing transaction as rollback-only
+TX   Setting JPA transaction on EntityManager rollback-only
+TX   Transactional code has requested rollback
+TX   Initiating transaction rollback
+TX   Rolling back JPA transaction on EntityManager
+TX   Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+TX   Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+SQL  update accounts set balance=?, owner_name=?, status=?, version=? where id=? and version=?
+TX   Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+TX   Creating new transaction with name [null]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+TX   Participating in existing transaction
+SQL  select a1_0.id, a1_0.balance, a1_0.owner_name, a1_0.status, a1_0.version from accounts a1_0 where a1_0.id=?
+TX   Initiating transaction commit
+TX   Committing JPA transaction on EntityManager
+SQL  delete from accounts where id=? and version=?

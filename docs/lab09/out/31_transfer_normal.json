@@ -1,0 +1,10 @@
+{
+  "experiment": "Task A · NORMAL",
+  "verdict": "COMMITTED — both balances changed, the total 1500.00 is unchanged",
+  "steps": [
+    "Before: {Alice=1000.00, Bob=500.00}",
+    "Call: NORMAL — Plain @Transactional transfer, amount 100.00",
+    "The method returned normally: the proxy committed the transaction",
+    "After (read in a new transaction): {Alice=900.00, Bob=600.00}"
+  ]
+}

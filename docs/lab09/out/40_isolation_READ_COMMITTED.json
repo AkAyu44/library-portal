@@ -1,0 +1,12 @@
+{
+  "experiment": "Task C · READ_COMMITTED on PostgreSQL",
+  "verdict": "Non-repeatable read; the UPDATE was accepted",
+  "steps": [
+    "T1 begins, PostgreSQL reports transaction_isolation = read committed",
+    "T1 first read: balance = 100.00",
+    "T2 (REQUIRES_NEW, own connection): balance + 50.00, COMMIT",
+    "T1 second read: balance = 150.00 — a different value: non-repeatable read",
+    "T1 updates the same row (+1.00): accepted, works on the committed value",
+    "Final balance in the database: 151.00"
+  ]
+}

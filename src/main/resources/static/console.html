@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Library Portal API console: run the endpoints of laboratory works 1–9 with editable parameters.">
+    <title>API console · Library Portal</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="./">Library Portal</a>
+    <a href="books">Catalogue</a>
+    <a href="books/new">New book</a>
+    <a href="transactions">Transactions</a>
+    <a class="current" href="console.html">API console</a>
+</header>
+
+<main class="page">
+    <p class="eyebrow"><span>Labs 1–9 ·</span> <span class="nowrap">API console</span></p>
+    <h1>API console</h1>
+    <p class="muted wb-intro">The same endpoints as the start page, but with the parameters in fields, any HTTP method
+        (POST, PUT and DELETE included), the status code, the time and a readable response.
+        A static page (Lab 5) that calls the API with <code>fetch</code>; the direct links stay on the
+        <a href="./">start page</a>.</p>
+
+    <div class="console">
+        <nav class="panel console-nav" aria-label="Endpoints">
+            <input type="search" id="filter" placeholder="Filter: lab 9, isolation, POST…" aria-label="Filter endpoints">
+            <div id="list"></div>
+        </nav>
+
+        <section class="panel console-main" aria-live="polite">
+            <div id="editor"><p class="muted">Choose an endpoint on the left.</p></div>
+            <div id="output" class="console-out"></div>
+        </section>
+    </div>
+</main>
+
+<script src="js/console.js"></script>
+</body>
+</html>

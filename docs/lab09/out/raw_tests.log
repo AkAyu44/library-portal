@@ -1,0 +1,739 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< kz.iitu:library-portal >-----------------------
+[INFO] Building library-portal 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ library-portal ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 18 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ library-portal ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ library-portal ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ library-portal ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ library-portal ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running kz.iitu.library.DevProfileTests
+13:32:31.267 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [kz.iitu.library.DevProfileTests]: DevProfileTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:32:31.438 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.DevProfileTests
+13:32:31.539 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [kz.iitu.library.DevProfileTests]: DevProfileTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:32:31.542 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.DevProfileTests
+13:32:31.627 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-03T13:32:31.982+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.DevProfileTests          : Starting DevProfileTests using Java 25.0.2 with PID 2220 (started by kuatw in C:\Users\kuatw\code\library-portal)
+2026-11-03T13:32:31.983+05:00 DEBUG 2220 --- [library-portal] [           main] kz.iitu.library.DevProfileTests          : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-03T13:32:31.984+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.DevProfileTests          : The following 1 profile is active: "dev"
+2026-11-03T13:32:33.382+05:00  INFO 2220 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-03T13:32:33.485+05:00  INFO 2220 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 90 ms. Found 5 JPA repository interfaces.
+2026-11-03T13:32:34.505+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-03T13:32:34.705+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@465d1345
+2026-11-03T13:32:34.707+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-03T13:32:34.733+05:00  INFO 2220 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab_test (PostgreSQL 16.14)
+2026-11-03T13:32:34.814+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-03T13:32:34.816+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped pre-schema database level objects (execution time 00:00.001s)
+2026-11-03T13:32:34.895+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.076s)
+2026-11-03T13:32:34.906+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.010s)
+2026-11-03T13:32:34.907+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped post-schema database level objects (execution time 00:00.000s)
+2026-11-03T13:32:34.924+05:00  INFO 2220 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab_test (PostgreSQL 16.14)
+2026-11-03T13:32:34.964+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-03T13:32:34.968+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.026s)
+2026-11-03T13:32:34.981+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-03T13:32:35.102+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-03T13:32:35.111+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create accounts"
+2026-11-03T13:32:35.145+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add status"
+2026-11-03T13:32:35.161+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create catalogue"
+2026-11-03T13:32:35.198+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - create transfer audit"
+2026-11-03T13:32:35.209+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - index accounts owner name"
+2026-11-03T13:32:35.221+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.061s)
+2026-11-03T13:32:35.375+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-03T13:32:35.430+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-03T13:32:35.893+05:00  INFO 2220 --- [library-portal] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-03T13:32:35.999+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab_test]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.14
+	Default catalog/schema: springlab_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-03T13:32:37.024+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-03T13:32:37.079+05:00  INFO 2220 --- [library-portal] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-03T13:32:37.212+05:00  INFO 2220 --- [library-portal] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-03T13:32:38.153+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.HtmlNotifier      : HTML notifier initialized
+2026-11-03T13:32:38.333+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-03 13:32:38 1. Constructor called
+2026-11-03T13:32:38.335+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-03 13:32:38 2. @PostConstruct executed
+2026-11-03T13:32:38.711+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-03T13:32:40.189+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-03T13:32:40.190+05:00  INFO 2220 --- [library-portal] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-03T13:32:40.197+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-11-03T13:32:40.207+05:00  INFO 2220 --- [library-portal] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 17 ms
+2026-11-03T13:32:40.307+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.DevProfileTests          : Started DevProfileTests in 8.694 seconds (process running for 10.101)
+2026-11-03T13:32:40.378+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Bean definitions in total: 553
+2026-11-03T13:32:40.378+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Notifier implementations: [console, email, html, noop]
+2026-11-03T13:32:40.378+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Type of the bookService bean: kz.iitu.library.service.BookService$$SpringCGLIB$$1
+2026-11-03T13:32:40.541+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.persistence.DataSeeder   : Lab 8 seed: 3 authors, 8 books, 4 tags
+2026-11-03T13:32:40.558+05:00  WARN 2220 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-03T13:32:40.558+05:00  WARN 2220 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\kuatw\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.00 s -- in kz.iitu.library.DevProfileTests
+[INFO] Running kz.iitu.library.Lab7RestApiTests
+2026-11-03T13:32:41.055+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.Lab7RestApiTests]: Lab7RestApiTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:41.059+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.Lab7RestApiTests
+2026-11-03T13:32:41.061+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.Lab7RestApiTests]: Lab7RestApiTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:41.063+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.Lab7RestApiTests
+2026-11-03T13:32:41.072+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-03T13:32:41.103+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.Lab7RestApiTests         : Starting Lab7RestApiTests using Java 25.0.2 with PID 2220 (started by kuatw in C:\Users\kuatw\code\library-portal)
+2026-11-03T13:32:41.104+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.Lab7RestApiTests         : No active profile set, falling back to 1 default profile: "default"
+2026-11-03T13:32:41.497+05:00  INFO 2220 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-03T13:32:41.517+05:00  INFO 2220 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 18 ms. Found 5 JPA repository interfaces.
+2026-11-03T13:32:41.664+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-03T13:32:41.705+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@35653d6f
+2026-11-03T13:32:41.706+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-03T13:32:41.707+05:00  INFO 2220 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab_test (PostgreSQL 16.14)
+2026-11-03T13:32:41.741+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped pre-schema database level objects (execution time 00:00.000s)
+2026-11-03T13:32:41.810+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.067s)
+2026-11-03T13:32:41.821+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.011s)
+2026-11-03T13:32:41.822+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped post-schema database level objects (execution time 00:00.000s)
+2026-11-03T13:32:41.849+05:00  INFO 2220 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab_test (PostgreSQL 16.14)
+2026-11-03T13:32:41.864+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-03T13:32:41.866+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.008s)
+2026-11-03T13:32:41.872+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-03T13:32:41.892+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-03T13:32:41.896+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create accounts"
+2026-11-03T13:32:41.915+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add status"
+2026-11-03T13:32:41.923+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create catalogue"
+2026-11-03T13:32:41.948+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - create transfer audit"
+2026-11-03T13:32:41.959+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - index accounts owner name"
+2026-11-03T13:32:41.964+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.041s)
+2026-11-03T13:32:41.996+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-03T13:32:42.025+05:00  INFO 2220 --- [library-portal] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-03T13:32:42.044+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab_test]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.14
+	Default catalog/schema: springlab_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-03T13:32:42.129+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-03T13:32:42.146+05:00  INFO 2220 --- [library-portal] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-03T13:32:42.262+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.HtmlNotifier      : HTML notifier initialized
+2026-11-03T13:32:42.338+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-03 13:32:42 1. Constructor called
+2026-11-03T13:32:42.338+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-03 13:32:42 2. @PostConstruct executed
+2026-11-03T13:32:42.462+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-03T13:32:42.724+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-03T13:32:42.724+05:00  INFO 2220 --- [library-portal] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-03T13:32:42.724+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-11-03T13:32:42.727+05:00  INFO 2220 --- [library-portal] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-11-03T13:32:42.741+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.Lab7RestApiTests         : Started Lab7RestApiTests in 1.67 seconds (process running for 12.534)
+2026-11-03T13:32:42.742+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Bean definitions in total: 553
+2026-11-03T13:32:42.742+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Notifier implementations: [console, email, html, noop]
+2026-11-03T13:32:42.742+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Type of the bookService bean: kz.iitu.library.service.BookService$$SpringCGLIB$$1
+2026-11-03T13:32:42.775+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.persistence.DataSeeder   : Lab 8 seed: 3 authors, 8 books, 4 tags
+2026-11-03T13:32:42.782+05:00  WARN 2220 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-03T13:32:42.782+05:00  WARN 2220 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-03T13:32:42.847+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Lab7 book 1, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:42.848+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Lab7 book 1, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:42.849+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:42.929+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Lab7 book 1
+2026-11-03T13:32:42.929+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:42.930+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 81 ms
+2026-11-03T13:32:42.931+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=9, title='Lab7 book 1', genre=SCIENCE, year=2024}
+2026-11-03T13:32:42.932+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:42.974+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [9]
+2026-11-03T13:32:42.974+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[9]
+2026-11-03T13:32:42.974+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.delete(..)
+2026-11-03T13:32:42.975+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[9]
+2026-11-03T13:32:42.976+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-03T13:32:42.976+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-03T13:32:42.976+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:42.976+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:42.998+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.delete(..)
+2026-11-03T13:32:43.013+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 38 ms
+2026-11-03T13:32:43.014+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=true
+2026-11-03T13:32:43.014+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+2026-11-03T13:32:43.019+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [9]
+2026-11-03T13:32:43.019+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[9]
+2026-11-03T13:32:43.020+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.delete(..)
+2026-11-03T13:32:43.020+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[9]
+2026-11-03T13:32:43.020+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-03T13:32:43.020+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-03T13:32:43.020+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:43.020+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:43.021+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.delete(..)
+2026-11-03T13:32:43.022+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 2 ms
+2026-11-03T13:32:43.022+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=false
+2026-11-03T13:32:43.022+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+2026-11-03T13:32:43.067+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Lab7 book 2, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:43.067+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Lab7 book 2, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:43.068+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:43.076+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Lab7 book 2
+2026-11-03T13:32:43.077+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:43.080+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 12 ms
+2026-11-03T13:32:43.080+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=10, title='Lab7 book 2', genre=SCIENCE, year=2024}
+2026-11-03T13:32:43.080+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:43.083+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=LAB7 BOOK 2, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:43.083+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=LAB7 BOOK 2, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:43.083+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:43.086+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:43.087+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 4 ms
+2026-11-03T13:32:43.089+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.create(..) exception=DuplicateTitleException message=A book «LAB7 BOOK 2» by Lab Seven is already in the catalogue
+2026-11-03T13:32:43.089+05:00  WARN 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE failure: A book «LAB7 BOOK 2» by Lab Seven is already in the catalogue
+2026-11-03T13:32:43.120+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Effective Java, author=Joshua Bloch, year=2018, genre=PROGRAMMING, available=true, publishedOn=2018-01-06, tags=[]]]
+2026-11-03T13:32:43.121+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Effective Java, author=Joshua Bloch, year=2018, genre=PROGRAMMING, available=true, publishedOn=2018-01-06, tags=[]]]
+2026-11-03T13:32:43.121+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:43.123+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:43.124+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 3 ms
+2026-11-03T13:32:43.124+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.create(..) exception=DuplicateTitleException message=A book «Effective Java» by Joshua Bloch is already in the catalogue
+2026-11-03T13:32:43.124+05:00  WARN 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE failure: A book «Effective Java» by Joshua Bloch is already in the catalogue
+2026-11-03T13:32:43.472+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Lab7 book 3, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:43.472+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Lab7 book 3, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:43.473+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:43.480+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Lab7 book 3
+2026-11-03T13:32:43.480+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:43.481+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 9 ms
+2026-11-03T13:32:43.482+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=11, title='Lab7 book 3', genre=SCIENCE, year=2024}
+2026-11-03T13:32:43.482+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:43.489+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.findById(..) args=[11]
+2026-11-03T13:32:43.490+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.findById(..)
+2026-11-03T13:32:43.508+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.findById(..)
+2026-11-03T13:32:43.509+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.findById(..) - 19 ms
+2026-11-03T13:32:43.510+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.findById(..) returned=Book{id=11, title='Lab7 book 3', genre=SCIENCE, year=2024}
+2026-11-03T13:32:43.611+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Lab7 book 4, author=Lab Seven, year=2024, genre=SCIENCE, available=false, publishedOn=null, tags=[]]]
+2026-11-03T13:32:43.611+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Lab7 book 4, author=Lab Seven, year=2024, genre=SCIENCE, available=false, publishedOn=null, tags=[]]]
+2026-11-03T13:32:43.612+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:43.617+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Lab7 book 4
+2026-11-03T13:32:43.618+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:43.619+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 7 ms
+2026-11-03T13:32:43.619+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=12, title='Lab7 book 4', genre=SCIENCE, year=2024}
+2026-11-03T13:32:43.619+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:44.461+05:00  INFO 2220 --- [library-portal] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 833 ms
+2026-11-03T13:32:44.525+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.findById(..) args=[999]
+2026-11-03T13:32:44.526+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.findById(..)
+2026-11-03T13:32:44.528+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.findById(..)
+2026-11-03T13:32:44.529+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.findById(..) - 3 ms
+2026-11-03T13:32:44.529+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.findById(..) exception=BookNotFoundException message=Book with id 999 does not exist
+2026-11-03T13:32:44.536+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.findById(..) args=[1]
+2026-11-03T13:32:44.537+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.findById(..)
+2026-11-03T13:32:44.540+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.findById(..)
+2026-11-03T13:32:44.540+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.findById(..) - 3 ms
+2026-11-03T13:32:44.540+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.findById(..) returned=Book{id=1, title='Effective Java', genre=PROGRAMMING, year=2018}
+2026-11-03T13:32:44.550+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Lab7 book 5, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.550+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Lab7 book 5, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.551+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:44.556+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Lab7 book 5
+2026-11-03T13:32:44.556+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:44.557+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 6 ms
+2026-11-03T13:32:44.557+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=13, title='Lab7 book 5', genre=SCIENCE, year=2024}
+2026-11-03T13:32:44.557+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:44.559+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.findById(..) args=[13]
+2026-11-03T13:32:44.560+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.findById(..)
+2026-11-03T13:32:44.562+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.findById(..)
+2026-11-03T13:32:44.563+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.findById(..) - 3 ms
+2026-11-03T13:32:44.563+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.findById(..) returned=Book{id=13, title='Lab7 book 5', genre=SCIENCE, year=2024}
+2026-11-03T13:32:44.572+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_UPDATE [13, BookCommand[title=Lab7 book 6, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.572+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.update(..) args=[13, BookCommand[title=Lab7 book 6, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.572+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.update(..)
+2026-11-03T13:32:44.580+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[13]
+2026-11-03T13:32:44.580+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-03T13:32:44.580+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-03T13:32:44.580+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:44.580+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:44.581+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.update(..)
+2026-11-03T13:32:44.588+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.update(..) - 16 ms
+2026-11-03T13:32:44.589+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.update(..) returned=Book{id=13, title='Lab7 book 6', genre=SCIENCE, year=2024}
+2026-11-03T13:32:44.589+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_UPDATE success
+2026-11-03T13:32:44.592+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Lab7 book 7, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.592+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Lab7 book 7, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.593+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:44.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Lab7 book 7
+2026-11-03T13:32:44.597+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:44.598+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 6 ms
+2026-11-03T13:32:44.599+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=14, title='Lab7 book 7', genre=SCIENCE, year=2024}
+2026-11-03T13:32:44.599+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:44.601+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_UPDATE [13, BookCommand[title=Lab7 book 7, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.601+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.update(..) args=[13, BookCommand[title=Lab7 book 7, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.601+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.update(..)
+2026-11-03T13:32:44.605+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.update(..)
+2026-11-03T13:32:44.606+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.update(..) - 4 ms
+2026-11-03T13:32:44.606+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.update(..) exception=DuplicateTitleException message=A book «Lab7 book 7» by Lab Seven is already in the catalogue
+2026-11-03T13:32:44.606+05:00  WARN 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_UPDATE failure: A book «Lab7 book 7» by Lab Seven is already in the catalogue
+2026-11-03T13:32:44.608+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_UPDATE [999, BookCommand[title=Lab7 book 8, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.609+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.update(..) args=[999, BookCommand[title=Lab7 book 8, author=Lab Seven, year=2024, genre=SCIENCE, available=true, publishedOn=2024-05-01, tags=[]]]
+2026-11-03T13:32:44.609+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.update(..)
+2026-11-03T13:32:44.610+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.update(..)
+2026-11-03T13:32:44.611+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.update(..) - 2 ms
+2026-11-03T13:32:44.611+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.update(..) exception=BookNotFoundException message=Book with id 999 does not exist
+2026-11-03T13:32:44.611+05:00  WARN 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_UPDATE failure: Book with id 999 does not exist
+2026-11-03T13:32:44.623+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, Bloch, Page request [number: 0, size 5, sort: title: ASC]]
+2026-11-03T13:32:44.623+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, Bloch, Page request [number: 0, size 5, sort: title: ASC]]
+2026-11-03T13:32:44.623+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T13:32:44.658+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T13:32:44.658+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 34 ms
+2026-11-03T13:32:44.658+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 1 containing kz.iitu.library.domain.Book instances
+2026-11-03T13:32:44.658+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.615 s -- in kz.iitu.library.Lab7RestApiTests
+[INFO] Running kz.iitu.library.Lab8RepositoryTests
+2026-11-03T13:32:44.672+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.Lab8RepositoryTests]: Lab8RepositoryTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:44.677+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.Lab8RepositoryTests
+2026-11-03T13:32:44.678+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.Lab8RepositoryTests]: Lab8RepositoryTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:44.679+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.Lab8RepositoryTests
+2026-11-03T13:32:44.778+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Effective Java 4th, author=Joshua Bloch, year=2026, genre=PROGRAMMING, available=true, publishedOn=null, tags=[new, java]]]
+2026-11-03T13:32:44.778+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Effective Java 4th, author=Joshua Bloch, year=2026, genre=PROGRAMMING, available=true, publishedOn=null, tags=[new, java]]]
+2026-11-03T13:32:44.779+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:44.789+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Effective Java 4th
+2026-11-03T13:32:44.791+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:44.791+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 12 ms
+2026-11-03T13:32:44.791+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=15, title='Effective Java 4th', genre=PROGRAMMING, year=2026}
+2026-11-03T13:32:44.791+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:44.862+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 1, size 3, sort: year: DESC]]
+2026-11-03T13:32:44.862+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 1, size 3, sort: year: DESC]]
+2026-11-03T13:32:44.862+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T13:32:44.885+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T13:32:44.885+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 23 ms
+2026-11-03T13:32:44.886+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 2 of 5 containing kz.iitu.library.domain.Book instances
+2026-11-03T13:32:44.886+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-03T13:32:44.964+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.archiveOlderThan(..) args=[2000]
+2026-11-03T13:32:44.965+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.archiveOlderThan(..)
+2026-11-03T13:32:44.978+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.archiveOlderThan(..)
+2026-11-03T13:32:44.978+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.archiveOlderThan(..) - 13 ms
+2026-11-03T13:32:44.978+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.archiveOlderThan(..) returned=1
+2026-11-03T13:32:45.010+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 5, sort: nosuchfield: ASC]]
+2026-11-03T13:32:45.010+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 5, sort: nosuchfield: ASC]]
+2026-11-03T13:32:45.010+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T13:32:45.015+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T13:32:45.015+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 5 ms
+2026-11-03T13:32:45.015+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.find(..) exception=PropertyReferenceException message=No property 'nosuchfield' found for type 'Book'
+2026-11-03T13:32:45.015+05:00  WARN 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST failure: No property 'nosuchfield' found for type 'Book'
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.350 s -- in kz.iitu.library.Lab8RepositoryTests
+[INFO] Running kz.iitu.library.Lab9TransactionTests
+2026-11-03T13:32:45.023+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.Lab9TransactionTests]: Lab9TransactionTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:45.024+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.Lab9TransactionTests
+2026-11-03T13:32:45.025+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.Lab9TransactionTests]: Lab9TransactionTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:45.027+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.Lab9TransactionTests
+2026-11-03T13:32:45.031+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.032+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.038+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.039+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 7 ms
+2026-11-03T13:32:45.039+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.069+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferAuditThenFail(..) args=[1, 2, 10, REQUIRED, required b4176978-fb4f-4388-b2d6-dd48602d5289]
+2026-11-03T13:32:45.070+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferAuditThenFail(..)
+2026-11-03T13:32:45.081+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferAuditService.recordRequired(..) args=[required b4176978-fb4f-4388-b2d6-dd48602d5289]
+2026-11-03T13:32:45.081+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> TransferAuditService.recordRequired(..)
+2026-11-03T13:32:45.084+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- TransferAuditService.recordRequired(..)
+2026-11-03T13:32:45.085+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferAuditService.recordRequired(..) - 3 ms
+2026-11-03T13:32:45.085+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- TransferAuditService.recordRequired(..) returned=null
+2026-11-03T13:32:45.085+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferAuditThenFail(..)
+2026-11-03T13:32:45.086+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferAuditThenFail(..) - 16 ms
+2026-11-03T13:32:45.086+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferAuditThenFail(..) exception=SimulatedFailureException message=Outer transaction fails after the audit record (REQUIRED)
+2026-11-03T13:32:45.097+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.098+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.099+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.099+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.100+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.108+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.109+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.110+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.111+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.111+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.116+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferRejectedChecked(..) args=[1, 2, 100.00]
+2026-11-03T13:32:45.116+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferRejectedChecked(..)
+2026-11-03T13:32:45.122+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferRejectedChecked(..)
+2026-11-03T13:32:45.122+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferRejectedChecked(..) - 6 ms
+2026-11-03T13:32:45.123+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferRejectedChecked(..) exception=TransferRejectedException message=Transfer to Bob rejected after the debit (checked)
+2026-11-03T13:32:45.129+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.130+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.131+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.133+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 3 ms
+2026-11-03T13:32:45.133+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.143+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.rename(..) args=[1, Alice (first tab), 2]
+2026-11-03T13:32:45.143+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.rename(..)
+2026-11-03T13:32:45.146+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.rename(..)
+2026-11-03T13:32:45.148+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.rename(..) - 5 ms
+2026-11-03T13:32:45.148+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.rename(..) returned=Account{id=1, owner='Alice (first tab)', balance=1000.00, version=3}
+2026-11-03T13:32:45.155+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.rename(..) args=[1, Alice (second tab), 2]
+2026-11-03T13:32:45.155+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.rename(..)
+2026-11-03T13:32:45.157+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.rename(..)
+2026-11-03T13:32:45.157+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.rename(..) - 2 ms
+2026-11-03T13:32:45.157+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! AccountService.rename(..) exception=ObjectOptimisticLockingFailureException message=Object of class [kz.iitu.library.domain.Account] with identifier [1]: optimistic locking failed
+2026-11-03T13:32:45.163+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.163+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.165+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.167+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 3 ms
+2026-11-03T13:32:45.167+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.170+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferAuditService.recordMandatory(..) args=[no transaction]
+2026-11-03T13:32:45.171+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferAuditService.recordMandatory(..) - 0 ms
+2026-11-03T13:32:45.171+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferAuditService.recordMandatory(..) exception=IllegalTransactionStateException message=No existing transaction found for transaction marked with propagation 'mandatory'
+2026-11-03T13:32:45.175+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.176+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.177+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.177+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.177+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.182+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transfer(..) args=[1, 2, 5000.00]
+2026-11-03T13:32:45.182+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transfer(..)
+2026-11-03T13:32:45.185+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transfer(..)
+2026-11-03T13:32:45.185+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transfer(..) - 2 ms
+2026-11-03T13:32:45.185+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transfer(..) exception=IllegalStateException message=Insufficient funds: Alice has 1000.00, needs 5000.00
+2026-11-03T13:32:45.191+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.192+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.193+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.195+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.195+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.227+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.228+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.229+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.230+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.230+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.232+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferRejectedWithRollbackFor(..) args=[1, 2, 100.00]
+2026-11-03T13:32:45.233+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferRejectedWithRollbackFor(..)
+2026-11-03T13:32:45.235+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferRejectedWithRollbackFor(..)
+2026-11-03T13:32:45.236+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferRejectedWithRollbackFor(..) - 3 ms
+2026-11-03T13:32:45.237+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferRejectedWithRollbackFor(..) exception=TransferRejectedException message=Transfer to Bob rejected after the debit (checked, rollbackFor)
+2026-11-03T13:32:45.242+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.243+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.244+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.245+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 3 ms
+2026-11-03T13:32:45.245+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.248+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transfer(..) args=[1, 2, 100.00]
+2026-11-03T13:32:45.248+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transfer(..)
+2026-11-03T13:32:45.250+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transfer(..)
+2026-11-03T13:32:45.251+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transfer(..) - 3 ms
+2026-11-03T13:32:45.251+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- TransferService.transfer(..) returned=null
+2026-11-03T13:32:45.259+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.260+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.261+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.263+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 3 ms
+2026-11-03T13:32:45.263+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.307+05:00  WARN 2220 --- [library-portal] [           main] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 0, SQLState: 40001
+2026-11-03T13:32:45.307+05:00  WARN 2220 --- [library-portal] [           main] org.hibernate.orm.jdbc.error             : ERROR: could not serialize access due to concurrent update
+2026-11-03T13:32:45.319+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.320+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.321+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.322+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.322+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.339+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.340+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.341+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.342+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.342+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.346+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferAuditThenFail(..) args=[1, 2, 10, REQUIRES_NEW, requires new bb30be4b-f939-4668-a0b1-75a4c04bf4ca]
+2026-11-03T13:32:45.347+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferAuditThenFail(..)
+2026-11-03T13:32:45.349+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferAuditService.recordRequiresNew(..) args=[requires new bb30be4b-f939-4668-a0b1-75a4c04bf4ca]
+2026-11-03T13:32:45.349+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> TransferAuditService.recordRequiresNew(..)
+2026-11-03T13:32:45.351+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- TransferAuditService.recordRequiresNew(..)
+2026-11-03T13:32:45.352+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferAuditService.recordRequiresNew(..) - 3 ms
+2026-11-03T13:32:45.352+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- TransferAuditService.recordRequiresNew(..) returned=null
+2026-11-03T13:32:45.352+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferAuditThenFail(..)
+2026-11-03T13:32:45.353+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferAuditThenFail(..) - 6 ms
+2026-11-03T13:32:45.353+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferAuditThenFail(..) exception=SimulatedFailureException message=Outer transaction fails after the audit record (REQUIRES_NEW)
+2026-11-03T13:32:45.359+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.359+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.361+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.361+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.361+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+2026-11-03T13:32:45.364+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> TransferService.transferFailingAfterDebit(..) args=[1, 2, 100.00]
+2026-11-03T13:32:45.364+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> TransferService.transferFailingAfterDebit(..)
+2026-11-03T13:32:45.368+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- TransferService.transferFailingAfterDebit(..)
+2026-11-03T13:32:45.369+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] TransferService.transferFailingAfterDebit(..) - 3 ms
+2026-11-03T13:32:45.369+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! TransferService.transferFailingAfterDebit(..) exception=SimulatedFailureException message=Simulated failure after the debit of Alice, before the credit of Bob
+2026-11-03T13:32:45.374+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.resetDemoBalances() args=[]
+2026-11-03T13:32:45.375+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.resetDemoBalances()
+2026-11-03T13:32:45.376+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.resetDemoBalances()
+2026-11-03T13:32:45.377+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.resetDemoBalances() - 2 ms
+2026-11-03T13:32:45.377+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.resetDemoBalances() returned=null
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.372 s -- in kz.iitu.library.Lab9TransactionTests
+[INFO] Running kz.iitu.library.LibraryPortalApplicationTests
+2026-11-03T13:32:45.396+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.LibraryPortalApplicationTests]: LibraryPortalApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:45.399+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.LibraryPortalApplicationTests
+2026-11-03T13:32:45.399+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.LibraryPortalApplicationTests]: LibraryPortalApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:45.401+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.LibraryPortalApplicationTests
+2026-11-03T13:32:45.407+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-03T13:32:45.407+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-03T13:32:45.407+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T13:32:45.415+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T13:32:45.416+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 8 ms
+2026-11-03T13:32:45.416+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-03T13:32:45.416+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-03T13:32:45.507+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=T, author=A, year=2000, genre=NOVEL, available=true, publishedOn=2006-05-09, tags=[]]]
+2026-11-03T13:32:45.507+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=T, author=A, year=2000, genre=NOVEL, available=true, publishedOn=2006-05-09, tags=[]]]
+2026-11-03T13:32:45.508+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:45.513+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: T
+2026-11-03T13:32:45.513+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:45.514+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 7 ms
+2026-11-03T13:32:45.514+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=16, title='T', genre=NOVEL, year=2000}
+2026-11-03T13:32:45.514+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:45.534+05:00  WARN 2220 --- [library-portal] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' is not supported]
+2026-11-03T13:32:45.538+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 5, sort: title: ASC]]
+2026-11-03T13:32:45.538+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 5, sort: title: ASC]]
+2026-11-03T13:32:45.539+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T13:32:45.545+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T13:32:45.545+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 7 ms
+2026-11-03T13:32:45.546+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 3 containing kz.iitu.library.domain.Book instances
+2026-11-03T13:32:45.546+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-03T13:32:45.558+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=A, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.558+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=A, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.558+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:45.563+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: A
+2026-11-03T13:32:45.563+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:45.564+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 6 ms
+2026-11-03T13:32:45.564+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=17, title='A', genre=NOVEL, year=2000}
+2026-11-03T13:32:45.564+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:45.565+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=B, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.565+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=B, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.565+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:45.569+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: B
+2026-11-03T13:32:45.570+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:45.570+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 5 ms
+2026-11-03T13:32:45.570+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=18, title='B', genre=NOVEL, year=2000}
+2026-11-03T13:32:45.571+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:45.571+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=C, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.571+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=C, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.571+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:45.576+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: C
+2026-11-03T13:32:45.576+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:45.577+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 6 ms
+2026-11-03T13:32:45.578+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=19, title='C', genre=NOVEL, year=2000}
+2026-11-03T13:32:45.578+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:45.578+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=D, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.578+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=D, author=X, year=2000, genre=NOVEL, available=true, publishedOn=null, tags=[]]]
+2026-11-03T13:32:45.578+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:45.582+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: D
+2026-11-03T13:32:45.582+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:45.583+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 5 ms
+2026-11-03T13:32:45.583+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=20, title='D', genre=NOVEL, year=2000}
+2026-11-03T13:32:45.583+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:45.583+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.deleteBulk(..) args=[[17, 18], false]
+2026-11-03T13:32:45.585+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.deleteBulk(..)
+2026-11-03T13:32:45.585+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[17]
+2026-11-03T13:32:45.585+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-03T13:32:45.585+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-03T13:32:45.586+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:45.586+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:45.588+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[18]
+2026-11-03T13:32:45.588+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-03T13:32:45.588+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-03T13:32:45.588+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:45.589+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:45.589+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.deleteBulk(..)
+2026-11-03T13:32:45.592+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.deleteBulk(..) - 7 ms
+2026-11-03T13:32:45.592+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.deleteBulk(..) returned={17=true, 18=true}
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.deleteBulk(..) args=[[19, 20], true]
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.deleteBulk(..)
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [19]
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[19]
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> BookService.delete(..)
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[19]
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]     -> CitationCache.evict(..)
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]     <- CitationCache.evict(..)
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:45.593+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- BookService.delete(..)
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 2 ms
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=true
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [20]
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[20]
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> BookService.delete(..)
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[20]
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]     -> CitationCache.evict(..)
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]     <- CitationCache.evict(..)
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:45.597+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:45.598+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- BookService.delete(..)
+2026-11-03T13:32:45.598+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 0 ms
+2026-11-03T13:32:45.598+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=true
+2026-11-03T13:32:45.598+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+2026-11-03T13:32:45.598+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.deleteBulk(..)
+2026-11-03T13:32:45.601+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.deleteBulk(..) - 7 ms
+2026-11-03T13:32:45.601+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.deleteBulk(..) returned={19=true, 20=true}
+2026-11-03T13:32:45.606+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [0]
+2026-11-03T13:32:45.606+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[0]
+2026-11-03T13:32:45.607+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.delete(..)
+2026-11-03T13:32:45.607+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.delete(..)
+2026-11-03T13:32:45.608+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 1 ms
+2026-11-03T13:32:45.608+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.delete(..) exception=IllegalArgumentException message=Invalid identifier: 0
+2026-11-03T13:32:45.608+05:00  WARN 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE failure: Invalid identifier: 0
+2026-11-03T13:32:45.615+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, Bloch, Page request [number: 0, size 1, sort: title: ASC]]
+2026-11-03T13:32:45.615+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, Bloch, Page request [number: 0, size 1, sort: title: ASC]]
+2026-11-03T13:32:45.615+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T13:32:45.624+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T13:32:45.625+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 10 ms
+2026-11-03T13:32:45.625+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 3 containing kz.iitu.library.domain.Book instances
+2026-11-03T13:32:45.625+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-03T13:32:45.627+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Pro Spring 6, author=Iuliana Cosmina, year=2023, genre=PROGRAMMING, available=true, publishedOn=2023-03-01, tags=[]]]
+2026-11-03T13:32:45.627+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Pro Spring 6, author=Iuliana Cosmina, year=2023, genre=PROGRAMMING, available=true, publishedOn=2023-03-01, tags=[]]]
+2026-11-03T13:32:45.627+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:45.632+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Pro Spring 6
+2026-11-03T13:32:45.633+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:45.633+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 6 ms
+2026-11-03T13:32:45.634+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=21, title='Pro Spring 6', genre=PROGRAMMING, year=2023}
+2026-11-03T13:32:45.634+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [21]
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[21]
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.delete(..)
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[21]
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:45.636+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:45.639+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.delete(..)
+2026-11-03T13:32:45.640+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 4 ms
+2026-11-03T13:32:45.640+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=true
+2026-11-03T13:32:45.641+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+2026-11-03T13:32:45.642+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [21]
+2026-11-03T13:32:45.642+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[21]
+2026-11-03T13:32:45.642+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.delete(..)
+2026-11-03T13:32:45.642+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[21]
+2026-11-03T13:32:45.642+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-03T13:32:45.643+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-03T13:32:45.643+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-03T13:32:45.643+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+2026-11-03T13:32:45.643+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.delete(..)
+2026-11-03T13:32:45.644+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 1 ms
+2026-11-03T13:32:45.644+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=false
+2026-11-03T13:32:45.644+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+2026-11-03T13:32:45.677+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.citation(..) args=[1]
+2026-11-03T13:32:45.677+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.citation(..)
+2026-11-03T13:32:45.679+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.get(..) args=[1, kz.iitu.library.service.BookService$$Lambda/0x0000000030222b30@60050ce6]
+2026-11-03T13:32:45.679+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.get(..)
+2026-11-03T13:32:45.685+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.get(..)
+2026-11-03T13:32:45.685+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.get(..) - 4 ms
+2026-11-03T13:32:45.685+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.get(..) returned=Joshua Bloch (2018). Effective Java.
+2026-11-03T13:32:45.685+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.citation(..)
+2026-11-03T13:32:45.685+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.citation(..) - 6 ms
+2026-11-03T13:32:45.685+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.citation(..) returned=Joshua Bloch (2018). Effective Java.
+2026-11-03T13:32:45.687+05:00  WARN 2220 --- [library-portal] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpMediaTypeNotAcceptableException: No acceptable representation]
+2026-11-03T13:32:45.703+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> x
+2026-11-03T13:32:45.720+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Abai, author=Mukhtar Auezov, year=1942, genre=NOVEL, available=true, publishedOn=1942-01-01, tags=[]]]
+2026-11-03T13:32:45.720+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Abai, author=Mukhtar Auezov, year=1942, genre=NOVEL, available=true, publishedOn=1942-01-01, tags=[]]]
+2026-11-03T13:32:45.720+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+2026-11-03T13:32:45.727+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Abai
+2026-11-03T13:32:45.727+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-03T13:32:45.728+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 7 ms
+2026-11-03T13:32:45.728+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=22, title='Abai', genre=NOVEL, year=1942}
+2026-11-03T13:32:45.728+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-03T13:32:45.746+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.findById(..) args=[999]
+2026-11-03T13:32:45.746+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.findById(..)
+2026-11-03T13:32:45.747+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.findById(..)
+2026-11-03T13:32:45.747+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.findById(..) - 2 ms
+2026-11-03T13:32:45.747+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.findById(..) exception=BookNotFoundException message=Book with id 999 does not exist
+2026-11-03T13:32:45.761+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.findById(..) args=[999]
+2026-11-03T13:32:45.761+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.findById(..)
+2026-11-03T13:32:45.762+05:00  INFO 2220 --- [library-portal] [           main] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.findById(..)
+2026-11-03T13:32:45.763+05:00  INFO 2220 --- [library-portal] [           main] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.findById(..) - 2 ms
+2026-11-03T13:32:45.763+05:00 ERROR 2220 --- [library-portal] [           main] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.findById(..) exception=BookNotFoundException message=Book with id 999 does not exist
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.381 s -- in kz.iitu.library.LibraryPortalApplicationTests
+[INFO] Running kz.iitu.library.ProdProfileTests
+2026-11-03T13:32:45.775+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.ProdProfileTests]: ProdProfileTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:45.779+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.ProdProfileTests
+2026-11-03T13:32:45.780+05:00  INFO 2220 --- [library-portal] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [kz.iitu.library.ProdProfileTests]: ProdProfileTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-03T13:32:45.781+05:00  INFO 2220 --- [library-portal] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.ProdProfileTests
+2026-11-03T13:32:45.786+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-03T13:32:46.122+05:00  INFO 2220 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-03T13:32:46.139+05:00  INFO 2220 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 15 ms. Found 5 JPA repository interfaces.
+2026-11-03T13:32:46.238+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-11-03T13:32:46.273+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@1b1b6d65
+2026-11-03T13:32:46.273+05:00  INFO 2220 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-11-03T13:32:46.274+05:00  INFO 2220 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab_test (PostgreSQL 16.14)
+2026-11-03T13:32:46.296+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped pre-schema database level objects (execution time 00:00.000s)
+2026-11-03T13:32:46.348+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.051s)
+2026-11-03T13:32:46.356+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.006s)
+2026-11-03T13:32:46.356+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped post-schema database level objects (execution time 00:00.000s)
+2026-11-03T13:32:46.391+05:00  INFO 2220 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab_test (PostgreSQL 16.14)
+2026-11-03T13:32:46.401+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-03T13:32:46.402+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.005s)
+2026-11-03T13:32:46.405+05:00  INFO 2220 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-03T13:32:46.422+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-03T13:32:46.425+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create accounts"
+2026-11-03T13:32:46.444+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add status"
+2026-11-03T13:32:46.451+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create catalogue"
+2026-11-03T13:32:46.473+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - create transfer audit"
+2026-11-03T13:32:46.482+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - index accounts owner name"
+2026-11-03T13:32:46.489+05:00  INFO 2220 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.040s)
+2026-11-03T13:32:46.511+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-03T13:32:46.528+05:00  INFO 2220 --- [library-portal] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-03T13:32:46.544+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab_test]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.14
+	Default catalog/schema: springlab_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-03T13:32:46.595+05:00  INFO 2220 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-03T13:32:46.608+05:00  INFO 2220 --- [library-portal] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-03T13:32:46.808+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-03T13:32:47.020+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-03T13:32:47.020+05:00  INFO 2220 --- [library-portal] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-03T13:32:47.023+05:00  INFO 2220 --- [library-portal] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-11-03T13:32:47.029+05:00  INFO 2220 --- [library-portal] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 9 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.284 s -- in kz.iitu.library.ProdProfileTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.563 s
+[INFO] Finished at: 2026-11-03T13:32:47+05:00
+[INFO] ------------------------------------------------------------------------

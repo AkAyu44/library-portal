@@ -1,0 +1,10 @@
+{
+  "experiment": "Task B · REQUIRES_NEW",
+  "verdict": "Audit row KEPT, transfer rolled back — REQUIRES_NEW committed its own transaction before the outer one failed",
+  "steps": [
+    "Before: {Alice=1000.00, Bob=500.00}, audit rows with this marker: 0",
+    "Outer @Transactional(REQUIRED): transfer 10.00, then the inner audit with REQUIRES_NEW, marker \"transfer 10.00 REQUIRES_NEW #00e5de92\"",
+    "The outer method threw after the inner one returned: Outer transaction fails after the audit record (REQUIRES_NEW) -> rollback",
+    "After: {Alice=1000.00, Bob=500.00}, audit rows with this marker: 1"
+  ]
+}

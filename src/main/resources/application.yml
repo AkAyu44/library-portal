@@ -15,10 +15,14 @@ spring:
   jpa:
     open-in-view: false          # no lazy loading during view rendering: the service is the boundary
     hibernate:
-      ddl-auto: create-drop      # for this class only: schema from the entities, dropped on shutdown
+      # Lab 9: the schema belongs to Flyway (db/migration); Hibernate only checks that the entities match it
+      ddl-auto: validate
     show-sql: true               # you will need to read the SQL
     properties:
       hibernate.format_sql: true
+  # Lab 9: Flyway runs before the EntityManagerFactory is built, so validate sees the migrated schema
+  flyway:
+    locations: classpath:db/migration
   data:
     web:
       pageable:

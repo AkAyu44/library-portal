@@ -15,7 +15,7 @@
     <artifactId>library-portal</artifactId>
     <version>1.0.0</version>
     <name>library-portal</name>
-    <description>Final educational project: all topics of labs 1-8 in one Spring Boot application</description>
+    <description>Final educational project: all topics of labs 1-9 in one Spring Boot application</description>
 
     <properties>
         <java.version>25</java.version>
@@ -69,6 +69,16 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
+        </dependency>
+        <!-- Lab 9: Flyway owns the schema (versioned migrations in db/migration);
+             Flyway 10+ keeps each database in its own module, so PostgreSQL support is a second jar -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
         </dependency>
         <!-- Lab 1: dev-time auto restart -->
         <dependency>

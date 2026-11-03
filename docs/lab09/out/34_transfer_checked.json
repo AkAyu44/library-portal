@@ -1,0 +1,10 @@
+{
+  "experiment": "Task A · CHECKED_EXCEPTION",
+  "verdict": "PARTIAL COMMIT — the debit was committed without the credit: 100.00 disappeared (TransferRejectedException)",
+  "steps": [
+    "Before: {Alice=900.00, Bob=600.00}",
+    "Call: CHECKED_EXCEPTION — Checked exception after the debit, default rollback rules, amount 100.00",
+    "Thrown: TransferRejectedException: Transfer to Bob rejected after the debit (checked)",
+    "After (read in a new transaction): {Alice=800.00, Bob=600.00}"
+  ]
+}

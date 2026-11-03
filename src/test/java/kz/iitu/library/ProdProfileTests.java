@@ -12,9 +12,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /** Lab 3 + Lab 7: under the prod profile the API stays, but its description and Swagger UI are closed. */
-// Lab 8: prod validates the schema (ddl-auto: validate); the test database is recreated by every
-// context, so this test, which never touches the books, does not ask Hibernate about the schema
-@SpringBootTest(properties = "spring.jpa.hibernate.ddl-auto=none")
+// Lab 9: prod validates the schema (ddl-auto: validate) — Flyway migrates the test database first,
+// so the override of lab 8 (ddl-auto=none) is no longer needed
+@SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("prod")
 class ProdProfileTests {

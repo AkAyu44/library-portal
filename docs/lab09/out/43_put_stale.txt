@@ -1,0 +1,2 @@
+{"detail":"The resource was changed by another transaction; reload it and try again","instance":"/api/lab9/accounts/1","status":409,"title":"Concurrent modification","type":"https://api.iitu.kz/errors/stale-version"}
+HTTP 409

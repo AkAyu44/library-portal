@@ -1,0 +1,12 @@
+{
+  "experiment": "Task D · optimistic locking",
+  "verdict": "@Version detected the stale copy: T1 rolled back, T2's +10.00 is kept",
+  "steps": [
+    "T1 loads copy B: balance 100.00, version 0",
+    "T2 loads copy A, credits 10.00, COMMIT -> version 1 in the database",
+    "T1 credits 20.00 to copy B (still version 0) and flushes",
+    "Conflict: ObjectOptimisticLockingFailureException — Unexpected row count (expected row count 1 but was 0) [update accounts set balance=?,owner_name=?,status=?,version=? where id=? and version=?]",
+    "In the database now: balance 110.00, version 1",
+    "Safe response: reload the current row, credit 20.00 again, COMMIT -> balance 130.00, version 2"
+  ]
+}

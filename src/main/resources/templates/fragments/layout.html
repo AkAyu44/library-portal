@@ -9,6 +9,10 @@
        th:text="#{nav.catalogue}">Catalogue</a>
     <a th:href="@{/books/new}" th:classappend="${active == 'new'} ? 'current'"
        th:text="#{nav.new}">New book</a>
+    <!-- Lab 9: the convenient interfaces next to the direct links of the start page -->
+    <a th:href="@{/transactions}" th:classappend="${active == 'transactions'} ? 'current'"
+       th:text="#{nav.transactions}">Transactions</a>
+    <a th:href="@{/console.html}" th:text="#{nav.console}">API console</a>
     <span class="lang">
         <a th:href="@{${self}(lang=en)}"
            th:classappend="${#locale.language == 'en'} ? 'current'">EN</a>

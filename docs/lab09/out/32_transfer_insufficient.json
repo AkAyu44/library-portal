@@ -1,0 +1,10 @@
+{
+  "experiment": "Task A · NORMAL",
+  "verdict": "ROLLED BACK — neither balance changed (IllegalStateException)",
+  "steps": [
+    "Before: {Alice=900.00, Bob=600.00}",
+    "Call: NORMAL — Plain @Transactional transfer, amount 5000.00",
+    "Thrown: IllegalStateException: Insufficient funds: Alice has 900.00, needs 5000.00",
+    "After (read in a new transaction): {Alice=900.00, Bob=600.00}"
+  ]
+}

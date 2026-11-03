@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "ownerName": "Alice",
+    "balance": 1000.0,
+    "status": "ACTIVE",
+    "version": 3
+  },
+  {
+    "id": 2,
+    "ownerName": "Bob",
+    "balance": 500.0,
+    "status": "ACTIVE",
+    "version": 2
+  }
+]

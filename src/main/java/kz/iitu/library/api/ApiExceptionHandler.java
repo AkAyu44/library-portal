@@ -1,6 +1,8 @@
 package kz.iitu.library.api;
 
+import kz.iitu.library.service.AccountNotFoundException;
 import kz.iitu.library.service.BookNotFoundException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import kz.iitu.library.service.DuplicateTitleException;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -68,6 +70,28 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         problem.setType(URI.create(ERRORS + "unknown-sort-property"));
         problem.setTitle("Unknown sort property");
         problem.setProperty("property", ex.getPropertyName());
+        return problem;
+    }
+
+    @ExceptionHandler(AccountNotFoundException.class)
+    public ProblemDetail handleAccountNotFound(AccountNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setType(URI.create(ERRORS + "account-not-found"));
+        problem.setTitle("Account not found");
+        problem.setProperty("accountId", ex.getId());
+        return problem;
+    }
+
+    /**
+     * Lab 9, task D: somebody committed a newer version first. 409, so the client reloads the
+     * resource and decides again; a silent retry could overwrite a change the user has never seen.
+     */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLock(OptimisticLockingFailureException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
+                "The resource was changed by another transaction; reload it and try again");
+        problem.setType(URI.create(ERRORS + "stale-version"));
+        problem.setTitle("Concurrent modification");
         return problem;
     }
 

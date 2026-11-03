@@ -5,14 +5,15 @@
 **Co-authors of individual labs:** Bekbaev Gibrat (labs 3, 4, 5)
 
 One Spring Boot application — a library catalogue — that combines the topics and
-individual variants of laboratory works 1–8. Every lab is not a separate demo, but a layer of
+individual variants of laboratory works 1–9. Every lab is not a separate demo, but a layer of
 the same system: the REST API from labs 1, 5 and 7, the IoC beans from lab 2, the configuration
 from lab 3, the aspects from lab 4 and the forms from lab 6 all work on the same `BookService`,
-which since lab 8 stores the catalogue in PostgreSQL through Spring Data JPA.
+which since lab 8 stores the catalogue in PostgreSQL through Spring Data JPA; since lab 9 the schema
+is created by Flyway migrations and the transfers of reader accounts show transaction management.
 
 Stack: **Java 25, Spring Boot 4.1.1** (Spring Framework 7), Spring MVC, Thymeleaf,
 Hibernate Validator, Spring AOP (AspectJ annotations), Actuator, Spring HATEOAS,
-springdoc-openapi 3 (Swagger UI), Spring Data JPA + Hibernate 7, PostgreSQL 16, Maven 3.9.
+springdoc-openapi 3 (Swagger UI), Spring Data JPA + Hibernate 7, PostgreSQL 16, Flyway 12, Maven 3.9.
 
 ## Run
 
@@ -29,10 +30,16 @@ psql -U postgres -c "create database springlab_test owner springlab;"
 ```bash
 ./mvnw spring-boot:run                                   # http://localhost:8080
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev    # http://localhost:8081
-./mvnw test                                              # 41 integration tests against PostgreSQL
+./mvnw test                                              # 55 integration tests against PostgreSQL
 ```
 
-The start page `http://localhost:8080/` lists links to every demonstration endpoint;
+On the first start Flyway applies `src/main/resources/db/migration/V1..V5` to the empty database
+(`flyway_schema_history` records them); Hibernate only validates the entities (`ddl-auto: validate`).
+
+The start page `http://localhost:8080/` lists links to every demonstration endpoint. Two more convenient
+interfaces were added in lab 9: the **Transactions workbench** `http://localhost:8080/transactions` (every lab 9
+experiment behind a button, results as a timeline) and the **API console** `http://localhost:8080/console.html`
+(every endpoint of labs 1–9 with editable parameters, POST/PUT/DELETE included);
 Swagger UI is at `http://localhost:8080/swagger-ui.html`, and `src/test/http/books.http`
 holds the Lab 7 demonstration requests for the IntelliJ HTTP client.
 
@@ -48,6 +55,7 @@ holds the Lab 7 demonstration requests for the IntelliJ HTTP client.
 | 6 | Forms, Bean Validation, i18n, `@ControllerAdvice` | `web/BookForm`, `validation/NoDigits`, `config/LocaleConfiguration`, `messages*.properties`, `web/PageExceptionHandler`, `api/ApiExceptionHandler` | **V7** `publishedOn` — `LocalDate`, `@PastOrPresent`, locale-dependent `@DateTimeFormat` |
 | 7 | REST API: DTOs and a mapper, status codes, ProblemDetail, OpenAPI | `api/dto/{BookRequest,BookResponse,BookMapper}`, `api/BookRestController`, `api/ApiExceptionHandler` (extends `ResponseEntityExceptionHandler`), `service/DuplicateTitleException`, `config/OpenApiConfig` → `/v3/api-docs`, `/swagger-ui.html` | **V7** HATEOAS — `GET /api/books/{id}` is an `EntityModel` with `self`, `books` and `citation` links |
 | 8 | Data access layer: PostgreSQL, entities, `@ManyToOne`/`@OneToMany`, `@ManyToMany`, derived and JPQL queries, bulk update, N+1, paging | `domain/{Book,Author,Tag}`, `repository/*Repository`, `persistence/{DataSeeder,QueryLab,SqlRecorder}`, `api/Lab8Controller` → `/api/lab8/*`, paged `GET /api/books`; report: `docs/lab08/` | **V7** Window + keyset scrolling — `GET /api/books/scroll`, compared with offset paging in `/api/lab8/scroll` |
+| 9 | Transactions and schema versioning: `@Transactional`, rollback rules, propagation, isolation, `@Version`, Flyway | `db/migration/V1..V5`, `domain/{Account,TransferAudit}`, `service/{TransferService,TransferAuditService,AccountService}`, `transaction/*Lab`, `api/Lab9Controller` → `/api/lab9/*`, `web/TransactionPageController` → `/transactions`, `static/console.html`; report: `docs/lab09/` | — (no individual variant); PostgreSQL instead of H2, Flyway |
 
 ### Lab 7: the contract of `/api/books`
 

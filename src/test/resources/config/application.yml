@@ -4,6 +4,8 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/springlab_test
   jpa:
-    hibernate:
-      ddl-auto: create           # several test contexts share the database: none of them drops it on close
     show-sql: false
+  # Lab 9: every test context starts from an empty schema — CleanDatabaseConfig runs clean + migrate.
+  # Clean drops all objects, so it stays disabled (the default) everywhere except this test database.
+  flyway:
+    clean-disabled: false
