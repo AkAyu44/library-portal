@@ -11,6 +11,7 @@ import kz.iitu.library.repository.BookRepository;
 import kz.iitu.library.repository.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.data.domain.Limit;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -149,7 +150,10 @@ public class BookService {
      * Lab 7: a second DELETE of the same id answers 404 — the state of the server does not
      * change (DELETE stays idempotent) and the client learns there was nothing to delete.
      * Lab 8: the book is taken out of its author's list; orphanRemoval turns that into the DELETE.
+     * Lab 10, task 3.2: only an administrator may delete — checked here, not only on the URL, because
+     * BookPageController, BookRestController and deleteBulk all reach this method by different paths.
      */
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     @Audited(action = "BOOK_DELETE", logArguments = true)
     public boolean delete(long id) {
@@ -202,7 +206,10 @@ public class BookService {
      * Lab 4, self-invocation experiment. viaProxy=false calls this.delete(...) — the call never
      * leaves the object, so no BOOK_DELETE audit records appear; viaProxy=true calls self.delete(...).
      * Lab 8: read-write, otherwise the inner deletes would join a read-only transaction and never flush.
+     * Lab 10: viaProxy=false calls this.delete() — past the proxy, so past @PreAuthorize on delete too
+     * (the lab 4 self-invocation trap again). That is why the rule is repeated on the bulk method itself.
      */
+    @PreAuthorize("hasRole('ADMIN')")
     @Transactional
     public Map<Long, Boolean> deleteBulk(List<Long> ids, boolean viaProxy) {
         Map<Long, Boolean> result = new LinkedHashMap<>();

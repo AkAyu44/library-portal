@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,8 @@
     </dl>
 
     <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post">
-        <button type="submit" class="danger" th:text="#{book.delete}">Delete</button>
+        <!-- Lab 10: only an administrator sees the button; the server refuses a USER anyway -->
+        <button sec:authorize="hasRole('ADMIN')" type="submit" class="danger" th:text="#{book.delete}">Delete</button>
         <a th:href="@{/books}" th:text="#{error.back}">Back to the catalogue</a>
     </form>
 </main>

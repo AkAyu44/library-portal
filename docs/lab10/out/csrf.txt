@@ -1,0 +1,14 @@
+### 1. log in and keep the session cookie
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=A00751C4E1FFE0E4D258091CD6BF2F5D; Path=/; HttpOnly
+Location: http://localhost:8080/
+### 2. a POST with the session but WITHOUT the token
+HTTP/1.1 403 
+### 3. the same request with the token taken from the page (_csrf=b-kBYVDg...)
+HTTP/1.1 302 
+Location: http://localhost:8080/books
+### 4. a token of ANOTHER session (_csrf=c1Aki8dq...) with this session cookie
+HTTP/1.1 403 
+### the hidden field in the HTML of /books/new, loaded twice
+      2 <input type="hidden" name="_csrf" value="zI9Cdz0l..."/>
+      2 <input type="hidden" name="_csrf" value="DevQ89mH..."/>

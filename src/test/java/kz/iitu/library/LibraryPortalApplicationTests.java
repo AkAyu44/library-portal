@@ -32,6 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** One integration test per lab: every experiment from the reports is reproduced automatically. */
 @SpringBootTest
 @AutoConfigureMockMvc
+@LegacyLabAdmin
 class LibraryPortalApplicationTests {
 
     private static final String NEW_BOOK = """

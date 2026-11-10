@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administration · Library Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('admin', '/admin')}"></div>
+
+<main class="page">
+    <p class="eyebrow"><span>Lab 10 ·</span> <span class="nowrap">ROLE_ADMIN only</span></p>
+    <h1>Administration</h1>
+    <p class="muted wb-intro">The users of <code>app_user</code> as the database stores them: a BCrypt hash in place of
+        every password. This page is closed twice — by the URL rule <code>/admin/** → hasRole("ADMIN")</code> and by
+        <code>@PreAuthorize</code> on <code>AdminUserService</code>.</p>
+
+    <p th:if="${message}" class="flash" role="status" th:text="${message}">Done</p>
+    <p th:if="${error}" class="alert" role="alert" th:text="${error}">Error</p>
+
+    <section class="panel">
+        <div class="panel-head"><h2><span class="card-kicker">Task 2</span>Users and roles</h2></div>
+        <div class="table-wrap">
+            <table class="wb-table">
+                <tr><th>#</th><th>Username</th><th>password_hash</th><th class="num">Length</th><th>Roles</th><th>Enabled</th><th></th></tr>
+                <tr th:each="u : ${users}">
+                    <td th:text="${u.id}">1</td>
+                    <td><strong th:text="${u.username}">user</strong></td>
+                    <td class="hash">
+                        <!-- $2a$ = algorithm version, 10 = cost (2^10 rounds), 22 chars of salt, 31 of hash -->
+                        <code><span class="hash-alg" th:text="${#strings.substring(u.passwordHash, 0, 7)}">$2a$10$</span><span class="hash-salt" th:text="${#strings.substring(u.passwordHash, 7, 29)}">salt</span><span th:text="${#strings.substring(u.passwordHash, 29)}">hash</span></code>
+                    </td>
+                    <td class="num" th:text="${#strings.length(u.passwordHash)}">60</td>
+                    <td><span class="pill" th:each="r : ${u.roles}" th:text="${r}">USER</span></td>
+                    <td>
+                        <span class="status" th:classappend="${u.enabled} ? '' : 'bad'" th:text="${u.enabled} ? 'enabled' : 'disabled'">enabled</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/admin/users/{id}/enabled(id=${u.id})}" method="post">
+                            <input type="hidden" name="enabled" th:value="${!u.enabled}">
+                            <button type="submit" class="btn-small" th:classappend="${u.enabled} ? 'danger' : ''"
+                                    th:text="${u.enabled} ? 'Disable' : 'Enable'">Disable</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p class="hint">Legend: <span class="hash-alg">$2a$10$</span> — algorithm and cost factor,
+            <span class="hash-salt">22 characters</span> — the random salt, the rest — the hash itself.
+            Disabling a user makes their next login fail with <code>DisabledException</code> (task 2.4).</p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><h2><span class="card-kicker">Variant 7</span>Remembered browsers (persistent_logins)</h2></div>
+        <p th:if="${tokens.isEmpty()}" class="muted">No remembered browsers. Sign in with “Remember me” ticked to create one.</p>
+        <div class="table-wrap" th:unless="${tokens.isEmpty()}">
+            <table class="wb-table">
+                <tr><th>Username</th><th>Series</th><th>Last used</th><th>Expires</th><th></th></tr>
+                <tr th:each="t : ${tokens}">
+                    <td th:text="${t.username}">user</td>
+                    <td><code th:text="${t.series}">abcd…</code></td>
+                    <td th:text="${#temporals.format(t.lastUsed, 'yyyy-MM-dd HH:mm:ss')}">time</td>
+                    <td th:text="${#temporals.format(t.expiresAt, 'yyyy-MM-dd HH:mm')}" th:classappend="${t.expired()} ? 'muted'">time</td>
+                    <td>
+                        <form th:action="@{/admin/users/{u}/remember-me/revoke(u=${t.username})}" method="post">
+                            <button type="submit" class="btn-small">Revoke</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <p class="hint">The token column is not shown: it is the secret half of the cookie and changes on every
+            automatic login.</p>
+    </section>
+</main>
+</body>
+</html>

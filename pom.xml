@@ -15,7 +15,7 @@
     <artifactId>library-portal</artifactId>
     <version>1.0.0</version>
     <name>library-portal</name>
-    <description>Final educational project: all topics of labs 1-9 in one Spring Boot application</description>
+    <description>Final educational project: all topics of labs 1-10 in one Spring Boot application</description>
 
     <properties>
         <java.version>25</java.version>
@@ -80,6 +80,17 @@
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
         </dependency>
+        <!-- Lab 10: the security subsystem — a chain of servlet filters in front of the DispatcherServlet;
+             with this one starter every URL of the application is already closed -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <!-- Lab 10: sec:authorize / sec:authentication in the Thymeleaf templates -->
+        <dependency>
+            <groupId>org.thymeleaf.extras</groupId>
+            <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+        </dependency>
         <!-- Lab 1: dev-time auto restart -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -97,6 +108,12 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Lab 10: @WithMockUser, csrf(), formLogin() for MockMvc -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

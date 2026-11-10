@@ -43,6 +43,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
+@LegacyLabAdmin
 class Lab9TransactionTests {
 
     private static final BigDecimal HUNDRED = new BigDecimal("100.00");
@@ -223,11 +224,12 @@ class Lab9TransactionTests {
     }
 
     @Test
-    @DisplayName("task E: Flyway applied V1..V5 to the empty test schema, all successful")
+    @DisplayName("task E: Flyway applied V1..V7 to the empty test schema, all successful")
     void migrationsAreApplied() {
+        // lab 10 added V6 (users and roles) and V7 (remember-me) as new files; V1..V5 are untouched
         assertThat(migrations.applied())
                 .extracting(MigrationHistory.Migration::version)
-                .containsExactly("1", "2", "3", "4", "5");
+                .containsExactly("1", "2", "3", "4", "5", "6", "7");
         assertThat(migrations.applied()).allMatch(MigrationHistory.Migration::success);
     }
 }

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Security workbench · Library Portal</title>
+    <!-- the CSRF token for fetch(): same session-bound value the hidden _csrf fields carry -->
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <meta name="_csrf_parameter" th:content="${_csrf.parameterName}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body th:attr="data-column=${anonymous} ? 'anonymous' : ${#authentication.name}">
+<div th:replace="~{fragments/layout :: navbar('security', '/security')}"></div>
+
+<main class="page">
+    <p class="eyebrow"><span>Lab 10 ·</span> <span class="nowrap">Spring Security</span></p>
+    <h1>Security workbench</h1>
+    <p class="muted wb-intro">Every task of laboratory work 10 behind a button: who you are and how you signed in,
+        the access matrix, the CSRF experiment, the method rule and the remember-me token of variant 7.
+        Open a private window as well, so that two sessions — say <code>user</code> and <code>admin</code> — exist at once.</p>
+
+    <div class="wb-grid">
+        <!-- ===================================================== who is looking (task 3.3) -->
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task 3.3</span>Who is looking</h2></div>
+            <dl class="details sec-who">
+                <dt>Name</dt>
+                <dd><strong sec:authentication="name">anonymous</strong>
+                    <span sec:authorize="isAnonymous()" class="muted">(not signed in)</span></dd>
+                <dt>Authorities</dt>
+                <dd><span class="pill" th:each="a : ${authorities}" th:text="${a}">ROLE_USER</span>
+                    <span th:if="${authorities.isEmpty()}" class="muted">ROLE_ANONYMOUS</span></dd>
+                <dt>Authentication</dt>
+                <dd><code th:text="${authType}">UsernamePasswordAuthenticationToken</code>
+                    <span th:if="${rememberedLogin}" class="tag">from the remember-me cookie</span></dd>
+                <dt>Session</dt>
+                <dd><code th:text="${sessionId}">A1B2C3D4…</code>
+                    <span class="muted">— a new id is issued at login (session fixation protection)</span></dd>
+            </dl>
+            <div class="sec-actions">
+                <a sec:authorize="isAnonymous()" class="button" th:href="@{/login}">Sign in</a>
+                <a sec:authorize="hasRole('ADMIN')" class="button" th:href="@{/admin}">Administration</a>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                    <button type="submit" class="btn-ghost">Sign out</button>
+                </form>
+            </div>
+            <p class="hint">Hiding the Administration button from a USER is a courtesy, not a control: the URL rule and
+                <code>@PreAuthorize</code> are what refuse the request.</p>
+        </section>
+
+        <!-- ===================================================== access matrix (task 3.4) -->
+        <section class="panel">
+            <div class="panel-head">
+                <h2><span class="card-kicker">Task 3.4</span>Access matrix</h2>
+                <button type="button" id="run-matrix" class="btn-small">Run for this session</button>
+            </div>
+            <div class="table-wrap">
+                <table class="wb-table matrix" id="matrix">
+                    <tr><th>Request</th><th>Anonymous</th><th>user</th><th>admin</th></tr>
+                </table>
+            </div>
+            <p class="hint">Each run fills the column of the current session and is kept in this browser.
+                Sign out, sign in as another user and run again to fill the next column.
+                <button type="button" id="clear-matrix" class="link-button">Clear</button></p>
+        </section>
+
+        <!-- ===================================================== CSRF (task 4) -->
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task 4</span>CSRF</h2></div>
+            <dl class="details">
+                <dt>Hidden field</dt>
+                <dd><code th:text="${_csrf.parameterName}">_csrf</code> =
+                    <code th:text="${#strings.substring(_csrf.token, 0, 8)} + '…'">abcdefgh…</code></dd>
+                <dt>Header</dt>
+                <dd><code th:text="${_csrf.headerName}">X-CSRF-TOKEN</code></dd>
+            </dl>
+            <div class="sec-actions">
+                <button type="button" class="btn-small" data-csrf="without">POST /books without the token</button>
+                <button type="button" class="btn-small" data-csrf="with">POST /books with the token</button>
+            </div>
+            <div id="csrf-out" aria-live="polite"></div>
+            <p class="hint">The value differs on every page load: Spring Security XOR-masks the one session token with fresh
+                random bytes (BREACH protection), and every masked form still verifies.</p>
+        </section>
+
+        <!-- ===================================================== method security (task 3.2) -->
+        <section class="panel">
+            <div class="panel-head">
+                <h2><span class="card-kicker">Task 3.2</span>Method security</h2>
+                <button type="button" id="run-method" class="btn-small" sec:authorize="isAuthenticated()">Call BookService.delete</button>
+            </div>
+            <p class="muted">A second controller, <code>POST /api/lab10/method-security</code>, sits under
+                <code>/api/**</code>, where the URL rule admits any USER, and calls <code>BookService.delete(999999)</code>.
+                Only <code>@PreAuthorize("hasRole('ADMIN')")</code> on the service decides.</p>
+            <p sec:authorize="isAnonymous()" class="hint">Sign in first: an anonymous call is stopped by the URL rule (401).</p>
+            <div id="method-out" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <!-- ===================================================== remember-me (variant 7) -->
+    <section class="panel">
+        <div class="panel-head"><h2><span class="card-kicker">Variant 7</span>Remember-me</h2></div>
+        <div class="sec-remember">
+            <dl class="details">
+                <dt>Cookie</dt>
+                <dd th:if="${cookieSeries}"><code>remember-me</code> is set, series <code th:text="${cookieSeries}">abcd…</code>,
+                    HttpOnly, <span th:text="${validityDays}">14</span> days</dd>
+                <dd th:unless="${cookieSeries}" class="muted">no <code>remember-me</code> cookie in this browser —
+                    sign in with “Remember me” ticked</dd>
+                <dt>This login</dt>
+                <dd th:text="${rememberedLogin} ? 'restored from the cookie by RememberMeAuthenticationFilter (no password typed)'
+                                               : 'not a remember-me login'">not a remember-me login</dd>
+            </dl>
+            <div class="table-wrap" th:unless="${myTokens.isEmpty()}">
+                <table class="wb-table">
+                    <tr><th>Series</th><th>Last used</th><th>Expires</th></tr>
+                    <tr th:each="t : ${myTokens}">
+                        <td><code th:text="${t.series}">abcd…</code></td>
+                        <td th:text="${#temporals.format(t.lastUsed, 'yyyy-MM-dd HH:mm:ss')}">time</td>
+                        <td th:text="${#temporals.format(t.expiresAt, 'yyyy-MM-dd HH:mm')}">time</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <p class="hint">To see it work: sign in with the box ticked, then delete only the <code>JSESSIONID</code> cookie
+            (DevTools → Application → Cookies) or restart the application, and reload this page — you are back in,
+            and “Authentication” shows <code>RememberMeAuthenticationToken</code>. Each automatic login replaces the token
+            in <code>persistent_logins</code>; a stolen, already-used cookie is detected and every token of the user is deleted.</p>
+    </section>
+</main>
+
+<script th:src="@{/js/security.js}"></script>
+</body>
+</html>

@@ -5,13 +5,14 @@
 **Co-authors of individual labs:** Bekbaev Gibrat (labs 3, 4, 5)
 
 One Spring Boot application — a library catalogue — that combines the topics and
-individual variants of laboratory works 1–9. Every lab is not a separate demo, but a layer of
+individual variants of laboratory works 1–10. Every lab is not a separate demo, but a layer of
 the same system: the REST API from labs 1, 5 and 7, the IoC beans from lab 2, the configuration
 from lab 3, the aspects from lab 4 and the forms from lab 6 all work on the same `BookService`,
 which since lab 8 stores the catalogue in PostgreSQL through Spring Data JPA; since lab 9 the schema
-is created by Flyway migrations and the transfers of reader accounts show transaction management.
+is created by Flyway migrations and the transfers of reader accounts show transaction management;
+since lab 10 Spring Security closes everything: users and BCrypt hashes in PostgreSQL, USER / ADMIN roles, CSRF, remember-me.
 
-Stack: **Java 25, Spring Boot 4.1.1** (Spring Framework 7), Spring MVC, Thymeleaf,
+Stack: **Java 25, Spring Boot 4.1.1** (Spring Framework 7, Spring Security 7), Spring MVC, Thymeleaf,
 Hibernate Validator, Spring AOP (AspectJ annotations), Actuator, Spring HATEOAS,
 springdoc-openapi 3 (Swagger UI), Spring Data JPA + Hibernate 7, PostgreSQL 16, Flyway 12, Maven 3.9.
 
@@ -30,11 +31,17 @@ psql -U postgres -c "create database springlab_test owner springlab;"
 ```bash
 ./mvnw spring-boot:run                                   # http://localhost:8080
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev    # http://localhost:8081
-./mvnw test                                              # 55 integration tests against PostgreSQL
+./mvnw test                                              # 65 integration tests against PostgreSQL
 ```
 
-On the first start Flyway applies `src/main/resources/db/migration/V1..V5` to the empty database
+On the first start Flyway applies `src/main/resources/db/migration/V1..V7` to the empty database
 (`flyway_schema_history` records them); Hibernate only validates the entities (`ddl-auto: validate`).
+
+Since lab 10 every page except the start page asks for a login (`http://localhost:8080/login`). Teaching accounts,
+for a local machine only (the database keeps BCrypt hashes, not these strings):
+`user / user123` (USER), `reader / user123` (USER), `admin / admin123` (USER, ADMIN).
+The **Security workbench** `http://localhost:8080/security` runs every lab 10 experiment from buttons;
+`http://localhost:8080/admin` lists the users with their hashes (ADMIN only).
 
 The start page `http://localhost:8080/` lists links to every demonstration endpoint. Two more convenient
 interfaces were added in lab 9: the **Transactions workbench** `http://localhost:8080/transactions` (every lab 9
@@ -56,6 +63,7 @@ holds the Lab 7 demonstration requests for the IntelliJ HTTP client.
 | 7 | REST API: DTOs and a mapper, status codes, ProblemDetail, OpenAPI | `api/dto/{BookRequest,BookResponse,BookMapper}`, `api/BookRestController`, `api/ApiExceptionHandler` (extends `ResponseEntityExceptionHandler`), `service/DuplicateTitleException`, `config/OpenApiConfig` → `/v3/api-docs`, `/swagger-ui.html` | **V7** HATEOAS — `GET /api/books/{id}` is an `EntityModel` with `self`, `books` and `citation` links |
 | 8 | Data access layer: PostgreSQL, entities, `@ManyToOne`/`@OneToMany`, `@ManyToMany`, derived and JPQL queries, bulk update, N+1, paging | `domain/{Book,Author,Tag}`, `repository/*Repository`, `persistence/{DataSeeder,QueryLab,SqlRecorder}`, `api/Lab8Controller` → `/api/lab8/*`, paged `GET /api/books`; report: `docs/lab08/` | **V7** Window + keyset scrolling — `GET /api/books/scroll`, compared with offset paging in `/api/lab8/scroll` |
 | 9 | Transactions and schema versioning: `@Transactional`, rollback rules, propagation, isolation, `@Version`, Flyway | `db/migration/V1..V5`, `domain/{Account,TransferAudit}`, `service/{TransferService,TransferAuditService,AccountService}`, `transaction/*Lab`, `api/Lab9Controller` → `/api/lab9/*`, `web/TransactionPageController` → `/transactions`, `static/console.html`; report: `docs/lab09/` | — (no individual variant); PostgreSQL instead of H2, Flyway |
+| 10 | Security: own `SecurityFilterChain`, users in the database, BCrypt, URL and method rules, CSRF | `security/*` (`SecurityConfiguration`, `DatabaseUserDetailsService`, `AppUser`, `MethodSecurityConfiguration`, `AdminUserService`), `db/migration/V6__security.sql`, `@PreAuthorize` on `BookService.delete`, `web/{LoginController,AdminController,SecurityPageController}` → `/login`, `/admin`, `/security`, `api/Lab10Controller` → `/api/lab10/*`; report: `docs/lab10/` | **V7** remember-me with a persistent token table — `V7__remember_me.sql`, `persistent_logins` |
 
 ### Lab 7: the contract of `/api/books`
 

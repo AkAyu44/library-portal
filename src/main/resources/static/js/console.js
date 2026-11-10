@@ -71,7 +71,21 @@ const LABS = [
         { m: 'GET', path: '/api/lab9/migrations', title: 'Task E: flyway_schema_history' },
         { m: 'POST', path: '/api/lab9/reset', title: 'Reset Alice and Bob' },
     ]},
+    { lab: 'Lab 10 · Security', items: [
+        { m: 'GET', path: '/api/lab10/me', title: 'Who am I + CSRF token' },
+        { m: 'POST', path: '/api/lab10/method-security', params: [q('bookId', '999999')], title: 'Task 3.2: URL rule passes, @PreAuthorize decides' },
+        { m: 'DELETE', path: '/api/books/{id}', params: [p('id', '999999')], title: 'Task 3.1: DELETE as USER → 403' },
+        { m: 'GET', path: '/actuator/env/{name}', params: [p('name', 'app.owner')], title: 'Actuator: ADMIN only' },
+    ]},
 ];
+
+// Lab 10: every non-GET request needs the CSRF token of this session; a static page has no Thymeleaf
+// to put it in, so it is read from /api/lab10/me and sent in the X-CSRF-TOKEN header
+async function csrfHeader() {
+    const response = await fetch('./api/lab10/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    const me = await response.json();
+    return { [me.csrf.headerName]: me.csrf.token };
+}
 
 const list = document.getElementById('list');
 const editor = document.getElementById('editor');
@@ -150,6 +164,9 @@ async function send(item, form) {
     if (body) {
         init.body = body.value;
         init.headers['Content-Type'] = 'application/json';
+    }
+    if (item.m !== 'GET') {
+        Object.assign(init.headers, await csrfHeader());
     }
     output.replaceChildren(el('p', { class: 'muted' }, 'Sending…'));
     const started = performance.now();

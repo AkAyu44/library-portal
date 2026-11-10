@@ -1,0 +1,61 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-10T13:36:44.861+05:00  INFO 23644 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : Starting LibraryPortalApplication v1.0.0 using Java 25.0.2 with PID 23644 (C:\Users\kuatw\code\library-portal\target\library-portal-1.0.0.jar started by kuatw in C:\Users\kuatw\code\library-portal)
+2026-11-10T13:36:44.865+05:00  INFO 23644 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-10T13:36:46.636+05:00  INFO 23644 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-10T13:36:46.723+05:00  INFO 23644 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 71 ms. Found 6 JPA repository interfaces.
+2026-11-10T13:36:48.144+05:00  INFO 23644 --- [library-portal] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-10T13:36:48.160+05:00  INFO 23644 --- [library-portal] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-10T13:36:48.161+05:00  INFO 23644 --- [library-portal] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-10T13:36:48.200+05:00  INFO 23644 --- [library-portal] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3247 ms
+2026-11-10T13:36:48.785+05:00  INFO 23644 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-10T13:36:49.024+05:00  INFO 23644 --- [library-portal] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5ad40184
+2026-11-10T13:36:49.027+05:00  INFO 23644 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-10T13:36:49.054+05:00  INFO 23644 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab (PostgreSQL 16.14)
+2026-11-10T13:36:49.167+05:00  INFO 23644 --- [library-portal] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 7 migrations (execution time 00:00.047s)
+2026-11-10T13:36:49.194+05:00  INFO 23644 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 7
+2026-11-10T13:36:49.198+05:00  INFO 23644 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-10T13:36:49.362+05:00  INFO 23644 --- [library-portal] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-10T13:36:49.472+05:00  INFO 23644 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-10T13:36:50.075+05:00  INFO 23644 --- [library-portal] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-10T13:36:50.194+05:00  INFO 23644 --- [library-portal] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.14
+	Default catalog/schema: springlab/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-10T13:36:51.427+05:00  INFO 23644 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-10T13:36:51.497+05:00  INFO 23644 --- [library-portal] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-10T13:36:51.623+05:00  INFO 23644 --- [library-portal] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-10T13:36:52.726+05:00  INFO 23644 --- [library-portal] [           main] kz.iitu.library.notify.HtmlNotifier      : HTML notifier initialized
+2026-11-10T13:36:52.997+05:00  INFO 23644 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-10 13:36:52 1. Constructor called
+2026-11-10T13:36:52.998+05:00  INFO 23644 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-10 13:36:52 2. @PostConstruct executed
+2026-11-10T13:36:53.539+05:00  INFO 23644 --- [library-portal] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-11-10T13:36:53.871+05:00  INFO 23644 --- [library-portal] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-10T13:36:54.751+05:00  INFO 23644 --- [library-portal] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-11-10T13:36:54.850+05:00  INFO 23644 --- [library-portal] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-10T13:36:54.863+05:00  INFO 23644 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : Started LibraryPortalApplication in 10.653 seconds (process running for 11.326)
+2026-11-10T13:36:54.950+05:00  INFO 23644 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Bean definitions in total: 617
+2026-11-10T13:36:54.951+05:00  INFO 23644 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Notifier implementations: [console, email, html, noop]
+2026-11-10T13:36:54.951+05:00  INFO 23644 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Type of the bookService bean: kz.iitu.library.service.BookService$$SpringCGLIB$$1
+Hibernate: 
+    select
+        count(*) 
+    from
+        author a1_0
+2026-11-10T13:36:55.059+05:00  WARN 23644 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-10T13:36:55.059+05:00  WARN 23644 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'

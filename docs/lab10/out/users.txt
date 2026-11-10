@@ -1,0 +1,32 @@
+ username |                        password_hash                         | len | enabled 
+----------+--------------------------------------------------------------+-----+---------
+ user     | $2a$10$tSXKEsOH6zWJeUPGpZYXm.N3nuFyinPmm5XZ1Z9M.p2xXexah4Ux2 |  60 | t
+ admin    | $2a$10$ic5AUmxBoLebba31aohkx.vZSiwAqKTjo4vNgw4Bqq9IG85d8oihO |  60 | t
+ reader   | $2a$10$FHbI1U7MhnXPkyVXZxQyD.w7bGjTqr3G9HmYtsUb92HePxvFRvADy |  60 | t
+(3 rows)
+
+ username | role  
+----------+-------
+ user     | USER
+ admin    | ADMIN
+ admin    | USER
+ reader   | USER
+(4 rows)
+
+### reader disabled: update app_user set enabled = false where username = 'reader'
+UPDATE 1
+HTTP/1.1 302 
+Set-Cookie: remember-me=; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=/
+Location: http://localhost:8080/login?error
+This account is disabled. Ask an administrator to enable it.
+UPDATE 1
+### wrong password for an existing user
+HTTP/1.1 302 
+Set-Cookie: remember-me=; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=/
+Location: http://localhost:8080/login?error
+Invalid username or password.
+### an unknown user — the same answer
+HTTP/1.1 302 
+Set-Cookie: remember-me=; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=/
+Location: http://localhost:8080/login?error
+Invalid username or password.

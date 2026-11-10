@@ -19,14 +19,20 @@
 
 <main class="page">
     <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow"><span>RWPSF 3305 · IITU ·</span> <span class="nowrap">Laboratory works 1–9</span></p>
+        <p class="eyebrow"><span>RWPSF 3305 · IITU ·</span> <span class="nowrap">Laboratory works 1–10</span></p>
         <h1 id="page-title">Library Portal</h1>
-        <p class="lead">Final educational project — RWPSF 3305, IITU. One application, all topics of laboratory works 1–9.
+        <p class="lead">Final educational project — RWPSF 3305, IITU. One application, all topics of laboratory works 1–10.
             This page is a static resource (Lab 5): it is served from <code>static/index.html</code> without a controller.</p>
     </section>
 
     <!-- Lab 9: the convenient interfaces; the cards below stay as the direct links to every endpoint -->
     <section class="cards" aria-label="Convenient interfaces">
+        <article class="card card-feature">
+            <h2 class="card-title"><span class="card-kicker">Lab 10 · workbench</span>Security</h2>
+            <p class="note">Who you are and how you signed in, the access matrix for anonymous / user / admin,
+                the CSRF experiment, @PreAuthorize and the remember-me token — behind buttons.</p>
+            <a class="button" href="security">Open the security workbench</a>
+        </article>
         <article class="card card-feature">
             <h2 class="card-title"><span class="card-kicker">Lab 9 · workbench</span>Transactions</h2>
             <p class="note">Transfers, rollback, propagation, isolation, optimistic locking and the Flyway history —
@@ -34,7 +40,7 @@
             <a class="button" href="transactions">Open the workbench</a>
         </article>
         <article class="card card-feature">
-            <h2 class="card-title"><span class="card-kicker">Labs 1–9</span>API console</h2>
+            <h2 class="card-title"><span class="card-kicker">Labs 1–10</span>API console</h2>
             <p class="note">Every endpoint of every lab with editable parameters, POST/PUT/DELETE included,
                 status code and a readable response.</p>
             <a class="button" href="console.html">Open the console</a>
@@ -208,7 +214,35 @@
                     <code class="endpoint endpoint-static">/api/lab9/optimistic-lock</code></li>
             </ul>
         </article>
+
+        <article class="card card-wide">
+            <div class="card-head">
+                <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                </span>
+                <h2 class="card-title"><span class="card-kicker">Lab 10</span>Spring Security</h2>
+            </div>
+            <ul class="endpoints endpoints-row">
+                <li><a class="endpoint" href="login">/login</a>
+                    <span class="note">own login page</span></li>
+                <li><a class="endpoint" href="security">/security</a>
+                    <span class="note">workbench</span></li>
+                <li><a class="endpoint" href="admin">/admin</a>
+                    <span class="note">ROLE_ADMIN · app_user hashes</span></li>
+                <li><a class="endpoint" href="api/lab10/me">/api/lab10/me</a>
+                    <span class="note">who am I + CSRF token</span></li>
+                <li><a class="endpoint" href="nowhere">/nowhere</a>
+                    <span class="note">no rule → denyAll()</span></li>
+                <li><span class="method method-post">POST</span>
+                    <code class="endpoint endpoint-static">/api/lab10/method-security?bookId=999999</code>
+                    <span class="note">@PreAuthorize</span></li>
+                <li><span class="tag">variant 7</span>
+                    <span class="note">remember-me · persistent_logins</span></li>
+            </ul>
+        </article>
     </section>
 </main>
+<!-- Lab 10: draws the signed-in user and the Sign out button into the navbar -->
+<script src="js/session.js"></script>
 </body>
 </html>

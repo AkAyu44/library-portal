@@ -1,0 +1,62 @@
+### curl -i localhost:8080/books (browser-like Accept)
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=D2E88677E5446F343F4907F9580C2666; Path=/; HttpOnly
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Location: http://localhost:8080/login
+Content-Length: 0
+Date: Tue, 10 Nov 2026 08:12:44 GMT
+
+
+### curl -i localhost:8080/api/books
+HTTP/1.1 401 
+Set-Cookie: JSESSIONID=156E3AD26270423EFBAC943F2AD3CB43; Path=/; HttpOnly
+WWW-Authenticate: Basic realm="Realm", charset="UTF-8"
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 0
+Date: Tue, 10 Nov 2026 08:12:44 GMT
+
+
+### curl -s localhost:8080/login | head
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>Please sign in</title>
+    <link href="/default-ui.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="content">
+      <form class="login-form" method="post" action="/login">
+        <h2>Please sign in</h2>
+
+        <p>
+          <label for="username" class="screenreader">Username</label>
+          <input type="text" id="username" name="username" placeholder="Username" required autofocus>
+        </p>
+        <p>
+          <label for="password" class="screenreader">Password</label>
+          <input type="password" id="password" name="password" placeholder="Password" required>
+        </p>
+
+<input name="_csrf" type="hidden" value="6RaIt6UxZh3Aq4np3FYVCB6Ht9DpUSqxIosC047jy4CG1AdG2HW7hZBXBS_tn-3R63shOCuwmuiNMkmcRLk3srmA_Oa07GV-" />
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+
+
+
+    </div>
+  </body>
+</html>

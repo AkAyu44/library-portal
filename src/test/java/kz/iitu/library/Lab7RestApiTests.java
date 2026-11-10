@@ -28,6 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** Lab 7: the REST contract — DTOs, status codes, problem details, HATEOAS (variant 7), OpenAPI. */
 @SpringBootTest
 @AutoConfigureMockMvc
+@LegacyLabAdmin
 class Lab7RestApiTests {
 
     private static final AtomicInteger SEQ = new AtomicInteger();

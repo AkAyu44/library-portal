@@ -1,0 +1,196 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-10T13:13:54.546+05:00  INFO 15232 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : Starting LibraryPortalApplication v1.0.0 using Java 25.0.2 with PID 15232 (C:\Users\kuatw\code\library-portal\target\library-portal-1.0.0.jar started by kuatw in C:\Users\kuatw\code\library-portal)
+2026-11-10T13:13:54.554+05:00  INFO 15232 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-10T13:13:57.036+05:00  INFO 15232 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-10T13:13:57.124+05:00  INFO 15232 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 5 JPA repository interfaces.
+2026-11-10T13:13:59.014+05:00  INFO 15232 --- [library-portal] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-10T13:13:59.056+05:00  INFO 15232 --- [library-portal] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-10T13:13:59.056+05:00  INFO 15232 --- [library-portal] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-10T13:13:59.112+05:00  INFO 15232 --- [library-portal] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4424 ms
+2026-11-10T13:13:59.817+05:00  INFO 15232 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-10T13:14:00.096+05:00  INFO 15232 --- [library-portal] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1115be8c
+2026-11-10T13:14:00.098+05:00  INFO 15232 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-10T13:14:00.133+05:00  INFO 15232 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab (PostgreSQL 16.14)
+2026-11-10T13:14:00.276+05:00  INFO 15232 --- [library-portal] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.068s)
+2026-11-10T13:14:00.307+05:00  INFO 15232 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 5
+2026-11-10T13:14:00.311+05:00  INFO 15232 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-10T13:14:00.511+05:00  INFO 15232 --- [library-portal] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-10T13:14:00.606+05:00  INFO 15232 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-10T13:14:01.361+05:00  INFO 15232 --- [library-portal] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-10T13:14:01.485+05:00  INFO 15232 --- [library-portal] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.14
+	Default catalog/schema: springlab/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-10T13:14:02.940+05:00  INFO 15232 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-10T13:14:03.014+05:00  INFO 15232 --- [library-portal] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-10T13:14:03.166+05:00  INFO 15232 --- [library-portal] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-10T13:14:04.611+05:00  INFO 15232 --- [library-portal] [           main] kz.iitu.library.notify.HtmlNotifier      : HTML notifier initialized
+2026-11-10T13:14:04.853+05:00  INFO 15232 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-10 13:14:04 1. Constructor called
+2026-11-10T13:14:04.854+05:00  INFO 15232 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-10 13:14:04 2. @PostConstruct executed
+2026-11-10T13:14:05.422+05:00  INFO 15232 --- [library-portal] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-11-10T13:14:05.721+05:00  INFO 15232 --- [library-portal] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-10T13:14:06.698+05:00  INFO 15232 --- [library-portal] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 5 endpoints beneath base path '/actuator'
+2026-11-10T13:14:06.844+05:00  INFO 15232 --- [library-portal] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-10T13:14:06.860+05:00  INFO 15232 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : Started LibraryPortalApplication in 13.207 seconds (process running for 14.136)
+2026-11-10T13:14:06.957+05:00  INFO 15232 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Bean definitions in total: 585
+2026-11-10T13:14:06.957+05:00  INFO 15232 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Notifier implementations: [console, email, html, noop]
+2026-11-10T13:14:06.958+05:00  INFO 15232 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Type of the bookService bean: kz.iitu.library.service.BookService$$SpringCGLIB$$1
+Hibernate: 
+    select
+        count(*) 
+    from
+        author a1_0
+2026-11-10T13:14:07.077+05:00  WARN 15232 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-10T13:14:07.077+05:00  WARN 15232 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-10T13:14:15.740+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-10T13:14:15.741+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-10T13:14:15.742+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-10T13:14:16.469+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:14:16.470+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:14:16.474+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:14:16.616+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:14:16.618+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 147 ms
+2026-11-10T13:14:16.619+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 1 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:14:16.620+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:14:17.646+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:14:17.647+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:14:17.648+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:14:17.662+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:14:17.663+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 17 ms
+2026-11-10T13:14:17.663+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 1 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:14:17.664+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:14:17.895+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:14:17.895+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:14:17.896+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:14:17.909+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:14:17.910+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 14 ms
+2026-11-10T13:14:17.911+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 1 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:14:17.911+05:00  INFO 15232 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success

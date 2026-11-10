@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · Library Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('login', '/login')}"></div>
+
+<main class="page login-page">
+    <section class="panel login-card">
+        <p class="eyebrow"><span>Lab 10 ·</span> <span class="nowrap">Spring Security</span></p>
+        <h1>Sign in</h1>
+
+        <!-- ?error and ?logout are set by Spring Security's failure and logout handlers -->
+        <p th:if="${errorMessage}" class="alert" role="alert" th:text="${errorMessage}">Invalid username or password.</p>
+        <p th:if="${param.logout}" class="flash" role="status">You have been signed out.</p>
+
+        <!-- POST /login is not a controller: UsernamePasswordAuthenticationFilter reads these two fields.
+             th:action makes Thymeleaf add the hidden _csrf field (task 4.1). -->
+        <form class="login-form" th:action="@{/login}" method="post">
+            <label>Username
+                <input type="text" name="username" autocomplete="username" required autofocus>
+            </label>
+            <label>Password
+                <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <!-- Variant 7: the parameter name RememberMeServices looks for -->
+            <label class="check">
+                <input type="checkbox" name="remember-me">
+                Remember me on this computer for 14 days
+            </label>
+            <button type="submit">Sign in</button>
+        </form>
+
+        <details class="login-demo">
+            <summary>Demo accounts of this laboratory work</summary>
+            <table class="wb-table">
+                <tr><th>Username</th><th>Password</th><th>Roles</th></tr>
+                <tr><td><code>user</code></td><td><code>user123</code></td><td>USER</td></tr>
+                <tr><td><code>reader</code></td><td><code>user123</code></td><td>USER</td></tr>
+                <tr><td><code>admin</code></td><td><code>admin123</code></td><td>USER, ADMIN</td></tr>
+            </table>
+            <p class="hint">Teaching passwords for a local machine only. The database keeps their BCrypt hashes, not
+                these strings: <code>user</code> and <code>reader</code> share a password but not a hash.</p>
+        </details>
+    </section>
+</main>
+</body>
+</html>

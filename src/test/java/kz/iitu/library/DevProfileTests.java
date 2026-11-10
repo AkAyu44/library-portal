@@ -13,6 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** Lab 3: application-dev.yml overrides application.yml; the dev banner bean is the only one. */
 @SpringBootTest
 @AutoConfigureMockMvc
+@LegacyLabAdmin
 @ActiveProfiles("dev")
 class DevProfileTests {
 

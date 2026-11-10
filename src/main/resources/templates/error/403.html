@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>403 Forbidden · Library Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('', '/')}"></div>
+
+<!-- Lab 10: Spring Boot renders error/403.html for the 403 that AccessDeniedHandlerImpl sends;
+     the status code stays 403 — only the page is nicer than the Whitelabel one. -->
+<main class="page">
+    <section class="panel not-found">
+        <p class="eyebrow"><span>HTTP 403 ·</span> <span class="nowrap">Forbidden</span></p>
+        <h1>You are signed in, but this is not for you</h1>
+        <p>You are <strong sec:authentication="name">user</strong>
+            with <code sec:authentication="principal.authorities">[ROLE_USER]</code>,
+            and the page <code th:text="${path}">/admin</code> needs a role you do not have.</p>
+        <p class="muted">An anonymous visitor would have been sent to the login page instead. A signed-in user who lacks
+            the role gets this 403 — both decisions are made by <code>ExceptionTranslationFilter</code>.</p>
+        <p><a class="button" th:href="@{/security}">Open the security workbench</a></p>
+    </section>
+</main>
+</body>
+</html>

@@ -16,6 +16,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // so the override of lab 8 (ddl-auto=none) is no longer needed
 @SpringBootTest
 @AutoConfigureMockMvc
+@LegacyLabAdmin
 @ActiveProfiles("prod")
 class ProdProfileTests {
 

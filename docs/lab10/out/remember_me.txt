@@ -1,0 +1,29 @@
+### 1. log in with remember-me=on
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=533939A07EAD39F730891D8B4A62CCFB; Path=/; HttpOnly
+Set-Cookie: remember-me=RGVuRXpaUVVzeWp4dDh1SWJ5QU9pZyUzRCUzRDpsbmVkbURUVW5CeiUyQjBGNUxzV1ZaUXclM0QlM0Q; Expires=Tue, 24 Nov 2026 08:37:02 GMT; Max-Age=1209600; Path=/; HttpOnly
+Location: http://localhost:8080/
+ username |  series  |  token   |        last_used        
+----------+----------+----------+-------------------------
+ user     | DenEzZQU | lnedmDTU | 2026-11-10 13:37:02.957
+(1 row)
+
+### 2. only the remember-me cookie, no JSESSIONID (the browser was restarted)
+HTTP/1.1 200 
+Set-Cookie: remember-me=RGVuRXpaUVVzeWp4dDh1SWJ5QU9pZyUzRCUzRDpnak8lMkY5bGliWmx3cFhvQzRxUGJKTXclM0QlM0Q; Expires=Tue, 24 Nov 2026 08:37:03 GMT; Max-Age=1209600; Path=/; HttpOnly
+Set-Cookie: JSESSIONID=247E033E675F380ACCF1F34EB9B4308D; Path=/; HttpOnly
+{"authenticated":true,"username":"user","authorities":["ROLE_USER"],"authentication":"RememberMeAuthenticationToken","rememberMe":true}
+ username |  series  |  token   |       last_used        
+----------+----------+----------+------------------------
+ user     | DenEzZQU | gjO/9lib | 2026-11-10 13:37:03.22
+(1 row)
+
+### 3. logout deletes the row and the cookie
+HTTP/1.1 302 
+Set-Cookie: remember-me=; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=/
+Location: http://localhost:8080/login?logout
+ remembered_browsers 
+---------------------
+                   0
+(1 row)
+

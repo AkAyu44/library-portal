@@ -1,0 +1,28 @@
+### 1. GET /books anonymous
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=22B3EF2F00AEC23CFFEAE84DDF525559; Path=/; HttpOnly
+Location: http://localhost:8080/login
+### 2. GET /login (take token)
+token: WG_NGAok...
+### 3. POST /login user/user123
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=E979C6F5B8832D58043E963FF9451EC6; Path=/; HttpOnly
+Location: http://localhost:8080/
+### 4. GET /books as user
+HTTP/1.1 200 
+### 5. GET /nowhere as user (no rule)
+HTTP/1.1 403 
+### 6. GET /api/books as user (no rule -> denyAll)
+HTTP/1.1 403 
+### 7. GET /nowhere anonymous
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=59A524858E8F24AC89FCA256EC8221AD; Path=/; HttpOnly
+Location: http://localhost:8080/login
+token from /books/new form: xq3ibY-r...
+### 8. POST /logout with the token
+HTTP/1.1 302 
+Location: http://localhost:8080/?logout
+### 9. GET /books after logout
+HTTP/1.1 302 
+Set-Cookie: JSESSIONID=D1CBABFF196CFD19CCD10E5F1E61DF26; Path=/; HttpOnly
+Location: http://localhost:8080/login

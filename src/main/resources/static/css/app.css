@@ -864,3 +864,49 @@ button.danger:hover { background: var(--danger-strong); }
 .card-feature .button { align-self: flex-start; }
 .section-title { margin: var(--space-6) 0 var(--space-4); font-size: 1.25rem; }
 @media (min-width: 1024px) { .card-wide-2 { grid-column: span 2; } }
+
+/* ------------------------------------------------------------------ Lab 10: security */
+.user-chip { display: inline-flex; align-items: center; gap: var(--space-2); margin-left: var(--space-2);
+    padding: 3px 4px 3px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.1);
+    color: #ffffff; font-size: 0.85rem; }
+.user-chip .user-name { font-weight: 700; }
+.user-chip .user-roles { color: rgba(255, 255, 255, 0.7); font-family: Consolas, monospace; font-size: 0.78rem; }
+.user-chip form { margin: 0; }
+.user-chip button { margin: 0; min-height: 0; padding: 4px 12px; font-size: 0.8rem; border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.16); box-shadow: none; }
+.user-chip button:hover { background: rgba(255, 255, 255, 0.28); }
+.navbar a.signin { margin-left: var(--space-2); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: var(--radius-pill); }
+/* lab 10 added three items to the bar: tighter links keep it on one line on a laptop screen */
+@media (min-width: 761px) and (max-width: 1440px) {
+    .navbar a { padding: var(--space-2) 10px; font-size: 0.9rem; }
+    .user-chip .user-roles { display: none; }
+    .user-chip:hover .user-roles { display: inline; }
+}
+
+.login-page { display: flex; justify-content: center; }
+.login-card { width: 100%; max-width: 440px; }
+.login-form { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.login-form label { display: grid; gap: var(--space-1); font-weight: 600; }
+.login-form label.check { display: flex; align-items: center; gap: var(--space-2); font-weight: 400; }
+.login-form button { justify-self: start; }
+.login-demo { margin-top: var(--space-5); }
+.login-demo summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+
+.hash code { word-break: break-all; font-size: 0.82rem; }
+.hash-alg { color: var(--accent-strong); font-weight: 700; }
+.hash-salt { color: var(--warn-text); background: var(--warn-bg); }
+td form button.danger { background: var(--danger); }
+
+.sec-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-3) 0; }
+.sec-actions form, .sec-actions button { margin: 0; }
+.sec-remember { display: grid; gap: var(--space-4); }
+@media (min-width: 900px) { .sec-remember { grid-template-columns: 1fr 1fr; } }
+.matrix td.res { font-family: Consolas, monospace; font-size: 0.85rem; font-weight: 700; text-align: center; }
+.matrix th.current { color: var(--accent-strong); }
+.res-ok { background: var(--success-bg); color: var(--success-text); }
+.res-deny { background: var(--danger-bg); color: var(--danger-text); }
+.res-login { background: var(--warn-bg); color: var(--warn-text); }
+.link-button { margin: 0; padding: 0; min-height: 0; background: none; box-shadow: none; color: var(--accent);
+    text-decoration: underline; font-size: inherit; }
+.link-button:hover { background: none; box-shadow: none; color: var(--accent-strong); }
+#csrf-out .status, #method-out .status { margin-right: var(--space-2); }

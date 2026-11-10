@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 
 <!-- navbar(active, self): self is the address of the current page, used by the language links -->
@@ -7,18 +7,35 @@
     <a class="brand" th:href="@{/}" th:text="#{app.title}">Library Portal</a>
     <a th:href="@{/books}" th:classappend="${active == 'books'} ? 'current'"
        th:text="#{nav.catalogue}">Catalogue</a>
-    <a th:href="@{/books/new}" th:classappend="${active == 'new'} ? 'current'"
+    <!-- Lab 10: hiding a link is a courtesy; the URL rule /books/new → ADMIN is the control -->
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/books/new}" th:classappend="${active == 'new'} ? 'current'"
        th:text="#{nav.new}">New book</a>
     <!-- Lab 9: the convenient interfaces next to the direct links of the start page -->
     <a th:href="@{/transactions}" th:classappend="${active == 'transactions'} ? 'current'"
        th:text="#{nav.transactions}">Transactions</a>
     <a th:href="@{/console.html}" th:text="#{nav.console}">API console</a>
+    <!-- Lab 10: the security workbench and the administrator area -->
+    <a th:href="@{/security}" th:classappend="${active == 'security'} ? 'current'"
+       th:text="#{nav.security}">Security</a>
+    <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" th:classappend="${active == 'admin'} ? 'current'"
+       th:text="#{nav.admin}">Administration</a>
     <span class="lang">
         <a th:href="@{${self}(lang=en)}"
            th:classappend="${#locale.language == 'en'} ? 'current'">EN</a>
         <a th:href="@{${self}(lang=ru)}"
            th:classappend="${#locale.language == 'ru'} ? 'current'">RU</a>
     </span>
+    <!-- Lab 10, task 3.3: the page knows who is looking at it -->
+    <span class="user-chip" sec:authorize="isAuthenticated()">
+        <span class="user-name" sec:authentication="name">user</span>
+        <span class="user-roles" sec:authentication="principal.authorities">[ROLE_USER]</span>
+        <!-- logout changes state, so it is a POST form with the CSRF token, not a link -->
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" th:text="#{nav.signout}">Sign out</button>
+        </form>
+    </span>
+    <a sec:authorize="isAnonymous()" class="signin" th:href="@{/login}"
+       th:classappend="${active == 'login'} ? 'current'" th:text="#{nav.signin}">Sign in</a>
 </header>
 
 </body>
