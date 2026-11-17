@@ -910,3 +910,17 @@ td form button.danger { background: var(--danger); }
     text-decoration: underline; font-size: inherit; }
 .link-button:hover { background: none; box-shadow: none; color: var(--accent-strong); }
 #csrf-out .status, #method-out .status { margin-right: var(--space-2); }
+
+/* ---- Lab 11: token workbench ---- */
+.token-box { width: 100%; font-family: var(--font-mono); font-size: 0.82rem; padding: 10px; border-radius: 8px;
+    border: 1px solid var(--border, #c8cfdc); background: var(--surface, #fff); color: inherit; overflow-wrap: anywhere; }
+.token-parts { font-family: var(--font-mono); font-size: 0.8rem; overflow-wrap: anywhere; margin: var(--space-3) 0; }
+.tp-header { color: #c0392b; } .tp-payload { color: #8e44ad; } .tp-signature { color: #1f6feb; }
+pre.json { margin: 0; padding: 10px; border-radius: 8px; background: rgba(120,130,160,.12); font-size: 0.8rem; overflow-x: auto; }
+.status.st-pass { background: var(--success-bg); color: var(--success-text); }
+.status.st-fail { background: var(--danger-bg); color: var(--danger-text); }
+.status.st-skipped { background: rgba(120,130,160,.18); color: inherit; }
+.bad-verdict { color: var(--danger-text); }
+.wb-inline { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-3) 0; }
+.wb-inline label { display: flex; align-items: center; gap: 4px; }
+tr.ok-row td { background: var(--success-bg); } tr.bad-row td { background: var(--danger-bg); }

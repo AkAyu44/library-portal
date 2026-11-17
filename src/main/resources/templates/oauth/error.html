@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Authorization error · Library Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('tokens', '/oauth2/authorize')}"></div>
+<main class="page login-page">
+    <section class="panel login-card">
+        <p class="eyebrow"><span>Lab 11 ·</span> <span class="nowrap">OAuth 2.1</span></p>
+        <h1>Request refused</h1>
+        <p class="alert" role="alert"><code th:text="${error}">invalid_request</code> — <span th:text="${description}">why</span></p>
+        <p class="hint">The error is shown here and not sent to the redirect URI: an address that was not
+            verified must never receive the user (open redirect).</p>
+        <a class="button" th:href="@{/tokens}">Back to the token workbench</a>
+    </section>
+</main>
+</body>
+</html>

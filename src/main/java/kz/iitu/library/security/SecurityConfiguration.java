@@ -48,6 +48,16 @@ public class SecurityConfiguration {
                         "/css/**", "/js/**", "/img/**").permitAll()
                 // the security workbench and "who am I" answer anonymous visitors too
                 .requestMatchers("/security", "/api/lab10/me", "/actuator/health").permitAll()
+                // Lab 11: the token workbench and the pure, stateless parts of it are public; the resource API
+                // /api/lab11/invoices/** is public at the URL level because the bearer token is its credential
+                // (it answers 401 itself); the token endpoint is called by a program, not by a signed-in browser
+                .requestMatchers("/tokens", "/tokens/callback", "/oauth2/jwks", "/oauth2/token",
+                        "/.well-known/openid-configuration",
+                        "/api/lab11/sample", "/api/lab11/inspect", "/api/lab11/checklist", "/api/lab11/rbac/**",
+                        "/api/lab11/rbac", "/api/lab11/abac/**", "/api/lab11/abac", "/api/lab11/directory",
+                        "/api/lab11/invoices/**").permitAll()
+                // Lab 11: the consent page needs a signed-in user (anonymous visitors go to /login and come back)
+                .requestMatchers("/oauth2/authorize").hasAnyRole("USER", "ADMIN")
                 // the catalogue: reading for users, creating/editing/deleting for administrators
                 .requestMatchers("/books/new").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.GET, "/books/**").hasAnyRole("USER", "ADMIN")
@@ -61,6 +71,9 @@ public class SecurityConfiguration {
                         "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").hasAnyRole("USER", "ADMIN")
                 // an endpoint nobody wrote a rule for is closed, not open
                 .anyRequest().denyAll())
+            // Lab 11: the token endpoint has no session cookie to protect — the one-time code and the PKCE
+            // verifier are its credentials — so a CSRF token would only break non-browser clients
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/oauth2/token"))
             .formLogin(form -> form
                 .loginPage("/login")                 // our own template (LoginController)
                 .permitAll())
@@ -73,8 +86,8 @@ public class SecurityConfiguration {
                 .logoutSuccessUrl("/login?logout"))  // POST /logout; also deletes the remember-me row
             .exceptionHandling(errors -> errors
                 .authenticationEntryPoint(entryPoint()));
-        // csrf(): not mentioned, so it stays on with the defaults (session-stored token,
-        // checked on POST, PUT, PATCH and DELETE)
+        // csrf(): on with the defaults (session-stored token, checked on POST, PUT, PATCH and DELETE);
+        // since lab 11 only /oauth2/token is exempt
         return http.build();
     }
 

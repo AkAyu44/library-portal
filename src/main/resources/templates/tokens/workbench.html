@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Token workbench · Library Portal</title>
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <meta name="signed-in" th:content="${#authorization.expression('isAuthenticated()')}">
+    <meta name="client-id" th:content="${clientId}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('tokens', '/tokens')}"></div>
+
+<main class="page">
+    <p class="eyebrow"><span>Lab 11 ·</span> <span class="nowrap">Token-based and federated security</span></p>
+    <h1>Token workbench</h1>
+    <p class="muted wb-intro">Tasks A–F of laboratory work 11 on the live application: a JWT taken apart, the validation
+        checklist, the OAuth 2.1 / OIDC code flow with PKCE against a real authorization server, and the RBAC, ABAC and
+        invoice-API decisions. Issuer <code th:text="${issuer}">http://localhost:8080</code>, audience
+        <code th:text="${audience}">library-invoices-api</code>. All data is synthetic; keys live in memory and change on every restart.
+        <span sec:authorize="isAnonymous()"><a th:href="@{/login}">Sign in</a> to mint tokens and run the OAuth flow.</span></p>
+
+    <!-- =============================================================== task A -->
+    <section class="panel" id="task-a">
+        <div class="panel-head"><h2><span class="card-kicker">Task A</span>Inspect a JWT</h2></div>
+        <textarea id="token-input" class="token-box" rows="4" spellcheck="false"
+                  placeholder="Paste a synthetic token, or load one with the buttons below"></textarea>
+        <div class="sec-actions">
+            <button type="button" class="btn-small" id="load-sample">Handout sample</button>
+            <button type="button" class="btn-small" id="mint-valid" sec:authorize="isAuthenticated()">Mint a valid token (Alex)</button>
+            <button type="button" class="btn-small" id="mint-tampered" sec:authorize="isAuthenticated()">Mint a tampered token</button>
+            <button type="button" class="btn-small" id="inspect">Inspect</button>
+        </div>
+        <div id="inspect-out" aria-live="polite"></div>
+        <p class="hint">Decoding needs no key — anybody can read the three parts. Only the signature check (task B) says whether to believe them.
+            Never paste a real token anywhere: this one is synthetic and is not sent outside this server.</p>
+    </section>
+
+    <!-- =============================================================== task B -->
+    <section class="panel" id="task-b">
+        <div class="panel-head"><h2><span class="card-kicker">Task B</span>Validation checklist</h2>
+            <button type="button" class="btn-small" id="run-checklist">Run the 6 scenarios</button></div>
+        <div class="table-wrap"><table class="wb-table" id="checklist-table"></table></div>
+        <p class="hint">Each row builds a token with exactly one defect and sends it through the same validator the API uses.</p>
+    </section>
+
+    <!-- =============================================================== task C -->
+    <section class="panel" id="flow">
+        <div class="panel-head"><h2><span class="card-kicker">Task C</span>OAuth 2.1 and OpenID Connect</h2></div>
+        <div class="wb-grid">
+            <div>
+                <h3>Order the events</h3>
+                <table class="wb-table" id="order-table"></table>
+                <div class="sec-actions"><button type="button" class="btn-small" id="check-order">Check my order</button></div>
+                <div id="order-out" aria-live="polite"></div>
+            </div>
+            <div>
+                <h3>Run the real flow</h3>
+                <p class="muted">Authorization Code + PKCE (S256) with the <code>workbench</code> client; the user signs in with the
+                    ordinary form and consents on <code>/oauth2/authorize</code>.</p>
+                <div class="sec-actions">
+                    <button type="button" class="btn-small" id="start-flow" sec:authorize="isAuthenticated()">Start the flow</button>
+                    <a class="button" sec:authorize="isAnonymous()" th:href="@{/login}">Sign in first</a>
+                    <button type="button" class="link-button" id="clear-flow">Forget tokens</button>
+                </div>
+                <ol class="timeline" id="flow-steps"></ol>
+                <div id="flow-tokens"></div>
+                <p class="hint">Discovery: <a th:href="@{/.well-known/openid-configuration}">/.well-known/openid-configuration</a>,
+                    keys: <a th:href="@{/oauth2/jwks}">/oauth2/jwks</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="wb-grid">
+        <!-- =============================================================== task D -->
+        <section class="panel" id="task-d">
+            <div class="panel-head"><h2><span class="card-kicker">Task D</span>RBAC</h2></div>
+            <div class="table-wrap"><table class="wb-table" id="rbac-policy"></table></div>
+            <div class="table-wrap"><table class="wb-table" id="rbac-table"></table></div>
+            <form class="wb-inline" id="rbac-form">
+                <select name="role"><option>viewer</option><option>finance-analyst</option><option>billing-admin</option></select>
+                <select name="permission"><option>invoices:read</option><option>invoices:update</option>
+                    <option>reports:read</option><option>users:manage</option></select>
+                <button type="submit" class="btn-small">Ask the policy</button>
+            </form>
+            <div id="rbac-out" aria-live="polite"></div>
+        </section>
+
+        <!-- =============================================================== task E -->
+        <section class="panel" id="task-e">
+            <div class="panel-head"><h2><span class="card-kicker">Task E</span>ABAC</h2></div>
+            <div class="table-wrap"><table class="wb-table" id="abac-table"></table></div>
+            <form class="wb-inline" id="abac-form">
+                <select name="subjectDepartment"><option>finance</option><option>sales</option></select>
+                <select name="resourceDepartment"><option>finance</option><option>sales</option></select>
+                <select name="classification"><option>internal</option><option>public</option><option>confidential</option></select>
+                <label><input type="checkbox" name="deviceManaged" checked> managed device</label>
+                <label><input type="checkbox" name="useHour"> time window (extension)
+                    <input type="number" name="hour" min="0" max="23" value="14" style="width:4.5em"></label>
+                <button type="submit" class="btn-small">Evaluate</button>
+            </form>
+            <div id="abac-out" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <!-- =============================================================== task F -->
+    <section class="panel" id="task-f">
+        <div class="panel-head"><h2><span class="card-kicker">Task F</span>Secure API: GET /api/lab11/invoices/{id}</h2></div>
+        <form class="wb-inline" id="invoice-form">
+            <select name="invoice"><option>INV-1001</option><option>INV-1002</option><option>INV-1003</option><option>INV-1004</option></select>
+            <label><input type="checkbox" name="managed" checked> device managed (<code>X-Device-Managed</code>)</label>
+            <label><input type="checkbox" name="useToken" checked> send the token from the box in task A</label>
+            <button type="submit" class="btn-small">Send request</button>
+        </form>
+        <div id="invoice-out" aria-live="polite"></div>
+        <div class="panel-head" style="margin-top:1rem"><h3>Negative test cases</h3>
+            <button type="button" class="btn-small" id="run-negative" sec:authorize="isAuthenticated()">Run them</button></div>
+        <p sec:authorize="isAnonymous()" class="hint">Sign in to run the negative tests (they build defective tokens).</p>
+        <div class="table-wrap"><table class="wb-table" id="negative-table"></table></div>
+        <div class="panel-head" style="margin-top:1rem"><h3>Audit log</h3>
+            <button type="button" class="btn-small" id="refresh-audit">Refresh</button></div>
+        <div class="table-wrap"><table class="wb-table" id="audit-table"></table></div>
+        <p class="hint">Records carry subject, action, resource, decision, reason, policy version and the token's <code>jti</code> —
+            never the bearer token.</p>
+    </section>
+</main>
+<script th:src="@{/js/tokens.js}"></script>
+</body>
+</html>

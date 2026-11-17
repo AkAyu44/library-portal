@@ -17,6 +17,9 @@
     <!-- Lab 10: the security workbench and the administrator area -->
     <a th:href="@{/security}" th:classappend="${active == 'security'} ? 'current'"
        th:text="#{nav.security}">Security</a>
+    <!-- Lab 11: JWT, OAuth 2.1 / OIDC, RBAC, ABAC -->
+    <a th:href="@{/tokens}" th:classappend="${active == 'tokens'} ? 'current'"
+       th:text="#{nav.tokens}">Tokens</a>
     <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" th:classappend="${active == 'admin'} ? 'current'"
        th:text="#{nav.admin}">Administration</a>
     <span class="lang">

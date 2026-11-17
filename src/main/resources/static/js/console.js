@@ -77,6 +77,17 @@ const LABS = [
         { m: 'DELETE', path: '/api/books/{id}', params: [p('id', '999999')], title: 'Task 3.1: DELETE as USER → 403' },
         { m: 'GET', path: '/actuator/env/{name}', params: [p('name', 'app.owner')], title: 'Actuator: ADMIN only' },
     ]},
+    { lab: 'Lab 11 · Tokens', items: [
+        { m: 'GET', path: '/api/lab11/sample', title: 'Task A: unsigned sample JWT' },
+        { m: 'GET', path: '/api/lab11/checklist', title: 'Task B: the six validation scenarios' },
+        { m: 'POST', path: '/api/lab11/mint', params: [q('person', 'alex', ['alex', 'sam', 'riley', 'sally']),
+            q('defect', 'VALID', ['VALID', 'EXPIRED', 'WRONG_ISSUER', 'WRONG_AUDIENCE', 'NO_SCOPE', 'ID_TOKEN', 'FOREIGN_KEY', 'TAMPERED', 'ALG_NONE', 'ALG_HS256'])], title: 'Mint a (defective) token' },
+        { m: 'GET', path: '/api/lab11/rbac', title: 'Task D: RBAC policy and requests' },
+        { m: 'GET', path: '/api/lab11/abac', title: 'Task E: the four ABAC cases' },
+        { m: 'GET', path: '/api/lab11/invoices/{id}', params: [p('id', 'INV-1001')], title: 'Task F: no bearer token → 401' },
+        { m: 'GET', path: '/api/lab11/negative-tests', title: 'Task F: negative test cases' },
+        { m: 'GET', path: '/api/lab11/audit', title: 'Task F: audit log' },
+    ]},
 ];
 
 // Lab 10: every non-GET request needs the CSRF token of this session; a static page has no Thymeleaf

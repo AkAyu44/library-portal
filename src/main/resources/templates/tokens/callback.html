@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Callback · Library Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('tokens', '/tokens')}"></div>
+<main class="page">
+    <p class="eyebrow"><span>Lab 11 ·</span> <span class="nowrap">Redirect URI of the client</span></p>
+    <h1>Finishing the sign-in…</h1>
+    <p class="muted">This page is the registered <code>redirect_uri</code>. It checks <code>state</code>, then exchanges
+        the code and the PKCE <code>code_verifier</code> at the token endpoint.</p>
+    <ol class="timeline" id="steps"></ol>
+    <p><a class="button" th:href="@{/tokens#flow}">Back to the workbench</a></p>
+</main>
+<script th:src="@{/js/tokens-callback.js}"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+### token endpoint: unknown code, no CSRF token, no session
+HTTP/1.1 400 
+Cache-Control: no-store
+{"error":"invalid_grant","error_description":"the code is unknown or was already used"}
+
+### authorization request without PKCE (browser page, signed in)
+invalid_request — PKCE is mandatory: code_challenge with code_challenge_method=S256
+
+### anonymous visitor on /oauth2/authorize
+302 http://localhost:8080/login

@@ -19,14 +19,20 @@
 
 <main class="page">
     <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow"><span>RWPSF 3305 · IITU ·</span> <span class="nowrap">Laboratory works 1–10</span></p>
+        <p class="eyebrow"><span>RWPSF 3305 · IITU ·</span> <span class="nowrap">Laboratory works 1–11</span></p>
         <h1 id="page-title">Library Portal</h1>
-        <p class="lead">Final educational project — RWPSF 3305, IITU. One application, all topics of laboratory works 1–10.
+        <p class="lead">Final educational project — RWPSF 3305, IITU. One application, all topics of laboratory works 1–11.
             This page is a static resource (Lab 5): it is served from <code>static/index.html</code> without a controller.</p>
     </section>
 
     <!-- Lab 9: the convenient interfaces; the cards below stay as the direct links to every endpoint -->
     <section class="cards" aria-label="Convenient interfaces">
+        <article class="card card-feature">
+            <h2 class="card-title"><span class="card-kicker">Lab 11 · workbench</span>Tokens</h2>
+            <p class="note">A JWT taken apart, the validation checklist, OAuth 2.1 / OIDC code flow with PKCE,
+                RBAC and ABAC decisions and the protected invoice API with its audit log.</p>
+            <a class="button" href="tokens">Open the token workbench</a>
+        </article>
         <article class="card card-feature">
             <h2 class="card-title"><span class="card-kicker">Lab 10 · workbench</span>Security</h2>
             <p class="note">Who you are and how you signed in, the access matrix for anonymous / user / admin,
@@ -215,6 +221,36 @@
             </ul>
         </article>
 
+        <article class="card card-wide">
+            <div class="card-head">
+                <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M16 7l3 3"/></svg>
+                </span>
+                <h2 class="card-title"><span class="card-kicker">Lab 11</span>Tokens: JWT, OAuth 2.1, OIDC, RBAC, ABAC</h2>
+            </div>
+            <ul class="endpoints endpoints-row">
+                <li><a class="endpoint" href="tokens">/tokens</a>
+                    <span class="note">workbench, tasks A–F</span></li>
+                <li><a class="endpoint" href=".well-known/openid-configuration">/.well-known/openid-configuration</a>
+                    <span class="note">OIDC discovery</span></li>
+                <li><a class="endpoint" href="oauth2/jwks">/oauth2/jwks</a>
+                    <span class="note">public signing key</span></li>
+                <li><a class="endpoint" href="api/lab11/sample">/api/lab11/sample</a>
+                    <span class="note">task A: unsigned sample JWT</span></li>
+                <li><a class="endpoint" href="api/lab11/checklist">/api/lab11/checklist</a>
+                    <span class="note">task B: six scenarios</span></li>
+                <li><a class="endpoint" href="api/lab11/rbac">/api/lab11/rbac</a>
+                    <span class="note">task D: RBAC</span></li>
+                <li><a class="endpoint" href="api/lab11/abac">/api/lab11/abac</a>
+                    <span class="note">task E: ABAC</span></li>
+                <li><a class="endpoint" href="api/lab11/invoices/INV-1001">/api/lab11/invoices/{id}</a>
+                    <span class="note">task F: 401 without a bearer token</span></li>
+                <li><a class="endpoint" href="api/lab11/negative-tests">/api/lab11/negative-tests</a>
+                    <span class="note">task F: negative cases</span></li>
+                <li><a class="endpoint" href="api/lab11/audit">/api/lab11/audit</a>
+                    <span class="note">task F: audit log</span></li>
+            </ul>
+        </article>
         <article class="card card-wide">
             <div class="card-head">
                 <span class="card-icon" aria-hidden="true">

@@ -5,7 +5,7 @@
 **Co-authors of individual labs:** Bekbaev Gibrat (labs 3, 4, 5)
 
 One Spring Boot application — a library catalogue — that combines the topics and
-individual variants of laboratory works 1–10. Every lab is not a separate demo, but a layer of
+individual variants of laboratory works 1–11. Every lab is not a separate demo, but a layer of
 the same system: the REST API from labs 1, 5 and 7, the IoC beans from lab 2, the configuration
 from lab 3, the aspects from lab 4 and the forms from lab 6 all work on the same `BookService`,
 which since lab 8 stores the catalogue in PostgreSQL through Spring Data JPA; since lab 9 the schema
@@ -64,6 +64,7 @@ holds the Lab 7 demonstration requests for the IntelliJ HTTP client.
 | 8 | Data access layer: PostgreSQL, entities, `@ManyToOne`/`@OneToMany`, `@ManyToMany`, derived and JPQL queries, bulk update, N+1, paging | `domain/{Book,Author,Tag}`, `repository/*Repository`, `persistence/{DataSeeder,QueryLab,SqlRecorder}`, `api/Lab8Controller` → `/api/lab8/*`, paged `GET /api/books`; report: `docs/lab08/` | **V7** Window + keyset scrolling — `GET /api/books/scroll`, compared with offset paging in `/api/lab8/scroll` |
 | 9 | Transactions and schema versioning: `@Transactional`, rollback rules, propagation, isolation, `@Version`, Flyway | `db/migration/V1..V5`, `domain/{Account,TransferAudit}`, `service/{TransferService,TransferAuditService,AccountService}`, `transaction/*Lab`, `api/Lab9Controller` → `/api/lab9/*`, `web/TransactionPageController` → `/transactions`, `static/console.html`; report: `docs/lab09/` | — (no individual variant); PostgreSQL instead of H2, Flyway |
 | 10 | Security: own `SecurityFilterChain`, users in the database, BCrypt, URL and method rules, CSRF | `security/*` (`SecurityConfiguration`, `DatabaseUserDetailsService`, `AppUser`, `MethodSecurityConfiguration`, `AdminUserService`), `db/migration/V6__security.sql`, `@PreAuthorize` on `BookService.delete`, `web/{LoginController,AdminController,SecurityPageController}` → `/login`, `/admin`, `/security`, `api/Lab10Controller` → `/api/lab10/*`; report: `docs/lab10/` | **V7** remember-me with a persistent token table — `V7__remember_me.sql`, `persistent_logins` |
+| 11 | Tokens: JWT inspection and validation, OAuth 2.1 / OIDC code flow with PKCE, RBAC, ABAC, protected API with audit log | `token/*` (`TokenValidator`, `TokenIssuer`, `AuthorizationServer`, `OAuthController`, `Rbac`, `Abac`, `InvoiceAccess`, `AuditTrail`, `Lab11Controller`), `templates/tokens`, `templates/oauth`, `static/js/tokens*.js` → `/tokens`, `/oauth2/*`, `/.well-known/openid-configuration`, `/api/lab11/*`; report: `docs/lab11/` | none (the handout has no individual variant) |
 
 ### Lab 7: the contract of `/api/books`
 

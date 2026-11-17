@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Authorize · Library Portal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('tokens', '/oauth2/authorize')}"></div>
+<main class="page login-page">
+    <section class="panel login-card">
+        <p class="eyebrow"><span>Lab 11 ·</span> <span class="nowrap">OAuth 2.1 consent</span></p>
+        <h1>Allow access?</h1>
+        <p>The application <strong th:text="${query['client_id']}">workbench</strong> asks to act for
+            <strong th:text="${person.name}">Alex</strong> (<span th:text="${#strings.listJoin(person.roles, ', ')}">viewer</span>,
+            department <span th:text="${person.department}">finance</span>) with these permissions:</p>
+        <ul>
+            <li th:each="s : ${scopes}"><code th:text="${s}">invoices:read</code></li>
+        </ul>
+        <p class="hint">You authenticated with the ordinary login form; this page is the second step — the
+            <em>consent</em>. The client never sees your password.</p>
+        <!-- the authorization request is carried in hidden fields and validated again on POST -->
+        <form th:action="@{/oauth2/authorize}" method="post" class="login-form">
+            <input type="hidden" name="client_id" th:value="${query['client_id']}">
+            <input type="hidden" name="redirect_uri" th:value="${query['redirect_uri']}">
+            <input type="hidden" name="scope" th:value="${query['scope']}">
+            <input type="hidden" name="state" th:value="${query['state']}">
+            <input type="hidden" name="nonce" th:value="${query['nonce']}">
+            <input type="hidden" name="code_challenge" th:value="${query['code_challenge']}">
+            <input type="hidden" name="code_challenge_method" th:value="${query['code_challenge_method']}">
+            <div class="sec-actions">
+                <button type="submit" name="decision" value="approve">Allow</button>
+                <button type="submit" name="decision" value="deny" class="btn-ghost">Deny</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
