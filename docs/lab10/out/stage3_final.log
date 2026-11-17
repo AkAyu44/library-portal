@@ -59,3 +59,989 @@ Hibernate:
         author a1_0
 2026-11-10T13:36:55.059+05:00  WARN 23644 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
 2026-11-10T13:36:55.059+05:00  WARN 23644 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-10T13:36:56.498+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-10T13:36:56.498+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-10T13:36:56.501+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:36:58.086+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:36:58.087+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:36:58.088+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:36:58.151+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:36:58.152+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 64 ms
+2026-11-10T13:36:58.152+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:36:58.153+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:36:58.924+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:36:58.924+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:36:58.925+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:36:58.935+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:36:58.936+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 10 ms
+2026-11-10T13:36:58.936+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:36:58.936+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:36:59.075+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Matrix admin 3880, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:36:59.076+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Matrix admin 3880, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:36:59.076+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+Hibernate: 
+    select
+        b1_0.id 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    where
+        upper(b1_0.title)=upper(?) 
+        and upper(a1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.country,
+        a1_0.name 
+    from
+        author a1_0 
+    where
+        upper(a1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-11-10T13:36:59.159+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Matrix admin 3880
+2026-11-10T13:36:59.160+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-10T13:36:59.180+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 103 ms
+2026-11-10T13:36:59.180+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=17, title='Matrix admin 3880', genre=NOVEL, year=2020}
+2026-11-10T13:36:59.181+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    order by
+        au1_0.id
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:36:59.735+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [999999]
+2026-11-10T13:36:59.735+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[999999]
+2026-11-10T13:36:59.737+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 2 ms
+2026-11-10T13:36:59.738+05:00 ERROR 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.delete(..) exception=AuthorizationDeniedException message=Access Denied
+2026-11-10T13:36:59.738+05:00  WARN 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE failure: Access Denied
+2026-11-10T13:36:59.921+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [999999]
+2026-11-10T13:36:59.921+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[999999]
+2026-11-10T13:36:59.922+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.delete(..)
+2026-11-10T13:36:59.923+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[999999]
+2026-11-10T13:36:59.923+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-10T13:36:59.924+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-10T13:36:59.924+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 1 ms
+2026-11-10T13:36:59.924+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        b1_0.author_id,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+2026-11-10T13:36:59.934+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.delete(..)
+2026-11-10T13:36:59.935+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 13 ms
+2026-11-10T13:36:59.935+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=false
+2026-11-10T13:36:59.935+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:37:00.585+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Genuine 28106, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:37:00.586+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Genuine 28106, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:37:00.586+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+Hibernate: 
+    select
+        b1_0.id 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    where
+        upper(b1_0.title)=upper(?) 
+        and upper(a1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.country,
+        a1_0.name 
+    from
+        author a1_0 
+    where
+        upper(a1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-11-10T13:37:00.592+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Genuine 28106
+2026-11-10T13:37:00.592+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-10T13:37:00.594+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 8 ms
+2026-11-10T13:37:00.594+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=18, title='Genuine 28106', genre=NOVEL, year=2020}
+2026-11-10T13:37:00.594+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:37:03.232+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:03.232+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:03.232+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:37:03.245+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:37:03.246+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 13 ms
+2026-11-10T13:37:03.246+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:37:03.246+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:37:08.222+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:08.223+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:08.224+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:37:08.238+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:37:08.238+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 16 ms
+2026-11-10T13:37:08.240+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:37:08.240+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:37:08.958+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:08.958+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:08.960+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:37:08.972+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:37:08.973+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 14 ms
+2026-11-10T13:37:08.974+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:37:08.974+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:37:09.506+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:09.506+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:09.507+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:37:09.521+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:37:09.522+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 14 ms
+2026-11-10T13:37:09.522+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:37:09.522+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:37:09.608+05:00  INFO 23644 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [999999]
+2026-11-10T13:37:09.608+05:00  INFO 23644 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[999999]
+2026-11-10T13:37:09.609+05:00  INFO 23644 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 0 ms
+2026-11-10T13:37:09.609+05:00 ERROR 23644 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] !! BookService.delete(..) exception=AuthorizationDeniedException message=Access Denied
+2026-11-10T13:37:09.609+05:00  WARN 23644 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE failure: Access Denied
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    order by
+        au1_0.id
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:37:11.909+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:11.910+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:11.911+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:37:11.925+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:37:11.926+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 15 ms
+2026-11-10T13:37:11.926+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:37:11.926+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-1] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:37:11.965+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Matrix check 2026-11-10T08:37:11.959Z, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:37:11.966+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Matrix check 2026-11-10T08:37:11.959Z, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:37:11.966+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+Hibernate: 
+    select
+        b1_0.id 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    where
+        upper(b1_0.title)=upper(?) 
+        and upper(a1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.country,
+        a1_0.name 
+    from
+        author a1_0 
+    where
+        upper(a1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-11-10T13:37:11.979+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Matrix check 2026-11-10T08:37:11.959Z
+2026-11-10T13:37:11.980+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-10T13:37:11.982+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 15 ms
+2026-11-10T13:37:11.982+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=19, title='Matrix check 2026-11-10T08:37:11.959Z', genre=NOVEL, year=2020}
+2026-11-10T13:37:11.982+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-10T13:37:11.989+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:11.990+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:11.990+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:37:12.005+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:37:12.006+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 16 ms
+2026-11-10T13:37:12.007+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:37:12.007+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    order by
+        au1_0.id
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-10T13:37:12.100+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_CREATE [BookCommand[title=Genuine 2026-11-10T08:37:12.095Z, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:37:12.100+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.create(..) args=[BookCommand[title=Genuine 2026-11-10T08:37:12.095Z, author=Csrf Demo, year=2020, genre=NOVEL, available=true, publishedOn=2020-01-01, tags=[]]]
+2026-11-10T13:37:12.100+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.create(..)
+Hibernate: 
+    select
+        b1_0.id 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    where
+        upper(b1_0.title)=upper(?) 
+        and upper(a1_0.name)=upper(?) 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.country,
+        a1_0.name 
+    from
+        author a1_0 
+    where
+        upper(a1_0.name)=upper(?)
+Hibernate: 
+    insert 
+    into
+        book
+        (archived, author_id, available, created_at, genre, published_on, title, version, year) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-11-10T13:37:12.111+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.notify.EmailNotifier     : EMAIL from no-reply@iitu.kz (retries=3) >> New book in the catalogue: Genuine 2026-11-10T08:37:12.095Z
+2026-11-10T13:37:12.111+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.create(..)
+2026-11-10T13:37:12.113+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.create(..) - 13 ms
+2026-11-10T13:37:12.114+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.create(..) returned=Book{id=20, title='Genuine 2026-11-10T08:37:12.095Z', genre=NOVEL, year=2020}
+2026-11-10T13:37:12.114+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_CREATE success
+2026-11-10T13:37:12.120+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-7] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:12.120+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-7] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-10T13:37:12.120+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-7] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-10T13:37:12.131+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-7] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-10T13:37:12.132+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-7] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 12 ms
+2026-11-10T13:37:12.132+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-7] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 2 containing kz.iitu.library.domain.Book instances
+2026-11-10T13:37:12.132+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-7] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-10T13:37:12.232+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_DELETE [999999]
+2026-11-10T13:37:12.233+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.delete(..) args=[999999]
+2026-11-10T13:37:12.234+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.delete(..)
+2026-11-10T13:37:12.234+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> CitationCache.evict(..) args=[999999]
+2026-11-10T13:37:12.234+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   -> CitationCache.evict(..)
+2026-11-10T13:37:12.234+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE]   <- CitationCache.evict(..)
+2026-11-10T13:37:12.234+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] CitationCache.evict(..) - 0 ms
+2026-11-10T13:37:12.234+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- CitationCache.evict(..) returned=null
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        b1_0.author_id,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+2026-11-10T13:37:12.236+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.delete(..)
+2026-11-10T13:37:12.237+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.delete(..) - 4 ms
+2026-11-10T13:37:12.238+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.delete(..) returned=false
+2026-11-10T13:37:12.238+05:00  INFO 23644 --- [library-portal] [nio-8080-exec-9] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_DELETE success
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?

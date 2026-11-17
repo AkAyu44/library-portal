@@ -2907,3 +2907,188 @@ Hibernate:
 2026-11-03T13:39:05.598+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-2] o.s.orm.jpa.JpaTransactionManager        : Closing JPA EntityManager after transaction
 2026-11-03T13:39:05.598+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 1 ms
 2026-11-03T13:39:05.598+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-2] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=19}, Account{id=2, owner='Bob', balance=500.00, version=10}]
+2026-11-03T14:15:19.994+05:00  WARN 35092 --- [library-portal] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=29m4s395ms484µs800ns).
+2026-11-03T14:22:41.180+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.findAll() args=[]
+2026-11-03T14:22:41.180+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-4] o.s.orm.jpa.JpaTransactionManager        : Creating new transaction with name [kz.iitu.library.service.AccountService.findAll]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-11-03T14:22:41.181+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-4] o.s.orm.jpa.JpaTransactionManager        : Opened new EntityManager [SessionImpl(212926046<open>)] for JPA transaction
+2026-11-03T14:22:41.181+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-4] o.s.orm.jpa.JpaTransactionManager        : Exposing JPA transaction as JDBC [org.springframework.orm.jpa.vendor.HibernateJpaDialect$HibernateConnectionHandle@4ec38bc9]
+2026-11-03T14:22:41.181+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.findAll()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T14:22:41.187+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-4] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.findAll()
+2026-11-03T14:22:41.188+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-4] o.s.orm.jpa.JpaTransactionManager        : Initiating transaction commit
+2026-11-03T14:22:41.188+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-4] o.s.orm.jpa.JpaTransactionManager        : Committing JPA transaction on EntityManager [SessionImpl(212926046<open>)]
+2026-11-03T14:22:41.188+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-4] o.s.orm.jpa.JpaTransactionManager        : Closing JPA EntityManager after transaction
+2026-11-03T14:22:41.188+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 8 ms
+2026-11-03T14:22:41.188+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-4] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=19}, Account{id=2, owner='Bob', balance=500.00, version=10}]
+Hibernate: 
+    select
+        ta1_0.id,
+        ta1_0.created_at,
+        ta1_0.message,
+        ta1_0.propagation 
+    from
+        transfer_audit ta1_0 
+    order by
+        ta1_0.id desc 
+    fetch
+        first ? rows only
+2026-11-03T14:22:44.641+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-03T14:22:44.641+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 10, sort: id: ASC]]
+2026-11-03T14:22:44.641+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Creating new transaction with name [kz.iitu.library.service.BookService.find]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-11-03T14:22:44.642+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Opened new EntityManager [SessionImpl(758016442<open>)] for JPA transaction
+2026-11-03T14:22:44.643+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Exposing JPA transaction as JDBC [org.springframework.orm.jpa.vendor.HibernateJpaDialect$HibernateConnectionHandle@6a86fd89]
+2026-11-03T14:22:44.643+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T14:22:44.643+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Found thread-bound EntityManager [SessionImpl(758016442<open>)] for JPA transaction
+2026-11-03T14:22:44.643+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Participating in existing transaction
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.id 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-03T14:22:44.716+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-8] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T14:22:44.716+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Initiating transaction commit
+2026-11-03T14:22:44.716+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Committing JPA transaction on EntityManager [SessionImpl(758016442<open>)]
+2026-11-03T14:22:44.716+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-8] o.s.orm.jpa.JpaTransactionManager        : Closing JPA EntityManager after transaction
+2026-11-03T14:22:44.717+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 74 ms
+2026-11-03T14:22:44.717+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 1 containing kz.iitu.library.domain.Book instances
+2026-11-03T14:22:44.717+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-8] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-03T14:23:01.615+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 1, size 3, sort: year: DESC]]
+2026-11-03T14:23:01.615+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 1, size 3, sort: year: DESC]]
+2026-11-03T14:23:01.615+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Creating new transaction with name [kz.iitu.library.service.BookService.find]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-11-03T14:23:01.615+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Opened new EntityManager [SessionImpl(783226145<open>)] for JPA transaction
+2026-11-03T14:23:01.616+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Exposing JPA transaction as JDBC [org.springframework.orm.jpa.vendor.HibernateJpaDialect$HibernateConnectionHandle@1ce28468]
+2026-11-03T14:23:01.616+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+2026-11-03T14:23:01.616+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Found thread-bound EntityManager [SessionImpl(783226145<open>)] for JPA transaction
+2026-11-03T14:23:01.616+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Participating in existing transaction
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.year desc 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id = any (?)
+2026-11-03T14:23:01.625+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-3] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-03T14:23:01.625+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Initiating transaction commit
+2026-11-03T14:23:01.627+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Committing JPA transaction on EntityManager [SessionImpl(783226145<open>)]
+2026-11-03T14:23:01.627+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-3] o.s.orm.jpa.JpaTransactionManager        : Closing JPA EntityManager after transaction
+2026-11-03T14:23:01.627+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 11 ms
+2026-11-03T14:23:01.627+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 2 of 3 containing kz.iitu.library.domain.Book instances
+2026-11-03T14:23:01.627+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-3] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+2026-11-03T14:30:12.631+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> AccountService.findAll() args=[]
+2026-11-03T14:30:12.632+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-5] o.s.orm.jpa.JpaTransactionManager        : Creating new transaction with name [kz.iitu.library.service.AccountService.findAll]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,readOnly
+2026-11-03T14:30:12.632+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-5] o.s.orm.jpa.JpaTransactionManager        : Opened new EntityManager [SessionImpl(1819092120<open>)] for JPA transaction
+2026-11-03T14:30:12.633+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-5] o.s.orm.jpa.JpaTransactionManager        : Exposing JPA transaction as JDBC [org.springframework.orm.jpa.vendor.HibernateJpaDialect$HibernateConnectionHandle@4629b7a6]
+2026-11-03T14:30:12.633+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> AccountService.findAll()
+Hibernate: 
+    select
+        a1_0.id,
+        a1_0.balance,
+        a1_0.owner_name,
+        a1_0.status,
+        a1_0.version 
+    from
+        accounts a1_0 
+    order by
+        a1_0.id
+2026-11-03T14:30:12.636+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-5] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- AccountService.findAll()
+2026-11-03T14:30:12.637+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-5] o.s.orm.jpa.JpaTransactionManager        : Initiating transaction commit
+2026-11-03T14:30:12.637+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-5] o.s.orm.jpa.JpaTransactionManager        : Committing JPA transaction on EntityManager [SessionImpl(1819092120<open>)]
+2026-11-03T14:30:12.637+05:00 DEBUG 35092 --- [library-portal] [nio-8080-exec-5] o.s.orm.jpa.JpaTransactionManager        : Closing JPA EntityManager after transaction
+2026-11-03T14:30:12.637+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.TimingAspect      : [TIME] AccountService.findAll() - 5 ms
+2026-11-03T14:30:12.637+05:00  INFO 35092 --- [library-portal] [nio-8080-exec-5] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- AccountService.findAll() returned=[Account{id=1, owner='Alice', balance=1000.00, version=19}, Account{id=2, owner='Bob', balance=500.00, version=10}]
+Hibernate: 
+    select
+        ta1_0.id,
+        ta1_0.created_at,
+        ta1_0.message,
+        ta1_0.propagation 
+    from
+        transfer_audit ta1_0 
+    order by
+        ta1_0.id desc 
+    fetch
+        first ? rows only
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.1.1:run (default-cli) on project library-portal: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
