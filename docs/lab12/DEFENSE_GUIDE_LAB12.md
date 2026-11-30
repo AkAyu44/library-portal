@@ -42,7 +42,8 @@
 .\mvnw test -Dgroups=integration    # весь контекст, настоящий сервер, Testcontainers
 ```
 
-Всего 156 тестов, 1 пропущен (Testcontainers без Docker); с запущенным Docker пропущенных нет.
+Всего 156 тестов, 0 падений, 0 пропущенных (прогон с запущенным Docker: `docs/lab12/out/raw_tests.log`). Без Docker Testcontainers-тест сам пропускается.
+Лог отдельного запуска контейнерного теста: `docs/lab12/out/testcontainers.log` (PostgreSQL 17 в контейнере, порт 58813, 32 секунды, первый раз с загрузкой образа).
 
 ## Возможные вопросы
 

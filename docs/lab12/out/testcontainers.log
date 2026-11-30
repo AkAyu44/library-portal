@@ -1,0 +1,184 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< kz.iitu:library-portal >-----------------------
+[INFO] Building library-portal 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (default) @ library-portal ---
+[INFO] argLine set to -javaagent:C:\\Users\\kuatw\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.14\\org.jacoco.agent-0.8.14-runtime.jar=destfile=C:\\Users\\kuatw\\code\\library-portal\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ library-portal ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] Copying 38 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ library-portal ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 133 source files with javac [debug parameters release 25] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ library-portal ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ library-portal ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 25 source files with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ library-portal ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+00:31:30.417 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+00:31:32.099 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+00:31:32.117 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+00:31:32.146 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 7812 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+00:31:32.170 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+00:31:32.174 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+00:31:32.255 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling docker image: testcontainers/ryuk:0.14.0. Please be patient; this may take some time but only needs to be done once.
+00:31:34.709 [docker-java-stream-1909986619] INFO tc.testcontainers/ryuk:0.14.0 -- Starting to pull image
+00:31:34.744 [docker-java-stream-1909986619] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+00:31:36.329 [docker-java-stream-1909986619] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  1 pending,  1 downloaded,  0 extracted, (0 bytes/? MB)
+00:31:36.330 [docker-java-stream-1909986619] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  1 pending,  1 downloaded,  1 extracted, (0 bytes/? MB)
+00:31:36.782 [docker-java-stream-1909986619] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  1 extracted, (1 MB/2 MB)
+00:31:36.784 [docker-java-stream-1909986619] INFO tc.testcontainers/ryuk:0.14.0 -- Pulling image layers:  0 pending,  2 downloaded,  2 extracted, (1 MB/2 MB)
+00:31:36.785 [docker-java-stream-1909986619] INFO tc.testcontainers/ryuk:0.14.0 -- Pull complete. 2 layers, pulled in 2s (downloaded 1 MB at 512 KB/s)
+00:31:36.785 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Image testcontainers/ryuk:0.14.0 pull took PT4.5308345S
+00:31:36.875 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+00:31:37.062 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 8aabad24e6947b7b3fa6644e94f0bc0b56e9571ff5c2162b59f4cfeaee6afd15
+00:31:37.732 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.8570447S
+00:31:37.748 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+00:31:37.748 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+00:31:37.749 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+[INFO] Running kz.iitu.library.tasks.TaskPostgresContainerTests
+00:31:37.787 [main] INFO tc.postgres:17-alpine -- Pulling docker image: postgres:17-alpine. Please be patient; this may take some time but only needs to be done once.
+00:31:39.239 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Starting to pull image
+00:31:39.240 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  0 pending,  0 downloaded,  0 extracted, (0 bytes/0 bytes)
+00:31:40.605 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  8 pending,  1 downloaded,  0 extracted, (0 bytes/? MB)
+00:31:41.004 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  7 pending,  2 downloaded,  0 extracted, (0 bytes/? MB)
+00:31:41.104 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  6 pending,  3 downloaded,  0 extracted, (0 bytes/? MB)
+00:31:41.303 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  5 pending,  4 downloaded,  0 extracted, (0 bytes/? MB)
+00:31:41.604 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  4 pending,  5 downloaded,  0 extracted, (3 MB/? MB)
+00:31:41.606 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  3 pending,  6 downloaded,  0 extracted, (3 MB/? MB)
+00:31:41.707 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  3 pending,  6 downloaded,  1 extracted, (3 MB/? MB)
+00:31:41.903 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  2 pending,  7 downloaded,  1 extracted, (4 MB/? MB)
+00:31:41.905 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  1 pending,  8 downloaded,  1 extracted, (4 MB/? MB)
+00:31:41.907 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  1 pending,  8 downloaded,  2 extracted, (4 MB/? MB)
+00:31:41.908 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  1 pending,  8 downloaded,  3 extracted, (4 MB/? MB)
+00:31:41.910 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  1 pending,  8 downloaded,  4 extracted, (4 MB/? MB)
+00:31:42.205 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  1 pending,  9 downloaded,  4 extracted, (8 MB/? MB)
+00:31:43.503 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  1 pending, 10 downloaded,  4 extracted, (33 MB/? MB)
+00:31:47.003 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  0 pending, 11 downloaded,  4 extracted, (109 MB/111 MB)
+00:31:49.105 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  0 pending, 11 downloaded,  5 extracted, (109 MB/111 MB)
+00:31:49.184 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  0 pending, 11 downloaded,  6 extracted, (109 MB/111 MB)
+00:31:49.186 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  0 pending, 11 downloaded,  7 extracted, (109 MB/111 MB)
+00:31:49.187 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  0 pending, 11 downloaded,  8 extracted, (109 MB/111 MB)
+00:31:49.187 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pulling image layers:  0 pending, 11 downloaded,  9 extracted, (109 MB/111 MB)
+00:31:49.189 [docker-java-stream--321506445] INFO tc.postgres:17-alpine -- Pull complete. 11 layers, pulled in 9s (downloaded 109 MB at 12 MB/s)
+00:31:49.189 [main] INFO tc.postgres:17-alpine -- Image postgres:17-alpine pull took PT11.4020456S
+00:31:49.253 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+00:31:49.586 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: dca123ed9d9c735f7095ad0e6d2412029fec9af6b387c06b5f498c2e97ab5d68
+00:31:52.301 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT3.0481191S
+00:31:52.302 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:58813/test?loggerLevel=OFF)
+00:31:52.619 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [kz.iitu.library.tasks.TaskPostgresContainerTests]: TaskPostgresContainerTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:31:53.095 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.tasks.TaskPostgresContainerTests
+00:31:53.277 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [kz.iitu.library.tasks.TaskPostgresContainerTests]: TaskPostgresContainerTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:31:53.285 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration kz.iitu.library.LibraryPortalApplication for test class kz.iitu.library.tasks.TaskPostgresContainerTests
+00:31:53.481 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-01T00:31:54.191+05:00  INFO 12532 --- [library-portal] [           main] k.i.l.tasks.TaskPostgresContainerTests   : Starting TaskPostgresContainerTests using Java 25.0.2 with PID 12532 (started by kuatw in C:\Users\kuatw\code\library-portal)
+2026-12-01T00:31:54.193+05:00  INFO 12532 --- [library-portal] [           main] k.i.l.tasks.TaskPostgresContainerTests   : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T00:31:56.764+05:00  INFO 12532 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T00:31:56.881+05:00  INFO 12532 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 8 JPA repository interfaces.
+2026-12-01T00:31:59.028+05:00  INFO 12532 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:58813/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-01T00:31:59.109+05:00  INFO 12532 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-01T00:31:59.113+05:00  INFO 12532 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped pre-schema database level objects (execution time 00:00.001s)
+2026-12-01T00:31:59.156+05:00  INFO 12532 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.040s)
+2026-12-01T00:31:59.176+05:00  INFO 12532 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully cleaned schema "public" (execution time 00:00.019s)
+2026-12-01T00:31:59.177+05:00  INFO 12532 --- [library-portal] [           main] o.f.c.i.command.clean.CleanExecutor      : Successfully dropped post-schema database level objects (execution time 00:00.000s)
+2026-12-01T00:31:59.231+05:00  INFO 12532 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:58813/test?loggerLevel=OFF (PostgreSQL 17.12)
+2026-12-01T00:31:59.291+05:00  INFO 12532 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-01T00:31:59.297+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.042s)
+2026-12-01T00:31:59.318+05:00  INFO 12532 --- [library-portal] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-01T00:31:59.389+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-01T00:31:59.400+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create accounts"
+2026-12-01T00:31:59.441+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add status"
+2026-12-01T00:31:59.465+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create catalogue"
+2026-12-01T00:31:59.503+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - create transfer audit"
+2026-12-01T00:31:59.520+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - index accounts owner name"
+2026-12-01T00:31:59.541+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - security"
+2026-12-01T00:31:59.568+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - remember me"
+2026-12-01T00:31:59.587+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - create tasks"
+2026-12-01T00:31:59.609+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - create reviews"
+2026-12-01T00:31:59.629+05:00  INFO 12532 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema "public", now at version v9 (execution time 00:00.093s)
+2026-12-01T00:31:59.863+05:00  INFO 12532 --- [library-portal] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T00:31:59.988+05:00  INFO 12532 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-01T00:32:00.843+05:00  INFO 12532 --- [library-portal] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T00:32:00.925+05:00  INFO 12532 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-01T00:32:00.970+05:00  INFO 12532 --- [library-portal] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1e69d582
+2026-12-01T00:32:00.973+05:00  INFO 12532 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-01T00:32:01.136+05:00  INFO 12532 --- [library-portal] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:58813/test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T00:32:03.042+05:00  INFO 12532 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T00:32:03.120+05:00  INFO 12532 --- [library-portal] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T00:32:03.315+05:00  INFO 12532 --- [library-portal] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-01T00:32:04.896+05:00  INFO 12532 --- [library-portal] [           main] kz.iitu.library.notify.HtmlNotifier      : HTML notifier initialized
+2026-12-01T00:32:05.302+05:00  INFO 12532 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-12-01 00:32:05 1. Constructor called
+2026-12-01T00:32:05.303+05:00  INFO 12532 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-12-01 00:32:05 2. @PostConstruct executed
+2026-12-01T00:32:06.440+05:00  INFO 12532 --- [library-portal] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-12-01T00:32:06.863+05:00  INFO 12532 --- [library-portal] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-01T00:32:08.013+05:00  INFO 12532 --- [library-portal] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 6 endpoints beneath base path '/actuator'
+2026-12-01T00:32:08.119+05:00  INFO 12532 --- [library-portal] [           main] k.i.l.tasks.TaskPostgresContainerTests   : Started TaskPostgresContainerTests in 14.67 seconds (process running for 39.367)
+2026-12-01T00:32:08.506+05:00  INFO 12532 --- [library-portal] [           main] kz.iitu.library.persistence.DataSeeder   : Lab 8 seed: 3 authors, 8 books, 4 tags
+2026-12-01T00:32:08.535+05:00  INFO 12532 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Bean definitions in total: 684
+2026-12-01T00:32:08.535+05:00  INFO 12532 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Notifier implementations: [console, email, html, noop]
+2026-12-01T00:32:08.535+05:00  INFO 12532 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Type of the bookService bean: kz.iitu.library.service.BookService$$SpringCGLIB$$1
+2026-12-01T00:32:08.536+05:00  WARN 12532 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-01T00:32:08.536+05:00  WARN 12532 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\kuatw\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.11\byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.31 s -- in kz.iitu.library.tasks.TaskPostgresContainerTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (report) @ library-portal ---
+[INFO] Loading execution data file C:\Users\kuatw\code\library-portal\target\jacoco.exec
+[INFO] Analyzed bundle 'library-portal' with 156 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  52.782 s
+[INFO] Finished at: 2026-12-01T00:32:11+05:00
+[INFO] ------------------------------------------------------------------------

@@ -146,9 +146,19 @@ k.code(k.between(k.strip_package(k.test('tasks/TaskPostgresContainerTests.java')
        'TaskPostgresContainerTests', size=8)
 if container_ran:
     log = container_log.read_text(encoding='utf8', errors='replace')
-    keep = [ln for ln in log.splitlines() if re.search(r'Tests run:|postgres:|Container .* started|Creating container|Docker', ln)][:14]
-    k.code('\n'.join(ln[:170] for ln in keep), 'containerlog', 'The run with Docker (docs/lab12/out/testcontainers.log)', size=7.5)
-    k.para('The run above is the proof: the test passed against a container that did not exist before the run.')
+    wanted = (r'Found Docker environment|Container postgres:17-alpine|Database: jdbc|to version "(1|8) - |Tests run:.*TaskPostgres|Tests run: 1, Failures')
+    keep, seen_db = [], False
+    for ln in log.splitlines():
+        if not re.search(wanted, ln):
+            continue
+        if 'Database: jdbc' in ln:
+            if seen_db:
+                continue
+            seen_db = True
+        keep.append(re.sub(r'\s+', ' ', ln.replace('--', '-')))
+    k.code('\n'.join(ln[:175] for ln in keep), 'containerlog', 'The run with Docker (excerpt of docs/lab12/out/testcontainers.log)', size=7.5)
+    k.para('The excerpt shows the whole story: Docker found, a postgres:17-alpine container started, Flyway migrating an empty database on port 58813 (the container, not the 5432 of my own PostgreSQL), '
+           'and the test passing. The run took 32 seconds, most of it pulling the image the first time.')
 else:
     k.para('Docker was not installed on the machine at the time of writing this report, so the test was skipped (@Testcontainers(disabledWithoutDocker = true) keeps the suite green without Docker). '
            'The full suite ran with ' + total_tests + ' tests, none failing, ' + total_skipped + ' skipped, and the skipped one is this test. The log of a run with Docker is added to docs/lab12/out/testcontainers.log when Docker is available.')
