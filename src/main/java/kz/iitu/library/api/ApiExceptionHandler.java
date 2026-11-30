@@ -4,6 +4,7 @@ import kz.iitu.library.service.AccountNotFoundException;
 import kz.iitu.library.service.BookNotFoundException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import kz.iitu.library.service.DuplicateTitleException;
+import kz.iitu.library.tasks.TaskNotFoundException;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.core.PropertyReferenceException;
@@ -70,6 +71,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         problem.setType(URI.create(ERRORS + "unknown-sort-property"));
         problem.setTitle("Unknown sort property");
         problem.setProperty("property", ex.getPropertyName());
+        return problem;
+    }
+
+    /** Lab 12: a task that does not exist is a 404 problem detail, like a missing book. */
+    @ExceptionHandler(TaskNotFoundException.class)
+    public ProblemDetail handleTaskNotFound(TaskNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setType(URI.create(ERRORS + "task-not-found"));
+        problem.setTitle("Task not found");
+        problem.setProperty("taskId", ex.getId());
         return problem;
     }
 

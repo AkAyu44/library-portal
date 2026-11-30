@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InvoiceAccess.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">InvoiceAccess.java</span></div><h1>InvoiceAccess.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Lab 11, task F: the decision process of GET /invoices/{id}. In order: the bearer header, then every
+ * token check (signature, algorithm, issuer, audience, expiry, purpose, scope), then the application
+ * policy — RBAC for the action, ABAC for this particular invoice. The first failing stage ends the request.
+ * 401 means «I do not know who you are»; 403 means «I know, and the answer is no».
+ */
+@Service
+public class InvoiceAccess {
+
+    public static final String SCOPE = &quot;invoices:read&quot;;
+
+<span class="nc" id="L19">    public record Result(int status, String decision, String reason, List&lt;Check&gt; checks, Invoice invoice) { }</span>
+
+    private final TokenValidator validator;
+    private final Rbac rbac;
+    private final Abac abac;
+    private final Invoices invoices;
+    private final AuditTrail audit;
+
+<span class="fc" id="L27">    public InvoiceAccess(TokenValidator validator, Rbac rbac, Abac abac, Invoices invoices, AuditTrail audit) {</span>
+<span class="fc" id="L28">        this.validator = validator;</span>
+<span class="fc" id="L29">        this.rbac = rbac;</span>
+<span class="fc" id="L30">        this.abac = abac;</span>
+<span class="fc" id="L31">        this.invoices = invoices;</span>
+<span class="fc" id="L32">        this.audit = audit;</span>
+<span class="fc" id="L33">    }</span>
+
+    /** @param authorization the raw Authorization header (may be null); @param deviceManaged the device-posture signal */
+    public Result read(String authorization, String invoiceId, boolean deviceManaged) {
+<span class="nc" id="L37">        String resource = &quot;invoice/&quot; + invoiceId;</span>
+<span class="nc bnc" id="L38" title="All 4 branches missed.">        if (authorization == null || !authorization.regionMatches(true, 0, &quot;Bearer &quot;, 0, 7)) {</span>
+<span class="nc" id="L39">            Result result = new Result(401, &quot;DENY&quot;, &quot;no bearer token&quot;,</span>
+<span class="nc" id="L40">                    List.of(Check.fail(&quot;Bearer token&quot;, &quot;the Authorization header is missing or is not «Bearer &lt;token&gt;»&quot;)), null);</span>
+<span class="nc" id="L41">            audit.record(&quot;anonymous&quot;, &quot;invoices:read&quot;, resource, &quot;DENY&quot;, result.reason(), &quot;-&quot;, &quot;-&quot;);</span>
+<span class="nc" id="L42">            return result;</span>
+        }
+<span class="nc" id="L44">        ValidationReport report = validator.validate(authorization.substring(7), SCOPE);</span>
+<span class="nc" id="L45">        List&lt;Check&gt; checks = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L46">        checks.add(Check.pass(&quot;Bearer token&quot;, &quot;Authorization: Bearer &lt;token&gt; received&quot;));</span>
+<span class="nc" id="L47">        checks.addAll(report.checks());</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        if (!report.accepted()) {</span>
+<span class="nc" id="L49">            Check failure = report.firstFailure().orElseThrow();</span>
+            // an unverified token says nothing trustworthy about its subject, so the log does not repeat its claims
+<span class="nc bnc" id="L51" title="All 2 branches missed.">            int status = &quot;Scope&quot;.equals(failure.name()) ? 403 : 401;</span>
+<span class="nc" id="L52">            Result result = new Result(status, &quot;DENY&quot;, failure.name() + &quot;: &quot; + failure.detail(), checks, null);</span>
+<span class="nc" id="L53">            audit.record(&quot;unverified&quot;, &quot;invoices:read&quot;, resource, &quot;DENY&quot;, result.reason(), &quot;-&quot;, &quot;-&quot;);</span>
+<span class="nc" id="L54">            return result;</span>
+        }
+<span class="nc" id="L56">        Jwt jwt = report.jwt();</span>
+<span class="nc" id="L57">        String subject = String.valueOf(jwt.payload().get(&quot;sub&quot;));</span>
+<span class="nc" id="L58">        String tokenId = String.valueOf(jwt.payload().get(&quot;jti&quot;));</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        List&lt;String&gt; roles = jwt.payload().get(&quot;roles&quot;) instanceof List&lt;?&gt; list</span>
+<span class="nc" id="L60">                ? list.stream().map(String::valueOf).toList() : List.of();</span>
+
+<span class="nc" id="L62">        Rbac.Decision role = rbac.decide(roles, &quot;invoices:read&quot;);</span>
+<span class="nc bnc" id="L63" title="All 2 branches missed.">        checks.add(role.allowed() ? Check.pass(&quot;RBAC&quot;, role.reason()) : Check.fail(&quot;RBAC&quot;, role.reason()));</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">        if (!role.allowed()) {</span>
+<span class="nc" id="L65">            return finish(new Result(403, &quot;DENY&quot;, &quot;RBAC: &quot; + role.reason(), checks, null), subject, resource, tokenId);</span>
+        }
+<span class="nc" id="L67">        var found = invoices.find(invoiceId);</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (found.isEmpty()) {</span>
+<span class="nc" id="L69">            checks.add(Check.fail(&quot;Resource&quot;, &quot;no invoice &quot; + invoiceId));</span>
+<span class="nc" id="L70">            return finish(new Result(404, &quot;DENY&quot;, &quot;no such invoice&quot;, checks, null), subject, resource, tokenId);</span>
+        }
+<span class="nc" id="L72">        Invoice invoice = found.get();</span>
+<span class="nc" id="L73">        String department = String.valueOf(jwt.payload().get(&quot;department&quot;));</span>
+<span class="nc" id="L74">        Abac.Outcome outcome = abac.evaluate(new Abac.Input(department, invoice.department(), invoice.classification(),</span>
+                deviceManaged, null));
+<span class="nc" id="L76">        outcome.conditions().forEach(c -&gt; checks.add(new Check(&quot;ABAC · &quot; + c.name(), c.status(), c.detail())));</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">        if (!outcome.allowed()) {</span>
+<span class="nc" id="L78">            return finish(new Result(403, &quot;DENY&quot;, &quot;ABAC: &quot; + outcome.reason(), checks, null), subject, resource, tokenId);</span>
+        }
+<span class="nc" id="L80">        return finish(new Result(200, &quot;ALLOW&quot;, &quot;token valid, RBAC and ABAC satisfied&quot;, checks, invoice), subject, resource, tokenId);</span>
+    }
+
+    private Result finish(Result result, String subject, String resource, String tokenId) {
+<span class="nc" id="L84">        audit.record(subject, &quot;invoices:read&quot;, resource, result.decision(), result.reason(),</span>
+                TokenSettings.POLICY_VERSION, tokenId);
+<span class="nc" id="L86">        return result;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

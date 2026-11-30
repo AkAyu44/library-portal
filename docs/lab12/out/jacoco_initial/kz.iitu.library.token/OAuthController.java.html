@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OAuthController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">OAuthController.java</span></div><h1>OAuthController.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.util.UriComponentsBuilder;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Lab 11, task C: the endpoints of the training authorization server. /oauth2/authorize is a browser
+ * page behind the ordinary form login of lab 10 (the user authenticates there, then consents);
+ * /oauth2/token is called by the client program, so it has no session and no CSRF token — its
+ * protection is the one-time code plus the PKCE verifier.
+ */
+@Controller
+public class OAuthController {
+
+    private final AuthorizationServer server;
+    private final Directory directory;
+    private final TokenKeys keys;
+    private final TokenSettings settings;
+
+<span class="fc" id="L34">    public OAuthController(AuthorizationServer server, Directory directory, TokenKeys keys, TokenSettings settings) {</span>
+<span class="fc" id="L35">        this.server = server;</span>
+<span class="fc" id="L36">        this.directory = directory;</span>
+<span class="fc" id="L37">        this.keys = keys;</span>
+<span class="fc" id="L38">        this.settings = settings;</span>
+<span class="fc" id="L39">    }</span>
+
+    @GetMapping(&quot;/oauth2/authorize&quot;)
+    public String authorize(@RequestParam Map&lt;String, String&gt; query, Authentication user,
+                            HttpServletRequest request, Model model) {
+<span class="nc" id="L44">        model.addAttribute(&quot;query&quot;, query);</span>
+        try {
+<span class="nc" id="L46">            List&lt;String&gt; scopes = server.validateRequest(query.get(&quot;response_type&quot;), query.get(&quot;client_id&quot;),</span>
+<span class="nc" id="L47">                    query.get(&quot;redirect_uri&quot;), query.get(&quot;scope&quot;), query.get(&quot;state&quot;),</span>
+<span class="nc" id="L48">                    query.get(&quot;code_challenge&quot;), query.get(&quot;code_challenge_method&quot;), callback(request));</span>
+<span class="nc" id="L49">            model.addAttribute(&quot;scopes&quot;, scopes);</span>
+<span class="nc" id="L50">            model.addAttribute(&quot;person&quot;, directory.forLogin(user.getName()));</span>
+<span class="nc" id="L51">            return &quot;oauth/consent&quot;;</span>
+<span class="nc" id="L52">        } catch (AuthorizationServer.OAuthException ex) {</span>
+            // client_id / redirect_uri cannot be trusted, so the error is shown here, not sent to that address
+<span class="nc" id="L54">            model.addAttribute(&quot;error&quot;, ex.error());</span>
+<span class="nc" id="L55">            model.addAttribute(&quot;description&quot;, ex.getMessage());</span>
+<span class="nc" id="L56">            return &quot;oauth/error&quot;;</span>
+        }
+    }
+
+    @PostMapping(&quot;/oauth2/authorize&quot;)
+    public String decide(@RequestParam Map&lt;String, String&gt; form, Authentication user,
+                         HttpServletRequest request, Model model) {
+        List&lt;String&gt; scopes;
+        try {
+<span class="nc" id="L65">            scopes = server.validateRequest(&quot;code&quot;, form.get(&quot;client_id&quot;), form.get(&quot;redirect_uri&quot;), form.get(&quot;scope&quot;),</span>
+<span class="nc" id="L66">                    form.get(&quot;state&quot;), form.get(&quot;code_challenge&quot;), form.get(&quot;code_challenge_method&quot;), callback(request));</span>
+<span class="nc" id="L67">        } catch (AuthorizationServer.OAuthException ex) {</span>
+<span class="nc" id="L68">            model.addAttribute(&quot;error&quot;, ex.error());</span>
+<span class="nc" id="L69">            model.addAttribute(&quot;description&quot;, ex.getMessage());</span>
+<span class="nc" id="L70">            return &quot;oauth/error&quot;;</span>
+<span class="nc" id="L71">        }</span>
+<span class="nc" id="L72">        UriComponentsBuilder back = UriComponentsBuilder.fromUriString(form.get(&quot;redirect_uri&quot;));</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">        if (&quot;approve&quot;.equals(form.get(&quot;decision&quot;))) {</span>
+<span class="nc" id="L74">            String code = server.approve(directory.forLogin(user.getName()).id(), form.get(&quot;client_id&quot;),</span>
+<span class="nc" id="L75">                    form.get(&quot;redirect_uri&quot;), scopes, form.get(&quot;code_challenge&quot;), form.get(&quot;nonce&quot;));</span>
+<span class="nc" id="L76">            back.queryParam(&quot;code&quot;, code);</span>
+<span class="nc" id="L77">        } else {</span>
+<span class="nc" id="L78">            back.queryParam(&quot;error&quot;, &quot;access_denied&quot;);</span>
+        }
+<span class="nc" id="L80">        back.queryParam(&quot;state&quot;, form.get(&quot;state&quot;));</span>
+<span class="nc" id="L81">        return &quot;redirect:&quot; + back.build().encode().toUriString();</span>
+    }
+
+    @PostMapping(&quot;/oauth2/token&quot;)
+    @ResponseBody
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; token(@RequestParam Map&lt;String, String&gt; form) {
+<span class="nc" id="L87">        HttpHeaders headers = new HttpHeaders();</span>
+<span class="nc" id="L88">        headers.setCacheControl(&quot;no-store&quot;);       // RFC 6749 §5.1: a response with tokens must not be cached</span>
+        try {
+<span class="nc" id="L90">            Map&lt;String, Object&gt; tokens = server.exchange(form.get(&quot;grant_type&quot;), form.get(&quot;code&quot;),</span>
+<span class="nc" id="L91">                    form.get(&quot;redirect_uri&quot;), form.get(&quot;client_id&quot;), form.get(&quot;code_verifier&quot;));</span>
+<span class="nc" id="L92">            return new ResponseEntity&lt;&gt;(tokens, headers, HttpStatus.OK);</span>
+<span class="nc" id="L93">        } catch (AuthorizationServer.OAuthException ex) {</span>
+<span class="nc" id="L94">            Map&lt;String, Object&gt; body = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L95">            body.put(&quot;error&quot;, ex.error());</span>
+<span class="nc" id="L96">            body.put(&quot;error_description&quot;, ex.getMessage());</span>
+<span class="nc" id="L97">            return new ResponseEntity&lt;&gt;(body, headers, HttpStatus.BAD_REQUEST);</span>
+        }
+    }
+
+    @GetMapping(&quot;/oauth2/jwks&quot;)
+    @ResponseBody
+    public Map&lt;String, Object&gt; jwks() {
+<span class="nc" id="L104">        return keys.jwks();</span>
+    }
+
+    @GetMapping(&quot;/.well-known/openid-configuration&quot;)
+    @ResponseBody
+    public Map&lt;String, Object&gt; discovery() {
+<span class="nc" id="L110">        Map&lt;String, Object&gt; doc = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L111">        doc.put(&quot;issuer&quot;, settings.issuer());</span>
+<span class="nc" id="L112">        doc.put(&quot;authorization_endpoint&quot;, settings.issuer() + &quot;/oauth2/authorize&quot;);</span>
+<span class="nc" id="L113">        doc.put(&quot;token_endpoint&quot;, settings.issuer() + &quot;/oauth2/token&quot;);</span>
+<span class="nc" id="L114">        doc.put(&quot;jwks_uri&quot;, settings.issuer() + &quot;/oauth2/jwks&quot;);</span>
+<span class="nc" id="L115">        doc.put(&quot;response_types_supported&quot;, List.of(&quot;code&quot;));</span>
+<span class="nc" id="L116">        doc.put(&quot;grant_types_supported&quot;, List.of(&quot;authorization_code&quot;));</span>
+<span class="nc" id="L117">        doc.put(&quot;code_challenge_methods_supported&quot;, List.of(&quot;S256&quot;));</span>
+<span class="nc" id="L118">        doc.put(&quot;id_token_signing_alg_values_supported&quot;, List.of(TokenKeys.ALGORITHM));</span>
+<span class="nc" id="L119">        doc.put(&quot;scopes_supported&quot;, TokenSettings.KNOWN_SCOPES);</span>
+<span class="nc" id="L120">        doc.put(&quot;subject_types_supported&quot;, List.of(&quot;public&quot;));</span>
+<span class="nc" id="L121">        return doc;</span>
+    }
+
+    /** The one registered redirect URI of the workbench client, built from the address the browser used. */
+    private static String callback(HttpServletRequest request) {
+<span class="nc" id="L126">        return request.getScheme() + &quot;://&quot; + request.getServerName() + &quot;:&quot; + request.getServerPort()</span>
+<span class="nc" id="L127">                + request.getContextPath() + TokenSettings.CALLBACK_PATH;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

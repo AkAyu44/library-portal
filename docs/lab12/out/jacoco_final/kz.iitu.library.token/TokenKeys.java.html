@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TokenKeys.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">TokenKeys.java</span></div><h1>TokenKeys.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Component;
+
+import java.math.BigInteger;
+import java.security.GeneralSecurityException;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.PrivateKey;
+import java.security.PublicKey;
+import java.security.Signature;
+import java.security.interfaces.RSAPublicKey;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Lab 11: the signing keys of the training authorization server. A key pair is generated at start-up and
+ * kept in memory: restarting the application invalidates every token (a real server loads the key from a
+ * keystore or a KMS). The public half is published as a JWKS so a resource server can verify without
+ * sharing any secret. A second, foreign key pair exists only to build the «signed by somebody else» negative case.
+ */
+@Component
+<span class="fc" id="L24">public class TokenKeys {</span>
+
+    public static final String KEY_ID = &quot;library-key-01&quot;;
+    public static final String ALGORITHM = &quot;RS256&quot;;
+
+<span class="fc" id="L29">    private final KeyPair own = generate();</span>
+<span class="fc" id="L30">    private final KeyPair foreign = generate();</span>
+
+    private static KeyPair generate() {
+        try {
+<span class="fc" id="L34">            KeyPairGenerator generator = KeyPairGenerator.getInstance(&quot;RSA&quot;);</span>
+<span class="fc" id="L35">            generator.initialize(2048);</span>
+<span class="fc" id="L36">            return generator.generateKeyPair();</span>
+<span class="nc" id="L37">        } catch (GeneralSecurityException ex) {</span>
+<span class="nc" id="L38">            throw new IllegalStateException(&quot;RSA is not available&quot;, ex);</span>
+        }
+    }
+
+    public byte[] sign(String signingInput) {
+<span class="nc" id="L43">        return sign(signingInput, own.getPrivate());</span>
+    }
+
+    public byte[] signWithForeignKey(String signingInput) {
+<span class="nc" id="L47">        return sign(signingInput, foreign.getPrivate());</span>
+    }
+
+    private static byte[] sign(String input, PrivateKey key) {
+        try {
+<span class="nc" id="L52">            Signature signature = Signature.getInstance(&quot;SHA256withRSA&quot;);</span>
+<span class="nc" id="L53">            signature.initSign(key);</span>
+<span class="nc" id="L54">            signature.update(input.getBytes(java.nio.charset.StandardCharsets.US_ASCII));</span>
+<span class="nc" id="L55">            return signature.sign();</span>
+<span class="nc" id="L56">        } catch (GeneralSecurityException ex) {</span>
+<span class="nc" id="L57">            throw new IllegalStateException(ex);</span>
+        }
+    }
+
+    /** RSASSA-PKCS1-v1_5 with SHA-256 against the trusted public key; any malformed signature is simply «false». */
+    public boolean verify(String signingInput, byte[] signatureBytes) {
+        try {
+<span class="nc" id="L64">            Signature signature = Signature.getInstance(&quot;SHA256withRSA&quot;);</span>
+<span class="nc" id="L65">            signature.initVerify(own.getPublic());</span>
+<span class="nc" id="L66">            signature.update(signingInput.getBytes(java.nio.charset.StandardCharsets.US_ASCII));</span>
+<span class="nc" id="L67">            return signature.verify(signatureBytes);</span>
+<span class="nc" id="L68">        } catch (GeneralSecurityException ex) {</span>
+<span class="nc" id="L69">            return false;</span>
+        }
+    }
+
+    public PublicKey publicKey() {
+<span class="nc" id="L74">        return own.getPublic();</span>
+    }
+
+    /** The JWK Set document (RFC 7517) served at /oauth2/jwks. */
+    public Map&lt;String, Object&gt; jwks() {
+<span class="nc" id="L79">        RSAPublicKey key = (RSAPublicKey) own.getPublic();</span>
+<span class="nc" id="L80">        Map&lt;String, Object&gt; jwk = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L81">        jwk.put(&quot;kty&quot;, &quot;RSA&quot;);</span>
+<span class="nc" id="L82">        jwk.put(&quot;use&quot;, &quot;sig&quot;);</span>
+<span class="nc" id="L83">        jwk.put(&quot;alg&quot;, ALGORITHM);</span>
+<span class="nc" id="L84">        jwk.put(&quot;kid&quot;, KEY_ID);</span>
+<span class="nc" id="L85">        jwk.put(&quot;n&quot;, Jwt.encode(unsigned(key.getModulus())));</span>
+<span class="nc" id="L86">        jwk.put(&quot;e&quot;, Jwt.encode(unsigned(key.getPublicExponent())));</span>
+<span class="nc" id="L87">        return Map.of(&quot;keys&quot;, List.of(jwk));</span>
+    }
+
+    private static byte[] unsigned(BigInteger value) {
+<span class="nc" id="L91">        byte[] bytes = value.toByteArray();</span>
+<span class="nc bnc" id="L92" title="All 4 branches missed.">        if (bytes.length &gt; 1 &amp;&amp; bytes[0] == 0) {</span>
+<span class="nc" id="L93">            byte[] trimmed = new byte[bytes.length - 1];</span>
+<span class="nc" id="L94">            System.arraycopy(bytes, 1, trimmed, 0, trimmed.length);</span>
+<span class="nc" id="L95">            return trimmed;</span>
+        }
+<span class="nc" id="L97">        return bytes;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

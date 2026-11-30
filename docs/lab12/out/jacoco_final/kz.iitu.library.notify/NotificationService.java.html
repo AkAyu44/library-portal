@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NotificationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.notify</a> &gt; <span class="el_source">NotificationService.java</span></div><h1>NotificationService.java</h1><pre class="source lang-java linenums">package kz.iitu.library.notify;
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Lab 2: every way to resolve several candidates of one type —
+ * @Primary (primary), @Qualifier (console, html), List (ordered by @Order), Map (keyed by bean name).
+ * Used by BookService to announce new books.
+ */
+@Service
+public class NotificationService {
+    private final Notifier primary;
+    private final Notifier console;
+    private final Notifier html;
+    private final List&lt;Notifier&gt; all;
+    private final Map&lt;String, Notifier&gt; byName;
+
+    public NotificationService(Notifier primary,
+                               @Qualifier(&quot;console&quot;) Notifier console,
+                               @Qualifier(&quot;html&quot;) Notifier html,
+                               List&lt;Notifier&gt; all,
+<span class="fc" id="L27">                               Map&lt;String, Notifier&gt; byName) {</span>
+<span class="fc" id="L28">        this.primary = primary;</span>
+<span class="fc" id="L29">        this.console = console;</span>
+<span class="fc" id="L30">        this.html = html;</span>
+<span class="fc" id="L31">        this.all = all;</span>
+<span class="fc" id="L32">        this.byName = byName;</span>
+<span class="fc" id="L33">    }</span>
+
+<span class="nc" id="L35">    public String viaPrimary(String m) { return primary.send(m); }</span>
+<span class="nc" id="L36">    public String viaConsole(String m) { return console.send(m); }</span>
+<span class="nc" id="L37">    public String viaHtml(String m) { return html.send(m); }</span>
+<span class="nc" id="L38">    public List&lt;String&gt; viaAll(String m) { return all.stream().map(n -&gt; n.send(m)).toList(); }</span>
+<span class="nc" id="L39">    public List&lt;String&gt; order() { return all.stream().map(Notifier::channel).toList(); }</span>
+<span class="nc" id="L40">    public Set&lt;String&gt; names() { return byName.keySet(); }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

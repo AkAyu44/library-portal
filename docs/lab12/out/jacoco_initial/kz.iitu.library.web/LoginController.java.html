@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.web</a> &gt; <span class="el_source">LoginController.java</span></div><h1>LoginController.java</h1><pre class="source lang-java linenums">package kz.iitu.library.web;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.LockedException;
+import org.springframework.security.web.WebAttributes;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+/**
+ * Lab 10: our own login page instead of the generated one. Only GET is ours —
+ * POST /login is handled by UsernamePasswordAuthenticationFilter before any controller runs.
+ */
+@Controller
+<span class="fc" id="L18">public class LoginController {</span>
+
+    @GetMapping(&quot;/login&quot;)
+    public String login(@RequestParam(required = false) String error,
+                        HttpServletRequest request,
+                        Model model) {
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        if (error != null) {</span>
+<span class="nc" id="L25">            model.addAttribute(&quot;errorMessage&quot;, messageFor(request.getSession(false)));</span>
+        }
+<span class="nc" id="L27">        return &quot;login&quot;;</span>
+    }
+
+    /**
+     * A wrong username and a wrong password give the same text: telling them apart would let anyone
+     * find out which accounts exist. A disabled account is named only after a correct password.
+     */
+    private static String messageFor(HttpSession session) {
+<span class="nc bnc" id="L35" title="All 2 branches missed.">        Object failure = session == null ? null : session.getAttribute(WebAttributes.AUTHENTICATION_EXCEPTION);</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">        if (failure instanceof DisabledException) {</span>
+<span class="nc" id="L37">            return &quot;This account is disabled. Ask an administrator to enable it.&quot;;</span>
+        }
+<span class="nc bnc" id="L39" title="All 2 branches missed.">        if (failure instanceof LockedException) {</span>
+<span class="nc" id="L40">            return &quot;This account is locked.&quot;;</span>
+        }
+<span class="nc" id="L42">        return &quot;Invalid username or password.&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

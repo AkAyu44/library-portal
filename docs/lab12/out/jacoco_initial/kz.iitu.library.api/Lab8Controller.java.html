@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Lab8Controller.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.api</a> &gt; <span class="el_source">Lab8Controller.java</span></div><h1>Lab8Controller.java</h1><pre class="source lang-java linenums">package kz.iitu.library.api;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import kz.iitu.library.persistence.QueryLab;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/**
+ * Lab 8: the &quot;temporary endpoint&quot; of task 3.3 — every repository method is called once and the
+ * SQL Hibernate sent is returned next to the result, so the tables of the report are measured.
+ */
+@Tag(name = &quot;Lab 8&quot;, description = &quot;Repository experiments: queries, N+1, Page vs Slice, scrolling&quot;)
+@RestController
+@RequestMapping(&quot;/api/lab8&quot;)
+public class Lab8Controller {
+
+    private final QueryLab lab;
+
+<span class="fc" id="L27">    public Lab8Controller(QueryLab lab) {</span>
+<span class="fc" id="L28">        this.lab = lab;</span>
+<span class="fc" id="L29">    }</span>
+
+    /** POST, not GET: the bulk update among these queries changes data (archives books before 2000). */
+    @Operation(summary = &quot;Task 3.3: derived queries, the JPQL query and the bulk update&quot;)
+    @PostMapping(&quot;/queries&quot;)
+    public List&lt;QueryLab.Measurement&gt; queries() {
+<span class="nc" id="L35">        return lab.queries();</span>
+    }
+
+    @Operation(summary = &quot;Task 3.4: statements for N+1, then for the fetch join and the entity graph&quot;)
+    @GetMapping(&quot;/n-plus-one&quot;)
+    public List&lt;QueryLab.Measurement&gt; nPlusOne() {
+<span class="nc" id="L41">        return lab.nPlusOne();</span>
+    }
+
+    @Operation(summary = &quot;Tasks 4.2–4.3: one request as a Page (select + count) and as a Slice (select only)&quot;)
+    @GetMapping(&quot;/paging&quot;)
+    public List&lt;QueryLab.Measurement&gt; paging(
+            @ParameterObject @PageableDefault(size = 3, sort = &quot;title&quot;) Pageable pageable) {
+<span class="nc" id="L48">        return lab.paging(pageable);</span>
+    }
+
+    @Operation(summary = &quot;Variant 7: keyset scrolling (Window + ScrollPosition) compared with offset scrolling&quot;)
+    @GetMapping(&quot;/scroll&quot;)
+    public List&lt;QueryLab.Measurement&gt; scroll() {
+<span class="nc" id="L54">        return lab.scrolling();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

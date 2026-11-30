@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuditTrail.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">AuditTrail.java</span></div><h1>AuditTrail.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Component;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Lab 11, task F.4: the audit log of the resource server. A record says who did what to which resource,
+ * what was decided and under which policy — and never the bearer token itself, which is a password for
+ * as long as it lives. The token's own identifier (jti) is stored instead, so a record can still be tied
+ * to one token. Kept in memory, the newest 100 entries.
+ */
+@Component
+public class AuditTrail {
+
+<span class="nc" id="L19">    public record Entry(Instant at, String subject, String action, String resource, String decision,</span>
+                        String reason, String policyVersion, String tokenId) { }
+
+    private static final int CAPACITY = 100;
+
+    private final Clock clock;
+<span class="fc" id="L25">    private final List&lt;Entry&gt; entries = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L27">    public AuditTrail(Clock clock) {</span>
+<span class="fc" id="L28">        this.clock = clock;</span>
+<span class="fc" id="L29">    }</span>
+
+    public synchronized void record(String subject, String action, String resource, String decision,
+                                    String reason, String policyVersion, String tokenId) {
+<span class="nc" id="L33">        entries.add(0, new Entry(clock.instant(), subject, action, resource, decision, reason, policyVersion, tokenId));</span>
+<span class="nc bnc" id="L34" title="All 2 branches missed.">        if (entries.size() &gt; CAPACITY) {</span>
+<span class="nc" id="L35">            entries.remove(entries.size() - 1);</span>
+        }
+<span class="nc" id="L37">    }</span>
+
+    public synchronized List&lt;Entry&gt; latest() {
+<span class="nc" id="L40">        return List.copyOf(entries);</span>
+    }
+
+    public synchronized void clear() {
+<span class="nc" id="L44">        entries.clear();</span>
+<span class="nc" id="L45">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

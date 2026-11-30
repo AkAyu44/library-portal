@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ApiExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.api</a> &gt; <span class="el_source">ApiExceptionHandler.java</span></div><h1>ApiExceptionHandler.java</h1><pre class="source lang-java linenums">package kz.iitu.library.api;
+
+import kz.iitu.library.service.AccountNotFoundException;
+import kz.iitu.library.service.BookNotFoundException;
+import org.springframework.dao.OptimisticLockingFailureException;
+import kz.iitu.library.service.DuplicateTitleException;
+import kz.iitu.library.tasks.TaskNotFoundException;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.data.core.PropertyReferenceException;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+
+import java.net.URI;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Lab 6: RFC 9457 problem details for the @RestController classes.
+ * Lab 7: the single place where API exceptions become responses (application/problem+json).
+ * Extending ResponseEntityExceptionHandler gives problem details for the standard Spring MVC
+ * failures (invalid body, unreadable JSON, type mismatch, ...) without writing them.
+ * Scoped by annotation, so the HTML pages of lab 6 keep their own error page; because
+ * @RestController is meta-annotated with @Controller, HIGHEST_PRECEDENCE makes this advice win.
+ */
+@RestControllerAdvice(annotations = RestController.class)
+@Order(Ordered.HIGHEST_PRECEDENCE)
+<span class="fc" id="L38">public class ApiExceptionHandler extends ResponseEntityExceptionHandler {</span>
+
+    private static final String ERRORS = &quot;https://api.iitu.kz/errors/&quot;;
+
+    @ExceptionHandler(BookNotFoundException.class)
+    public ProblemDetail handleNotFound(BookNotFoundException ex) {
+<span class="nc" id="L44">        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());</span>
+<span class="nc" id="L45">        problem.setType(URI.create(ERRORS + &quot;book-not-found&quot;));</span>
+<span class="nc" id="L46">        problem.setTitle(&quot;Book not found&quot;);</span>
+<span class="nc" id="L47">        problem.setProperty(&quot;bookId&quot;, ex.getId());</span>
+<span class="nc" id="L48">        return problem;</span>
+    }
+
+    /** Lab 7: a business conflict — 409, not 400 (the request is well-formed) and not 500. */
+    @ExceptionHandler(DuplicateTitleException.class)
+    public ProblemDetail handleDuplicate(DuplicateTitleException ex) {
+<span class="nc" id="L54">        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());</span>
+<span class="nc" id="L55">        problem.setType(URI.create(ERRORS + &quot;duplicate-title&quot;));</span>
+<span class="nc" id="L56">        problem.setTitle(&quot;Duplicate title&quot;);</span>
+        // an extra field beyond the five standard ones; not called &quot;title&quot; — that name is
+        // already the standard RFC 9457 field, and the JSON would carry the key twice
+<span class="nc" id="L59">        problem.setProperty(&quot;bookTitle&quot;, ex.getTitle());</span>
+<span class="nc" id="L60">        return problem;</span>
+    }
+
+    /**
+     * Lab 8: ?sort=nosuchfield. The sort property is only a string until Spring Data resolves it
+     * against the entity while building the query — at run time, inside the repository — so the
+     * compiler cannot catch it. Without this handler the client got a 500 and a stack trace.
+     */
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ProblemDetail handleUnknownProperty(PropertyReferenceException ex) {
+<span class="nc" id="L70">        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());</span>
+<span class="nc" id="L71">        problem.setType(URI.create(ERRORS + &quot;unknown-sort-property&quot;));</span>
+<span class="nc" id="L72">        problem.setTitle(&quot;Unknown sort property&quot;);</span>
+<span class="nc" id="L73">        problem.setProperty(&quot;property&quot;, ex.getPropertyName());</span>
+<span class="nc" id="L74">        return problem;</span>
+    }
+
+    /** Lab 12: a task that does not exist is a 404 problem detail, like a missing book. */
+    @ExceptionHandler(TaskNotFoundException.class)
+    public ProblemDetail handleTaskNotFound(TaskNotFoundException ex) {
+<span class="fc" id="L80">        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());</span>
+<span class="fc" id="L81">        problem.setType(URI.create(ERRORS + &quot;task-not-found&quot;));</span>
+<span class="fc" id="L82">        problem.setTitle(&quot;Task not found&quot;);</span>
+<span class="fc" id="L83">        problem.setProperty(&quot;taskId&quot;, ex.getId());</span>
+<span class="fc" id="L84">        return problem;</span>
+    }
+
+    @ExceptionHandler(AccountNotFoundException.class)
+    public ProblemDetail handleAccountNotFound(AccountNotFoundException ex) {
+<span class="nc" id="L89">        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());</span>
+<span class="nc" id="L90">        problem.setType(URI.create(ERRORS + &quot;account-not-found&quot;));</span>
+<span class="nc" id="L91">        problem.setTitle(&quot;Account not found&quot;);</span>
+<span class="nc" id="L92">        problem.setProperty(&quot;accountId&quot;, ex.getId());</span>
+<span class="nc" id="L93">        return problem;</span>
+    }
+
+    /**
+     * Lab 9, task D: somebody committed a newer version first. 409, so the client reloads the
+     * resource and decides again; a silent retry could overwrite a change the user has never seen.
+     */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail handleOptimisticLock(OptimisticLockingFailureException ex) {
+<span class="nc" id="L102">        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,</span>
+                &quot;The resource was changed by another transaction; reload it and try again&quot;);
+<span class="nc" id="L104">        problem.setType(URI.create(ERRORS + &quot;stale-version&quot;));</span>
+<span class="nc" id="L105">        problem.setTitle(&quot;Concurrent modification&quot;);</span>
+<span class="nc" id="L106">        return problem;</span>
+    }
+
+    // Lab 4 returned 500 for remove(0); a client error deserves 400
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ProblemDetail handleIllegalArgument(IllegalArgumentException ex) {
+<span class="fc" id="L112">        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());</span>
+<span class="fc" id="L113">        problem.setTitle(&quot;Invalid request&quot;);</span>
+<span class="fc" id="L114">        return problem;</span>
+    }
+
+    /**
+     * The 400 for an invalid body is produced by the base class; we only add which fields were
+     * rejected and why, so a client can show the message next to the right input.
+     */
+    @Override
+    protected ResponseEntity&lt;Object&gt; handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
+                                                                  HttpHeaders headers,
+                                                                  HttpStatusCode status,
+                                                                  WebRequest request) {
+<span class="fc" id="L126">        ResponseEntity&lt;Object&gt; response = super.handleMethodArgumentNotValid(ex, headers, status, request);</span>
+<span class="pc bpc" id="L127" title="2 of 4 branches missed.">        if (response != null &amp;&amp; response.getBody() instanceof ProblemDetail problem) {</span>
+<span class="fc" id="L128">            Map&lt;String, String&gt; errors = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">            for (FieldError error : ex.getBindingResult().getFieldErrors()) {</span>
+<span class="fc" id="L130">                errors.putIfAbsent(error.getField(), error.getDefaultMessage());</span>
+<span class="fc" id="L131">            }</span>
+<span class="fc" id="L132">            problem.setTitle(&quot;Validation failed&quot;);</span>
+<span class="fc" id="L133">            problem.setProperty(&quot;errors&quot;, errors);</span>
+        }
+<span class="fc" id="L135">        return response;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

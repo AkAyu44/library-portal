@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Abac.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">Abac.java</span></div><h1>Abac.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Lab 11, task E: attribute-based access control. The rule is a formula over attributes of the subject,
+ * the resource and the environment; no role is mentioned. All conditions must be true (AND).
+ * The extension is the extra attribute of task E, «environment.time_window»: the rule is then policy v2.
+ */
+@Component
+<span class="fc" id="L14">public class Abac {</span>
+
+    public static final int OPENING_HOUR = 8;
+    public static final int CLOSING_HOUR = 20;
+
+    /** @param hour hour of the request 0–23, or {@code null} when the time window is not part of the policy */
+<span class="nc" id="L20">    public record Input(String subjectDepartment, String resourceDepartment, String classification,</span>
+                        boolean deviceManaged, Integer hour) { }
+
+<span class="nc" id="L23">    public record Outcome(boolean allowed, List&lt;Check&gt; conditions, String policyVersion) {</span>
+        public String reason() {
+<span class="nc bnc" id="L25" title="All 2 branches missed.">            return allowed ? &quot;all conditions are true&quot;</span>
+<span class="nc" id="L26">                    : conditions.stream().filter(Check::failed).map(Check::name).reduce((a, b) -&gt; a + &quot;, &quot; + b).orElse(&quot;&quot;) + &quot; false&quot;;</span>
+        }
+    }
+
+    public Outcome evaluate(Input in) {
+<span class="nc" id="L31">        List&lt;Check&gt; conditions = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L32" title="All 4 branches missed.">        boolean sameDepartment = in.subjectDepartment() != null &amp;&amp; in.subjectDepartment().equals(in.resourceDepartment());</span>
+<span class="nc bnc" id="L33" title="All 2 branches missed.">        conditions.add(sameDepartment</span>
+<span class="nc" id="L34">                ? Check.pass(&quot;subject.department = resource.department&quot;, in.subjectDepartment() + &quot; = &quot; + in.resourceDepartment())</span>
+<span class="nc" id="L35">                : Check.fail(&quot;subject.department = resource.department&quot;, in.subjectDepartment() + &quot; ≠ &quot; + in.resourceDepartment()));</span>
+<span class="nc bnc" id="L36" title="All 4 branches missed.">        boolean classified = &quot;internal&quot;.equals(in.classification()) || &quot;public&quot;.equals(in.classification());</span>
+<span class="nc bnc" id="L37" title="All 2 branches missed.">        conditions.add(classified</span>
+<span class="nc" id="L38">                ? Check.pass(&quot;resource.classification ∈ {internal, public}&quot;, &quot;classification = &quot; + in.classification())</span>
+<span class="nc" id="L39">                : Check.fail(&quot;resource.classification ∈ {internal, public}&quot;, &quot;classification = &quot; + in.classification()));</span>
+<span class="nc bnc" id="L40" title="All 2 branches missed.">        conditions.add(in.deviceManaged()</span>
+<span class="nc" id="L41">                ? Check.pass(&quot;environment.device_managed = true&quot;, &quot;managed device&quot;)</span>
+<span class="nc" id="L42">                : Check.fail(&quot;environment.device_managed = true&quot;, &quot;unmanaged device&quot;));</span>
+<span class="nc" id="L43">        String version = TokenSettings.POLICY_VERSION;</span>
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        if (in.hour() != null) {</span>
+<span class="nc" id="L45">            version = &quot;invoice-policy-v2&quot;;</span>
+<span class="nc bnc" id="L46" title="All 4 branches missed.">            boolean inside = in.hour() &gt;= OPENING_HOUR &amp;&amp; in.hour() &lt; CLOSING_HOUR;</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">            conditions.add(inside</span>
+<span class="nc" id="L48">                    ? Check.pass(&quot;environment.time_window &quot; + OPENING_HOUR + &quot;:00–&quot; + CLOSING_HOUR + &quot;:00&quot;, &quot;hour = &quot; + in.hour())</span>
+<span class="nc" id="L49">                    : Check.fail(&quot;environment.time_window &quot; + OPENING_HOUR + &quot;:00–&quot; + CLOSING_HOUR + &quot;:00&quot;, &quot;hour = &quot; + in.hour()));</span>
+        }
+<span class="nc" id="L51">        return new Outcome(conditions.stream().noneMatch(Check::failed), conditions, version);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

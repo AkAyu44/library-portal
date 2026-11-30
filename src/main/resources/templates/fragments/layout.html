@@ -20,6 +20,9 @@
     <!-- Lab 11: JWT, OAuth 2.1 / OIDC, RBAC, ABAC -->
     <a th:href="@{/tokens}" th:classappend="${active == 'tokens'} ? 'current'"
        th:text="#{nav.tokens}">Tokens</a>
+    <!-- Lab 12: the task API that the testing lab covers -->
+    <a th:href="@{/tasks}" th:classappend="${active == 'tasks'} ? 'current'"
+       th:text="#{nav.tasks}">Tasks</a>
     <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" th:classappend="${active == 'admin'} ? 'current'"
        th:text="#{nav.admin}">Administration</a>
     <span class="lang">

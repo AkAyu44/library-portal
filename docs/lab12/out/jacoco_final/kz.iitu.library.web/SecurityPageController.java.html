@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SecurityPageController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.web</a> &gt; <span class="el_source">SecurityPageController.java</span></div><h1>SecurityPageController.java</h1><pre class="source lang-java linenums">package kz.iitu.library.web;
+
+import jakarta.servlet.http.HttpSession;
+import kz.iitu.library.security.RememberMeTokens;
+import kz.iitu.library.security.SecurityConfiguration;
+import org.springframework.security.authentication.AuthenticationTrustResolver;
+import org.springframework.security.authentication.AuthenticationTrustResolverImpl;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.CookieValue;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.List;
+
+/**
+ * Lab 10: the security workbench — the &quot;convenient interface&quot; of this lab. It shows who is looking,
+ * how they were authenticated (form login or a remember-me cookie), the CSRF token of the session,
+ * and runs the access matrix of task 3.4 and the CSRF experiment of task 4 from buttons.
+ * Open to anonymous visitors on purpose: the anonymous column of the matrix is filled from here too.
+ */
+@Controller
+public class SecurityPageController {
+
+<span class="fc" id="L29">    private static final AuthenticationTrustResolver TRUST = new AuthenticationTrustResolverImpl();</span>
+    private static final int SHOWN_CHARS = 8;
+
+    private final RememberMeTokens tokens;
+
+<span class="fc" id="L34">    public SecurityPageController(RememberMeTokens tokens) {</span>
+<span class="fc" id="L35">        this.tokens = tokens;</span>
+<span class="fc" id="L36">    }</span>
+
+    @GetMapping(&quot;/security&quot;)
+    public String workbench(@CookieValue(name = SecurityConfiguration.REMEMBER_ME_COOKIE, required = false)
+                            String rememberMeCookie,
+                            HttpSession session,
+                            Model model) {
+<span class="nc" id="L43">        Authentication auth = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="nc bnc" id="L44" title="All 4 branches missed.">        boolean anonymous = auth == null || TRUST.isAnonymous(auth);</span>
+<span class="nc" id="L45">        model.addAttribute(&quot;anonymous&quot;, anonymous);</span>
+<span class="nc bnc" id="L46" title="All 2 branches missed.">        model.addAttribute(&quot;authType&quot;, auth == null ? &quot;none&quot; : auth.getClass().getSimpleName());</span>
+<span class="nc bnc" id="L47" title="All 4 branches missed.">        model.addAttribute(&quot;rememberedLogin&quot;, auth != null &amp;&amp; TRUST.isRememberMe(auth));</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">        model.addAttribute(&quot;authorities&quot;, auth == null ? List.of()</span>
+<span class="nc" id="L49">                : auth.getAuthorities().stream().map(GrantedAuthority::getAuthority).sorted().toList());</span>
+<span class="nc" id="L50">        model.addAttribute(&quot;sessionId&quot;, shorten(session.getId()));</span>
+<span class="nc" id="L51">        model.addAttribute(&quot;cookieSeries&quot;, seriesOf(rememberMeCookie));</span>
+<span class="nc" id="L52">        model.addAttribute(&quot;validityDays&quot;, SecurityConfiguration.REMEMBER_ME_VALIDITY.toDays());</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        model.addAttribute(&quot;myTokens&quot;, anonymous ? List.of() : tokens.of(auth.getName()));</span>
+<span class="nc" id="L54">        return &quot;security/workbench&quot;;</span>
+    }
+
+    /** The cookie value is Base64(&quot;series:token&quot;); only the start of the series is shown. */
+    private static String seriesOf(String cookie) {
+<span class="nc bnc" id="L59" title="All 4 branches missed.">        if (cookie == null || cookie.isBlank()) {</span>
+<span class="nc" id="L60">            return null;</span>
+        }
+        try {
+<span class="nc" id="L63">            String decoded = new String(Base64.getDecoder().decode(cookie), StandardCharsets.UTF_8);</span>
+<span class="nc" id="L64">            return shorten(decoded.split(&quot;:&quot;, 2)[0]);</span>
+<span class="nc" id="L65">        } catch (IllegalArgumentException ex) {</span>
+<span class="nc" id="L66">            return &quot;(not a valid remember-me cookie)&quot;;</span>
+        }
+    }
+
+    private static String shorten(String value) {
+<span class="nc bnc" id="L71" title="All 2 branches missed.">        return value.length() &gt; SHOWN_CHARS ? value.substring(0, SHOWN_CHARS) + &quot;…&quot; : value;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

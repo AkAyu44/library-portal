@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AppProperties.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.config</a> &gt; <span class="el_source">AppProperties.java</span></div><h1>AppProperties.java</h1><pre class="source lang-java linenums">package kz.iitu.library.config;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
+import org.springframework.validation.annotation.Validated;
+
+import java.time.Duration;
+
+/**
+ * Lab 3: typed, validated configuration (prefix &quot;app&quot;).
+ * An invalid value (e.g. app.mail.retry-count=99) stops the application at startup.
+ */
+@ConfigurationProperties(prefix = &quot;app&quot;)
+@Validated
+<span class="fc" id="L20">public record AppProperties(</span>
+        @NotBlank String owner,
+        @NotBlank String group,
+        String datePattern,
+        @Valid Mail mail,
+        @Valid Cache cache
+) {
+
+<span class="fc" id="L28">    public record Mail(</span>
+            @NotBlank @Email String from,
+            @Min(1) @Max(10) int retryCount,
+            @DefaultValue(&quot;5s&quot;) Duration timeout,
+            @DefaultValue(&quot;true&quot;) boolean enabled
+    ) {}
+
+    /** Lab 3, variant 7: app.cache — now really used by CitationCache. */
+<span class="fc" id="L36">    public record Cache(</span>
+            @DefaultValue(&quot;1m&quot;) Duration ttl,
+            @Min(10) @Max(10000) int maxEntries
+    ) {}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

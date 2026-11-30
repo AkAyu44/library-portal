@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthorizationServer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">AuthorizationServer.java</span></div><h1>AuthorizationServer.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Component;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.time.Clock;
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Lab 11, task C: a small authorization server — the part that issues tokens. It implements the
+ * Authorization Code flow with PKCE as OAuth 2.1 requires it: a one-time code bound to the client,
+ * the redirect URI and the code_challenge, exchanged only against the matching code_verifier.
+ */
+@Component
+public class AuthorizationServer {
+
+    /** What the server remembers between «redirect with a code» and «exchange the code». */
+<span class="nc" id="L25">    record Grant(String personId, String clientId, String redirectUri, List&lt;String&gt; scopes,</span>
+                 String codeChallenge, String nonce, Instant expiresAt) { }
+
+    /** An OAuth error: {@code error} is the registered code, the message is for the developer. */
+    public static class OAuthException extends RuntimeException {
+        private final String error;
+
+        public OAuthException(String error, String description) {
+<span class="nc" id="L33">            super(description);</span>
+<span class="nc" id="L34">            this.error = error;</span>
+<span class="nc" id="L35">        }</span>
+
+        public String error() {
+<span class="nc" id="L38">            return error;</span>
+        }
+    }
+
+    private final TokenIssuer issuer;
+    private final Directory directory;
+    private final Clock clock;
+<span class="fc" id="L45">    private final SecureRandom random = new SecureRandom();</span>
+<span class="fc" id="L46">    private final Map&lt;String, Grant&gt; codes = new ConcurrentHashMap&lt;&gt;();</span>
+
+<span class="fc" id="L48">    public AuthorizationServer(TokenIssuer issuer, Directory directory, Clock clock) {</span>
+<span class="fc" id="L49">        this.issuer = issuer;</span>
+<span class="fc" id="L50">        this.directory = directory;</span>
+<span class="fc" id="L51">        this.clock = clock;</span>
+<span class="fc" id="L52">    }</span>
+
+    /**
+     * Checks an authorization request. Problems with client_id or redirect_uri are thrown, and the caller
+     * must NOT redirect there — sending the user (and an error) to an unverified address is an open redirect.
+     */
+    public List&lt;String&gt; validateRequest(String responseType, String clientId, String redirectUri, String scope,
+                                        String state, String challenge, String method, String expectedRedirect) {
+<span class="nc bnc" id="L60" title="All 2 branches missed.">        if (!TokenSettings.CLIENT_ID.equals(clientId)) {</span>
+<span class="nc" id="L61">            throw new OAuthException(&quot;unauthorized_client&quot;, &quot;unknown client_id&quot;);</span>
+        }
+<span class="nc bnc" id="L63" title="All 2 branches missed.">        if (!expectedRedirect.equals(redirectUri)) {</span>
+<span class="nc" id="L64">            throw new OAuthException(&quot;invalid_request&quot;, &quot;redirect_uri is not registered for this client (exact match required)&quot;);</span>
+        }
+<span class="nc bnc" id="L66" title="All 2 branches missed.">        if (!&quot;code&quot;.equals(responseType)) {</span>
+<span class="nc" id="L67">            throw new OAuthException(&quot;unsupported_response_type&quot;, &quot;only response_type=code exists in OAuth 2.1&quot;);</span>
+        }
+<span class="nc bnc" id="L69" title="All 6 branches missed.">        if (challenge == null || challenge.length() &lt; 43 || !&quot;S256&quot;.equals(method)) {</span>
+<span class="nc" id="L70">            throw new OAuthException(&quot;invalid_request&quot;, &quot;PKCE is mandatory: code_challenge with code_challenge_method=S256&quot;);</span>
+        }
+<span class="nc bnc" id="L72" title="All 4 branches missed.">        if (state == null || state.isBlank()) {</span>
+<span class="nc" id="L73">            throw new OAuthException(&quot;invalid_request&quot;, &quot;state is required: it ties the response to this browser's request&quot;);</span>
+        }
+<span class="nc bnc" id="L75" title="All 4 branches missed.">        List&lt;String&gt; scopes = scope == null || scope.isBlank() ? List.of() : List.of(scope.trim().split(&quot;\\s+&quot;));</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">        for (String s : scopes) {</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">            if (!TokenSettings.KNOWN_SCOPES.contains(s)) {</span>
+<span class="nc" id="L78">                throw new OAuthException(&quot;invalid_scope&quot;, &quot;unknown scope &quot; + s);</span>
+            }
+<span class="nc" id="L80">        }</span>
+<span class="nc" id="L81">        return scopes;</span>
+    }
+
+    /** The user said yes on the consent page: a one-time code that lives 60 seconds. */
+    public String approve(String personId, String clientId, String redirectUri, List&lt;String&gt; scopes,
+                          String challenge, String nonce) {
+<span class="nc" id="L87">        byte[] bytes = new byte[24];</span>
+<span class="nc" id="L88">        random.nextBytes(bytes);</span>
+<span class="nc" id="L89">        String code = Jwt.encode(bytes);</span>
+<span class="nc" id="L90">        codes.put(code, new Grant(personId, clientId, redirectUri, scopes, challenge, nonce,</span>
+<span class="nc" id="L91">                clock.instant().plus(TokenSettings.CODE_TTL)));</span>
+<span class="nc" id="L92">        return code;</span>
+    }
+
+    /** The token endpoint: code + code_verifier in, tokens out. A code works once, whatever happens. */
+    public Map&lt;String, Object&gt; exchange(String grantType, String code, String redirectUri, String clientId, String verifier) {
+<span class="nc bnc" id="L97" title="All 2 branches missed.">        if (!&quot;authorization_code&quot;.equals(grantType)) {</span>
+<span class="nc" id="L98">            throw new OAuthException(&quot;unsupported_grant_type&quot;, &quot;this server issues tokens for authorization_code only&quot;);</span>
+        }
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        Grant grant = code == null ? null : codes.remove(code);</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        if (grant == null) {</span>
+<span class="nc" id="L102">            throw new OAuthException(&quot;invalid_grant&quot;, &quot;the code is unknown or was already used&quot;);</span>
+        }
+<span class="nc bnc" id="L104" title="All 2 branches missed.">        if (grant.expiresAt().isBefore(clock.instant())) {</span>
+<span class="nc" id="L105">            throw new OAuthException(&quot;invalid_grant&quot;, &quot;the code has expired&quot;);</span>
+        }
+<span class="nc bnc" id="L107" title="All 4 branches missed.">        if (!grant.clientId().equals(clientId) || !grant.redirectUri().equals(redirectUri)) {</span>
+<span class="nc" id="L108">            throw new OAuthException(&quot;invalid_grant&quot;, &quot;client_id or redirect_uri differ from the authorization request&quot;);</span>
+        }
+<span class="nc bnc" id="L110" title="All 4 branches missed.">        if (verifier == null || !s256(verifier).equals(grant.codeChallenge())) {</span>
+<span class="nc" id="L111">            throw new OAuthException(&quot;invalid_grant&quot;, &quot;code_verifier does not match the code_challenge (PKCE)&quot;);</span>
+        }
+<span class="nc" id="L113">        Person person = directory.byId(grant.personId()).orElseThrow();</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        List&lt;String&gt; apiScopes = grant.scopes().stream().filter(s -&gt; !s.equals(&quot;openid&quot;)).toList();</span>
+<span class="nc" id="L115">        Map&lt;String, Object&gt; response = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L116">        response.put(&quot;access_token&quot;, issuer.access(person, apiScopes));</span>
+<span class="nc" id="L117">        response.put(&quot;token_type&quot;, &quot;Bearer&quot;);</span>
+<span class="nc" id="L118">        response.put(&quot;expires_in&quot;, TokenSettings.ACCESS_TTL.toSeconds());</span>
+<span class="nc" id="L119">        response.put(&quot;scope&quot;, String.join(&quot; &quot;, grant.scopes()));</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">        if (grant.scopes().contains(&quot;openid&quot;)) {</span>
+<span class="nc" id="L121">            response.put(&quot;id_token&quot;, issuer.id(person, clientId, grant.nonce()));</span>
+        }
+<span class="nc" id="L123">        return response;</span>
+    }
+
+    /** code_challenge = BASE64URL(SHA-256(code_verifier)) — RFC 7636. */
+    public static String s256(String verifier) {
+        try {
+<span class="nc" id="L129">            return Jwt.encode(MessageDigest.getInstance(&quot;SHA-256&quot;).digest(verifier.getBytes(StandardCharsets.US_ASCII)));</span>
+<span class="nc" id="L130">        } catch (NoSuchAlgorithmException ex) {</span>
+<span class="nc" id="L131">            throw new IllegalStateException(ex);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

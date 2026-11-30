@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransferAuditService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.service</a> &gt; <span class="el_source">TransferAuditService.java</span></div><h1>TransferAuditService.java</h1><pre class="source lang-java linenums">package kz.iitu.library.service;
+
+import kz.iitu.library.domain.TransferAudit;
+import kz.iitu.library.repository.TransferAuditRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Lab 9, task B: the inner methods of the propagation experiment. They live in their own bean on
+ * purpose: @Transactional works through a proxy, and a call from TransferService to a method of the
+ * same class (this.record...) would bypass the proxy and ignore the propagation setting.
+ */
+@Service
+public class TransferAuditService {
+
+    private final TransferAuditRepository audits;
+
+<span class="fc" id="L19">    public TransferAuditService(TransferAuditRepository audits) {</span>
+<span class="fc" id="L20">        this.audits = audits;</span>
+<span class="fc" id="L21">    }</span>
+
+    /** Joins the caller's transaction: the row commits or rolls back together with the caller. */
+    @Transactional(propagation = Propagation.REQUIRED)
+    public void recordRequired(String message) {
+<span class="nc" id="L26">        audits.save(new TransferAudit(message, &quot;REQUIRED&quot;));</span>
+<span class="nc" id="L27">    }</span>
+
+    /**
+     * Suspends the caller's transaction and runs in a new one on a second connection; when this
+     * method returns, the row is already committed, whatever happens to the caller afterwards.
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void recordRequiresNew(String message) {
+<span class="nc" id="L35">        audits.save(new TransferAudit(message, &quot;REQUIRES_NEW&quot;));</span>
+<span class="nc" id="L36">    }</span>
+
+    /** Refuses to start a transaction of its own: without a caller's transaction it throws. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void recordMandatory(String message) {
+<span class="nc" id="L41">        audits.save(new TransferAudit(message, &quot;MANDATORY&quot;));</span>
+<span class="nc" id="L42">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

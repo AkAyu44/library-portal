@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Lab10Controller.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.api</a> &gt; <span class="el_source">Lab10Controller.java</span></div><h1>Lab10Controller.java</h1><pre class="source lang-java linenums">package kz.iitu.library.api;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import kz.iitu.library.service.BookService;
+import kz.iitu.library.transaction.LabReport;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AuthenticationTrustResolver;
+import org.springframework.security.authentication.AuthenticationTrustResolverImpl;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Lab 10: JSON views of the security state, for the static pages and the API console. */
+@RestController
+@RequestMapping(&quot;/api/lab10&quot;)
+@Tag(name = &quot;Lab 10 · Security&quot;)
+public class Lab10Controller {
+
+<span class="fc" id="L31">    private static final AuthenticationTrustResolver TRUST = new AuthenticationTrustResolverImpl();</span>
+
+    private final BookService books;
+
+<span class="fc" id="L35">    public Lab10Controller(BookService books) {</span>
+<span class="fc" id="L36">        this.books = books;</span>
+<span class="fc" id="L37">    }</span>
+
+    /**
+     * Who am I, and the CSRF token of this session. The static pages (index.html, console.html) have
+     * no Thymeleaf to put the token into a form, so they read it here and send it in the X-CSRF-TOKEN
+     * header. Another site cannot read this response: the browser's same-origin policy hides it.
+     */
+    @Operation(summary = &quot;Lab 10: the current user, how they signed in, and the CSRF token&quot;)
+    @GetMapping(&quot;/me&quot;)
+    public Map&lt;String, Object&gt; me(CsrfToken csrf) {
+<span class="nc" id="L47">        Authentication auth = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="nc bnc" id="L48" title="All 4 branches missed.">        boolean anonymous = auth == null || TRUST.isAnonymous(auth);</span>
+<span class="nc" id="L49">        Map&lt;String, Object&gt; me = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L50" title="All 2 branches missed.">        me.put(&quot;authenticated&quot;, !anonymous);</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        me.put(&quot;username&quot;, anonymous ? null : auth.getName());</span>
+<span class="nc bnc" id="L52" title="All 2 branches missed.">        me.put(&quot;authorities&quot;, anonymous ? List.of() : auth.getAuthorities().stream()</span>
+<span class="nc" id="L53">                .map(GrantedAuthority::getAuthority).sorted().toList());</span>
+<span class="nc bnc" id="L54" title="All 2 branches missed.">        me.put(&quot;authentication&quot;, auth == null ? null : auth.getClass().getSimpleName());</span>
+<span class="nc bnc" id="L55" title="All 4 branches missed.">        me.put(&quot;rememberMe&quot;, auth != null &amp;&amp; TRUST.isRememberMe(auth));</span>
+<span class="nc" id="L56">        me.put(&quot;csrf&quot;, Map.of(&quot;headerName&quot;, csrf.getHeaderName(),</span>
+<span class="nc" id="L57">                &quot;parameterName&quot;, csrf.getParameterName(),</span>
+<span class="nc" id="L58">                &quot;token&quot;, csrf.getToken()));</span>
+<span class="nc" id="L59">        return me;</span>
+    }
+
+    /**
+     * Task 3.2: &quot;a second controller could reach the same service&quot;. This endpoint lives under /api/**,
+     * where the URL rule lets any USER in — and it calls BookService.delete. Only @PreAuthorize on the
+     * service stops a USER here. The exception is caught to show the decision as a report; without the
+     * catch it would reach ExceptionTranslationFilter and become the usual 403.
+     */
+    @Operation(summary = &quot;Lab 10, task 3.2: a URL rule lets you in, the method rule decides&quot;)
+    @PostMapping(&quot;/method-security&quot;)
+    public LabReport methodSecurity(@RequestParam(defaultValue = &quot;999999&quot;) long bookId) {
+<span class="nc" id="L71">        Authentication auth = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="nc" id="L72">        List&lt;String&gt; steps = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L73">        steps.add(&quot;URL rule: POST /api/lab10/method-security matched \&quot;/api/**\&quot; → hasAnyRole(USER, ADMIN) → passed for &quot;</span>
+<span class="nc" id="L74">                + auth.getName() + &quot; &quot; + auth.getAuthorities().stream().map(GrantedAuthority::getAuthority).sorted().toList());</span>
+        String verdict;
+        try {
+<span class="nc" id="L77">            boolean deleted = books.delete(bookId);</span>
+<span class="nc" id="L78">            steps.add(&quot;BookService.delete(&quot; + bookId + &quot;): @PreAuthorize(\&quot;hasRole('ADMIN')\&quot;) → granted&quot;);</span>
+<span class="nc bnc" id="L79" title="All 2 branches missed.">            steps.add(deleted ? &quot;book &quot; + bookId + &quot; was deleted&quot; : &quot;book &quot; + bookId + &quot; does not exist — nothing deleted&quot;);</span>
+<span class="nc" id="L80">            verdict = &quot;ALLOWED by the method rule&quot;;</span>
+<span class="nc" id="L81">        } catch (AccessDeniedException ex) {</span>
+<span class="nc" id="L82">            steps.add(&quot;BookService.delete(&quot; + bookId + &quot;): @PreAuthorize(\&quot;hasRole('ADMIN')\&quot;) → &quot;</span>
+<span class="nc" id="L83">                    + ex.getClass().getSimpleName() + &quot;: &quot; + ex.getMessage());</span>
+<span class="nc" id="L84">            steps.add(&quot;the service method never ran; without @PreAuthorize this USER would have deleted a book&quot;);</span>
+<span class="nc" id="L85">            verdict = &quot;REFUSED by the method rule — the URL rule alone would have let it through&quot;;</span>
+<span class="nc" id="L86">        }</span>
+<span class="nc" id="L87">        return new LabReport(&quot;Task 3.2 · method security&quot;, verdict, steps);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

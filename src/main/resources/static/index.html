@@ -28,6 +28,12 @@
     <!-- Lab 9: the convenient interfaces; the cards below stay as the direct links to every endpoint -->
     <section class="cards" aria-label="Convenient interfaces">
         <article class="card card-feature">
+            <h2 class="card-title"><span class="card-kicker">Lab 12 · workbench</span>Tasks</h2>
+            <p class="note">The task API that the testing lab covers with unit, slice and integration tests:
+                create, complete, delete, page and sort tasks from a page.</p>
+            <a class="button" href="tasks">Open the tasks workbench</a>
+        </article>
+        <article class="card card-feature">
             <h2 class="card-title"><span class="card-kicker">Lab 11 · workbench</span>Tokens</h2>
             <p class="note">A JWT taken apart, the validation checklist, OAuth 2.1 / OIDC code flow with PKCE,
                 RBAC and ABAC decisions and the protected invoice API with its audit log.</p>
@@ -221,6 +227,24 @@
             </ul>
         </article>
 
+        <article class="card card-wide">
+            <div class="card-head">
+                <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <h2 class="card-title"><span class="card-kicker">Lab 12</span>Testing: the task API</h2>
+            </div>
+            <ul class="endpoints endpoints-row">
+                <li><a class="endpoint" href="tasks">/tasks</a>
+                    <span class="note">workbench</span></li>
+                <li><a class="endpoint" href="api/tasks">/api/tasks</a>
+                    <span class="note">list; ?page, size, sort, direction, completed</span></li>
+                <li><a class="endpoint" href="api/tasks/1">/api/tasks/{id}</a>
+                    <span class="note">one task, 404 when missing</span></li>
+                <li><a class="endpoint" href="api/tasks?size=500">/api/tasks?size=500</a>
+                    <span class="note">400: size over the limit</span></li>
+            </ul>
+        </article>
         <article class="card card-wide">
             <div class="card-head">
                 <span class="card-icon" aria-hidden="true">

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransferService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.service</a> &gt; <span class="el_source">TransferService.java</span></div><h1>TransferService.java</h1><pre class="source lang-java linenums">package kz.iitu.library.service;
+
+import kz.iitu.library.domain.Account;
+import kz.iitu.library.repository.AccountRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+
+/**
+ * Lab 9, task A: a transfer is two writes — a debit and a credit — that must happen together or
+ * not at all. @Transactional makes the method one database transaction: the proxy opens it before
+ * the first line and commits after the last, or rolls back if a RuntimeException leaves the method.
+ * The boundary is the service method (one business operation), not the repository and not the controller.
+ */
+@Service
+public class TransferService {
+
+    private final AccountRepository accounts;
+    private final TransferAuditService audit;
+
+<span class="fc" id="L23">    public TransferService(AccountRepository accounts, TransferAuditService audit) {</span>
+<span class="fc" id="L24">        this.accounts = accounts;</span>
+<span class="fc" id="L25">        this.audit = audit;</span>
+<span class="fc" id="L26">    }</span>
+
+    /** The method of section 7. */
+    @Transactional
+    public void transfer(Long fromId, Long toId, BigDecimal amount) {
+<span class="nc" id="L31">        Account from = load(fromId);</span>
+<span class="nc" id="L32">        Account to = load(toId);</span>
+<span class="nc" id="L33">        from.debit(amount);</span>
+<span class="nc" id="L34">        to.credit(amount);</span>
+<span class="nc" id="L35">        accounts.save(from);</span>
+<span class="nc" id="L36">        accounts.save(to);</span>
+<span class="nc" id="L37">    }</span>
+
+    /**
+     * Test case 3: an unchecked exception after the debit and before the credit. The debit is
+     * flushed first, so the UPDATE really reaches PostgreSQL — and is still undone by the rollback.
+     */
+    @Transactional
+    public void transferFailingAfterDebit(Long fromId, Long toId, BigDecimal amount) {
+<span class="nc" id="L45">        Account from = load(fromId);</span>
+<span class="nc" id="L46">        Account to = load(toId);</span>
+<span class="nc" id="L47">        from.debit(amount);</span>
+<span class="nc" id="L48">        accounts.saveAndFlush(from);</span>
+<span class="nc" id="L49">        throw new SimulatedFailureException(&quot;Simulated failure after the debit of &quot; + from.getOwnerName()</span>
+<span class="nc" id="L50">                + &quot;, before the credit of &quot; + to.getOwnerName());</span>
+    }
+
+    /** Test case 4: the same failure as a checked exception — by default the transaction COMMITS the debit. */
+    @Transactional
+    public void transferRejectedChecked(Long fromId, Long toId, BigDecimal amount) throws TransferRejectedException {
+<span class="nc" id="L56">        Account from = load(fromId);</span>
+<span class="nc" id="L57">        Account to = load(toId);</span>
+<span class="nc" id="L58">        from.debit(amount);</span>
+<span class="nc" id="L59">        accounts.saveAndFlush(from);</span>
+<span class="nc" id="L60">        throw new TransferRejectedException(&quot;Transfer to &quot; + to.getOwnerName() + &quot; rejected after the debit (checked)&quot;);</span>
+    }
+
+    /** Test case 4, fixed: rollbackFor adds the checked exception to the rollback rules. */
+    @Transactional(rollbackFor = TransferRejectedException.class)
+    public void transferRejectedWithRollbackFor(Long fromId, Long toId, BigDecimal amount)
+            throws TransferRejectedException {
+<span class="nc" id="L67">        Account from = load(fromId);</span>
+<span class="nc" id="L68">        Account to = load(toId);</span>
+<span class="nc" id="L69">        from.debit(amount);</span>
+<span class="nc" id="L70">        accounts.saveAndFlush(from);</span>
+<span class="nc" id="L71">        throw new TransferRejectedException(&quot;Transfer to &quot; + to.getOwnerName()</span>
+                + &quot; rejected after the debit (checked, rollbackFor)&quot;);
+    }
+
+    /**
+     * Task B: the outer method. It transfers, asks the audit bean to write a row with the given
+     * propagation, and then fails — after the inner method has returned.
+     */
+    @Transactional
+    public void transferAuditThenFail(Long fromId, Long toId, BigDecimal amount, Propagation inner, String marker) {
+<span class="nc" id="L81">        transfer(fromId, toId, amount);      // self-call: no proxy, simply part of this transaction</span>
+<span class="nc bnc" id="L82" title="All 3 branches missed.">        switch (inner) {</span>
+<span class="nc" id="L83">            case REQUIRED -&gt; audit.recordRequired(marker);</span>
+<span class="nc" id="L84">            case REQUIRES_NEW -&gt; audit.recordRequiresNew(marker);</span>
+<span class="nc" id="L85">            default -&gt; throw new IllegalArgumentException(&quot;Only REQUIRED and REQUIRES_NEW are compared, not &quot; + inner);</span>
+        }
+<span class="nc" id="L87">        throw new SimulatedFailureException(&quot;Outer transaction fails after the audit record (&quot; + inner + &quot;)&quot;);</span>
+    }
+
+    private Account load(Long id) {
+<span class="nc" id="L91">        return accounts.findById(id).orElseThrow(() -&gt; new AccountNotFoundException(id));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

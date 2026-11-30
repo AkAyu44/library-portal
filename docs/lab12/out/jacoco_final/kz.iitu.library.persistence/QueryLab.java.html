@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>QueryLab.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.persistence</a> &gt; <span class="el_source">QueryLab.java</span></div><h1>QueryLab.java</h1><pre class="source lang-java linenums">package kz.iitu.library.persistence;
+
+import kz.iitu.library.domain.Book;
+import kz.iitu.library.domain.Genre;
+import kz.iitu.library.repository.BookRepository;
+import kz.iitu.library.service.BookService;
+import org.springframework.data.domain.Limit;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.ScrollPosition;
+import org.springframework.data.domain.Slice;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Window;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
+/**
+ * Lab 8, tasks 3.3, 3.4, 4.2, 4.3 and variant 7: calls every repository method once and reports
+ * what it returned, how many SQL statements it caused and the statements themselves.
+ * Each measurement runs in its own transaction, so it starts with an empty persistence context
+ * and nothing is served from the first-level cache of a previous call.
+ */
+@Component
+public class QueryLab {
+
+    /** One row of the tables in the report. */
+<span class="nc" id="L34">    public record Measurement(String method, int rows, Object result, int statements, List&lt;String&gt; sql) { }</span>
+
+<span class="fc" id="L36">    private static final Sort NEWEST_FIRST = Sort.by(Sort.Order.desc(&quot;year&quot;), Sort.Order.desc(&quot;id&quot;));</span>
+
+    private final BookRepository books;
+    private final TransactionTemplate readOnly;
+    private final TransactionTemplate readWrite;
+
+<span class="fc" id="L42">    public QueryLab(BookRepository books, PlatformTransactionManager transactionManager) {</span>
+<span class="fc" id="L43">        this.books = books;</span>
+<span class="fc" id="L44">        this.readWrite = new TransactionTemplate(transactionManager);</span>
+<span class="fc" id="L45">        this.readOnly = new TransactionTemplate(transactionManager);</span>
+<span class="fc" id="L46">        this.readOnly.setReadOnly(true);</span>
+<span class="fc" id="L47">    }</span>
+
+    /** Task 3.3: the five derived queries, the JPQL query and the bulk update. */
+    public List&lt;Measurement&gt; queries() {
+<span class="nc" id="L51">        return List.of(</span>
+<span class="nc" id="L52">                measure(&quot;findByGenre(PROGRAMMING)&quot;, readOnly,</span>
+<span class="nc" id="L53">                        () -&gt; titles(books.findByGenre(Genre.PROGRAMMING))),</span>
+<span class="nc" id="L54">                measure(&quot;findByTitleContainingIgnoreCase(\&quot;java\&quot;)&quot;, readOnly,</span>
+<span class="nc" id="L55">                        () -&gt; titles(books.findByTitleContainingIgnoreCase(&quot;java&quot;))),</span>
+<span class="nc" id="L56">                measure(&quot;findByYearBetweenOrderByYearDesc(2005, 2018)&quot;, readOnly,</span>
+<span class="nc" id="L57">                        () -&gt; titles(books.findByYearBetweenOrderByYearDesc(2005, 2018))),</span>
+<span class="nc" id="L58">                measure(&quot;findTop3ByGenreOrderByYearDesc(PROGRAMMING)&quot;, readOnly,</span>
+<span class="nc" id="L59">                        () -&gt; titles(books.findTop3ByGenreOrderByYearDesc(Genre.PROGRAMMING))),</span>
+<span class="nc" id="L60">                measure(&quot;countByAuthorName(\&quot;Joshua Bloch\&quot;)&quot;, readOnly,</span>
+<span class="nc" id="L61">                        () -&gt; books.countByAuthorName(&quot;Joshua Bloch&quot;)),</span>
+<span class="nc" id="L62">                measure(&quot;search(PROGRAMMING, 2010) [JPQL]&quot;, readOnly,</span>
+<span class="nc" id="L63">                        () -&gt; titles(books.search(Genre.PROGRAMMING, 2010))),</span>
+<span class="nc" id="L64">                measure(&quot;archiveOlderThan(2000) [bulk update]&quot;, readWrite,</span>
+<span class="nc" id="L65">                        () -&gt; books.archiveOlderThan(2000)),</span>
+                // question 13: a % in the argument is escaped, it is not a wildcard
+<span class="nc" id="L67">                measure(&quot;findByTitleContainingIgnoreCase(\&quot;%\&quot;)&quot;, readOnly,</span>
+<span class="nc" id="L68">                        () -&gt; titles(books.findByTitleContainingIgnoreCase(&quot;%&quot;))));</span>
+    }
+
+    /** Task 3.4: N+1 before the fix, and the two cures. */
+    public List&lt;Measurement&gt; nPlusOne() {
+<span class="nc" id="L73">        return List.of(</span>
+<span class="nc" id="L74">                measure(&quot;findAll() + book.getAuthor().getName()&quot;, readOnly,</span>
+<span class="nc" id="L75">                        () -&gt; withAuthors(books.findAll())),</span>
+<span class="nc" id="L76">                measure(&quot;findAllWithAuthor() [join fetch]&quot;, readOnly,</span>
+<span class="nc" id="L77">                        () -&gt; withAuthors(books.findAllWithAuthor())),</span>
+<span class="nc" id="L78">                measure(&quot;findByGenre(PROGRAMMING) [@EntityGraph]&quot;, readOnly,</span>
+<span class="nc" id="L79">                        () -&gt; withAuthors(books.findByGenre(Genre.PROGRAMMING))));</span>
+    }
+
+    /** Tasks 4.2 and 4.3: the same request as a Page and as a Slice. */
+    public List&lt;Measurement&gt; paging(Pageable pageable) {
+<span class="nc" id="L84">        return List.of(</span>
+<span class="nc" id="L85">                measure(&quot;Page&lt;Book&gt; findAll(&quot; + pageable + &quot;)&quot;, readOnly, () -&gt; {</span>
+<span class="nc" id="L86">                    Page&lt;Book&gt; page = books.findAll(pageable);</span>
+<span class="nc" id="L87">                    return pageInfo(page.getContent(), Map.of(</span>
+<span class="nc" id="L88">                            &quot;totalElements&quot;, page.getTotalElements(), &quot;totalPages&quot;, page.getTotalPages()));</span>
+                }),
+<span class="nc" id="L90">                measure(&quot;Slice&lt;Book&gt; findSliceBy(&quot; + pageable + &quot;)&quot;, readOnly, () -&gt; {</span>
+<span class="nc" id="L91">                    Slice&lt;Book&gt; slice = books.findSliceBy(pageable);</span>
+<span class="nc" id="L92">                    return pageInfo(slice.getContent(), Map.of(&quot;hasNext&quot;, slice.hasNext()));</span>
+                }));
+    }
+
+    /**
+     * Variant 7: two windows of keyset scrolling, then the same second &quot;page&quot; fetched by offset.
+     * The keyset query seeks straight to the cursor; the offset query reads and throws away
+     * the first rows, and the Page version also needs a count query.
+     */
+    public List&lt;Measurement&gt; scrolling() {
+<span class="nc" id="L102">        Window&lt;Book&gt; first = readOnly.execute(s -&gt; books.findBy(BookService.FIRST_WINDOW, NEWEST_FIRST, Limit.of(3)));</span>
+<span class="nc" id="L103">        ScrollPosition afterFirst = first.positionAt(first.size() - 1);</span>
+<span class="nc" id="L104">        return List.of(</span>
+<span class="nc" id="L105">                measure(&quot;Window findBy(first window, year desc, id desc, Limit 3)&quot;, readOnly,</span>
+<span class="nc" id="L106">                        () -&gt; windowInfo(books.findBy(BookService.FIRST_WINDOW, NEWEST_FIRST, Limit.of(3)))),</span>
+<span class="nc" id="L107">                measure(&quot;Window findBy(&quot; + afterFirst + &quot;, Limit 3)&quot;, readOnly,</span>
+<span class="nc" id="L108">                        () -&gt; windowInfo(books.findBy(afterFirst, NEWEST_FIRST, Limit.of(3)))),</span>
+<span class="nc" id="L109">                measure(&quot;Page findAll(page 1, size 3, year desc, id desc) [offset paging]&quot;, readOnly, () -&gt; {</span>
+<span class="nc" id="L110">                    Page&lt;Book&gt; page = books.findAll(PageRequest.of(1, 3, NEWEST_FIRST));</span>
+<span class="nc" id="L111">                    return pageInfo(page.getContent(), Map.of(&quot;totalElements&quot;, page.getTotalElements()));</span>
+                }));
+    }
+
+    private Measurement measure(String method, TransactionTemplate tx, Supplier&lt;Object&gt; action) {
+<span class="nc" id="L116">        SqlRecorder.start();</span>
+        Object result;
+        List&lt;String&gt; sql;
+        try {
+<span class="nc" id="L120">            result = tx.execute(status -&gt; action.get());</span>
+        } finally {
+<span class="nc" id="L122">            sql = SqlRecorder.stop();</span>
+        }
+<span class="nc" id="L124">        return new Measurement(method, rows(result), result, sql.size(), sql);</span>
+    }
+
+    private static int rows(Object result) {
+<span class="nc bnc" id="L128" title="All 2 branches missed.">        if (result instanceof List&lt;?&gt; list) {</span>
+<span class="nc" id="L129">            return list.size();</span>
+        }
+<span class="nc bnc" id="L131" title="All 4 branches missed.">        if (result instanceof Map&lt;?, ?&gt; map &amp;&amp; map.get(&quot;content&quot;) instanceof List&lt;?&gt; content) {</span>
+<span class="nc" id="L132">            return content.size();</span>
+        }
+<span class="nc bnc" id="L134" title="All 2 branches missed.">        return result instanceof Number number ? number.intValue() : 1;</span>
+    }
+
+    private static List&lt;String&gt; titles(List&lt;Book&gt; list) {
+<span class="nc" id="L138">        return list.stream().map(b -&gt; b.getTitle() + &quot; (&quot; + b.getYear() + &quot;)&quot;).toList();</span>
+    }
+
+    /** Touches book.getAuthor().getName() — the line that triggers N+1 when the author is lazy. */
+    private static List&lt;String&gt; withAuthors(List&lt;Book&gt; list) {
+<span class="nc" id="L143">        return list.stream().map(b -&gt; b.getTitle() + &quot; — &quot; + b.getAuthor().getName()).toList();</span>
+    }
+
+    private static Map&lt;String, Object&gt; pageInfo(List&lt;Book&gt; content, Map&lt;String, Object&gt; extra) {
+<span class="nc" id="L147">        Map&lt;String, Object&gt; info = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L148">        info.put(&quot;content&quot;, titles(content));</span>
+<span class="nc" id="L149">        info.putAll(extra);</span>
+<span class="nc" id="L150">        return info;</span>
+    }
+
+    private static Map&lt;String, Object&gt; windowInfo(Window&lt;Book&gt; window) {
+<span class="nc" id="L154">        return pageInfo(window.getContent(), Map.of(&quot;hasNext&quot;, window.hasNext()));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionLab.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.transaction</a> &gt; <span class="el_source">TransactionLab.java</span></div><h1>TransactionLab.java</h1><pre class="source lang-java linenums">package kz.iitu.library.transaction;
+
+import kz.iitu.library.domain.Account;
+import kz.iitu.library.repository.TransferAuditRepository;
+import kz.iitu.library.service.AccountService;
+import kz.iitu.library.service.TransferAuditService;
+import kz.iitu.library.service.TransferService;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Propagation;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Lab 9, tasks A and B: runs a transactional service method, catches what it throws and compares
+ * the balances read before and after in separate transactions — so the report shows what was
+ * really committed, not what the failed method had in memory.
+ * This class is not @Transactional itself: each call below is its own transaction through the proxy.
+ */
+@Component
+public class TransactionLab {
+
+<span class="fc" id="L27">    private static final BigDecimal PROPAGATION_AMOUNT = new BigDecimal(&quot;10.00&quot;);</span>
+
+    private final TransferService transfers;
+    private final AccountService accounts;
+    private final TransferAuditService audit;
+    private final TransferAuditRepository audits;
+
+    public TransactionLab(TransferService transfers, AccountService accounts,
+<span class="fc" id="L35">                          TransferAuditService audit, TransferAuditRepository audits) {</span>
+<span class="fc" id="L36">        this.transfers = transfers;</span>
+<span class="fc" id="L37">        this.accounts = accounts;</span>
+<span class="fc" id="L38">        this.audit = audit;</span>
+<span class="fc" id="L39">        this.audits = audits;</span>
+<span class="fc" id="L40">    }</span>
+
+    /** Task A: one of the four test cases. */
+    public LabReport transfer(Long fromId, Long toId, BigDecimal amount, TransferMode mode) {
+<span class="nc" id="L44">        List&lt;String&gt; steps = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L45">        Map&lt;String, BigDecimal&gt; before = balances(fromId, toId);</span>
+<span class="nc" id="L46">        steps.add(&quot;Before: &quot; + before);</span>
+<span class="nc" id="L47">        steps.add(&quot;Call: &quot; + mode + &quot; — &quot; + mode.getDescription() + &quot;, amount &quot; + amount);</span>
+<span class="nc" id="L48">        String error = null;</span>
+        try {
+<span class="nc bnc" id="L50" title="All 5 branches missed.">            switch (mode) {</span>
+<span class="nc" id="L51">                case NORMAL -&gt; transfers.transfer(fromId, toId, amount);</span>
+<span class="nc" id="L52">                case FAIL_AFTER_DEBIT -&gt; transfers.transferFailingAfterDebit(fromId, toId, amount);</span>
+<span class="nc" id="L53">                case CHECKED_EXCEPTION -&gt; transfers.transferRejectedChecked(fromId, toId, amount);</span>
+<span class="nc" id="L54">                case CHECKED_WITH_ROLLBACK_FOR -&gt; transfers.transferRejectedWithRollbackFor(fromId, toId, amount);</span>
+            }
+<span class="nc" id="L56">            steps.add(&quot;The method returned normally: the proxy committed the transaction&quot;);</span>
+<span class="nc" id="L57">        } catch (Exception e) {</span>
+<span class="nc" id="L58">            error = e.getClass().getSimpleName();</span>
+<span class="nc" id="L59">            steps.add(&quot;Thrown: &quot; + error + &quot;: &quot; + e.getMessage());</span>
+<span class="nc" id="L60">        }</span>
+<span class="nc" id="L61">        Map&lt;String, BigDecimal&gt; after = balances(fromId, toId);</span>
+<span class="nc" id="L62">        steps.add(&quot;After (read in a new transaction): &quot; + after);</span>
+<span class="nc" id="L63">        return new LabReport(&quot;Task A · &quot; + mode, verdict(before, after, error), steps);</span>
+    }
+
+    private static String verdict(Map&lt;String, BigDecimal&gt; before, Map&lt;String, BigDecimal&gt; after, String error) {
+<span class="nc" id="L67">        BigDecimal totalBefore = before.values().stream().reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+<span class="nc" id="L68">        BigDecimal totalAfter = after.values().stream().reduce(BigDecimal.ZERO, BigDecimal::add);</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">        if (before.equals(after)) {</span>
+<span class="nc bnc" id="L70" title="All 2 branches missed.">            return &quot;ROLLED BACK — neither balance changed&quot; + (error == null ? &quot;&quot; : &quot; (&quot; + error + &quot;)&quot;);</span>
+        }
+<span class="nc bnc" id="L72" title="All 2 branches missed.">        if (totalBefore.compareTo(totalAfter) != 0) {</span>
+<span class="nc" id="L73">            return &quot;PARTIAL COMMIT — the debit was committed without the credit: &quot;</span>
+<span class="nc" id="L74">                    + totalBefore.subtract(totalAfter) + &quot; disappeared (&quot; + error + &quot;)&quot;;</span>
+        }
+<span class="nc" id="L76">        return &quot;COMMITTED — both balances changed, the total &quot; + totalAfter + &quot; is unchanged&quot;;</span>
+    }
+
+    /** Task B: the outer transaction fails after the inner method has written the audit row. */
+    public LabReport propagation(Propagation inner) {
+<span class="nc" id="L81">        List&lt;Account&gt; pair = demoPair();</span>
+<span class="nc" id="L82">        Long fromId = pair.get(0).getId();</span>
+<span class="nc" id="L83">        Long toId = pair.get(1).getId();</span>
+<span class="nc" id="L84">        String marker = &quot;transfer &quot; + PROPAGATION_AMOUNT + &quot; &quot; + inner + &quot; #&quot;</span>
+<span class="nc" id="L85">                + UUID.randomUUID().toString().substring(0, 8);</span>
+
+<span class="nc" id="L87">        List&lt;String&gt; steps = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L88">        Map&lt;String, BigDecimal&gt; before = balances(fromId, toId);</span>
+<span class="nc" id="L89">        steps.add(&quot;Before: &quot; + before + &quot;, audit rows with this marker: &quot; + audits.countByMessage(marker));</span>
+<span class="nc" id="L90">        steps.add(&quot;Outer @Transactional(REQUIRED): transfer &quot; + PROPAGATION_AMOUNT + &quot;, then the inner audit with &quot;</span>
+                + inner + &quot;, marker \&quot;&quot; + marker + &quot;\&quot;&quot;);
+        try {
+<span class="nc" id="L93">            transfers.transferAuditThenFail(fromId, toId, PROPAGATION_AMOUNT, inner, marker);</span>
+<span class="nc" id="L94">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L95">            steps.add(&quot;The outer method threw after the inner one returned: &quot; + e.getMessage() + &quot; -&gt; rollback&quot;);</span>
+<span class="nc" id="L96">        }</span>
+<span class="nc" id="L97">        long kept = audits.countByMessage(marker);</span>
+<span class="nc" id="L98">        Map&lt;String, BigDecimal&gt; after = balances(fromId, toId);</span>
+<span class="nc" id="L99">        steps.add(&quot;After: &quot; + after + &quot;, audit rows with this marker: &quot; + kept);</span>
+
+<span class="nc bnc" id="L101" title="All 2 branches missed.">        String verdict = kept &gt; 0</span>
+                ? &quot;Audit row KEPT, transfer rolled back — &quot; + inner
+<span class="nc" id="L103">                  + &quot; committed its own transaction before the outer one failed&quot;</span>
+<span class="nc" id="L104">                : &quot;Audit row ROLLED BACK together with the transfer — &quot; + inner + &quot; joined the outer transaction&quot;;</span>
+<span class="nc" id="L105">        return new LabReport(&quot;Task B · &quot; + inner, verdict, steps);</span>
+    }
+
+    /** Optional extension of task B: MANDATORY called without a transaction. */
+    public LabReport mandatoryWithoutTransaction() {
+<span class="nc" id="L110">        List&lt;String&gt; steps = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L111">        steps.add(&quot;Call recordMandatory(...) from a class that is not @Transactional&quot;);</span>
+        String verdict;
+        try {
+<span class="nc" id="L114">            audit.recordMandatory(&quot;mandatory without a transaction&quot;);</span>
+<span class="nc" id="L115">            verdict = &quot;No exception — unexpected&quot;;</span>
+<span class="nc" id="L116">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L117">            steps.add(&quot;Thrown: &quot; + e.getClass().getSimpleName() + &quot;: &quot; + e.getMessage());</span>
+<span class="nc" id="L118">            verdict = &quot;MANDATORY refused to run: it only joins an existing transaction and never starts one&quot;;</span>
+<span class="nc" id="L119">        }</span>
+<span class="nc" id="L120">        return new LabReport(&quot;Task B · MANDATORY&quot;, verdict, steps);</span>
+    }
+
+    /** The first two accounts (Alice and Bob after V1) are the pair of every experiment. */
+    public List&lt;Account&gt; demoPair() {
+<span class="nc" id="L125">        List&lt;Account&gt; all = accounts.findAll();</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">        if (all.size() &lt; 2) {</span>
+<span class="nc" id="L127">            throw new IllegalStateException(&quot;Need at least two accounts; V1__create_accounts.sql inserts Alice and Bob&quot;);</span>
+        }
+<span class="nc" id="L129">        return all.subList(0, 2);</span>
+    }
+
+    private Map&lt;String, BigDecimal&gt; balances(Long... ids) {
+<span class="nc" id="L133">        Map&lt;String, BigDecimal&gt; result = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">        for (Long id : ids) {</span>
+<span class="nc" id="L135">            Account account = accounts.find(id);</span>
+<span class="nc" id="L136">            result.put(account.getOwnerName(), account.getBalance());</span>
+        }
+<span class="nc" id="L138">        return result;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

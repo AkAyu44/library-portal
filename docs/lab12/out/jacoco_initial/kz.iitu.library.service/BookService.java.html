@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.service</a> &gt; <span class="el_source">BookService.java</span></div><h1>BookService.java</h1><pre class="source lang-java linenums">package kz.iitu.library.service;
+
+import kz.iitu.library.audit.Audited;
+import kz.iitu.library.domain.Author;
+import kz.iitu.library.domain.Book;
+import kz.iitu.library.domain.Genre;
+import kz.iitu.library.domain.Tag;
+import kz.iitu.library.notify.NotificationService;
+import kz.iitu.library.repository.AuthorRepository;
+import kz.iitu.library.repository.BookRepository;
+import kz.iitu.library.repository.TagRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.data.domain.Limit;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.ScrollPosition;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Window;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * The business layer that every lab meets:
+ * Lab 2 — constructor injection of the repositories, notifications and the cache;
+ * Lab 4 — public methods are advised (log, time, trace), @Audited ones are also audited;
+ * Lab 5 — CRUD and the citation; Lab 6 — BookNotFoundException for a missing id;
+ * Lab 8 — the transaction boundary: every public method runs in a transaction
+ * (read-only unless it writes), so loaded entities are managed and their changes are flushed at commit.
+ */
+@Service
+@Transactional(readOnly = true)
+public class BookService {
+
+<span class="fc" id="L42">    private static final Sort NEWEST_FIRST = Sort.by(Sort.Order.desc(&quot;year&quot;), Sort.Order.desc(&quot;id&quot;));</span>
+
+    /**
+     * Lab 8, variant 7: the first window starts &quot;after&quot; a book newer than any real one.
+     * Every call then has the same query shape (with the keyset predicate) — see BookRepository.findBy.
+     */
+<span class="fc" id="L48">    public static final ScrollPosition FIRST_WINDOW =</span>
+<span class="fc" id="L49">            ScrollPosition.forward(Map.of(&quot;year&quot;, Integer.MAX_VALUE, &quot;id&quot;, Long.MAX_VALUE));</span>
+
+    private final BookRepository repository;
+    private final AuthorRepository authors;
+    private final TagRepository tags;
+    private final NotificationService notifications;
+    private final CitationCache citations;
+
+    // Lab 4: a reference to our own proxy, so internal calls also pass through the aspects.
+    // @Lazy injects a lazy-resolving proxy and avoids a circular-reference error at startup.
+    @Autowired
+    @Lazy
+    private BookService self;
+
+    public BookService(BookRepository repository, AuthorRepository authors, TagRepository tags,
+<span class="fc" id="L64">                       NotificationService notifications, CitationCache citations) {</span>
+<span class="fc" id="L65">        this.repository = repository;</span>
+<span class="fc" id="L66">        this.authors = authors;</span>
+<span class="fc" id="L67">        this.tags = tags;</span>
+<span class="fc" id="L68">        this.notifications = notifications;</span>
+<span class="fc" id="L69">        this.citations = citations;</span>
+<span class="fc" id="L70">    }</span>
+
+    /**
+     * Lab 8, task 4: one page of the catalogue, filtered by genre and/or part of the author's name.
+     * The author comes with the page (entity graph); the tags of the whole page are loaded here,
+     * inside the transaction, by one batched select — open-in-view is off, so later would be too late.
+     */
+    @Audited(action = &quot;BOOK_LIST&quot;, logArguments = true)
+    public Page&lt;Book&gt; find(Genre genre, String author, Pageable pageable) {
+<span class="nc bnc" id="L79" title="All 4 branches missed.">        boolean byAuthor = author != null &amp;&amp; !author.isBlank();</span>
+        Page&lt;Book&gt; page;
+<span class="nc bnc" id="L81" title="All 4 branches missed.">        if (genre != null &amp;&amp; byAuthor) {</span>
+<span class="nc" id="L82">            page = repository.findByGenreAndAuthorNameContainingIgnoreCase(genre, author.trim(), pageable);</span>
+<span class="nc bnc" id="L83" title="All 2 branches missed.">        } else if (genre != null) {</span>
+<span class="nc" id="L84">            page = repository.findByGenre(genre, pageable);</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">        } else if (byAuthor) {</span>
+<span class="nc" id="L86">            page = repository.findByAuthorNameContainingIgnoreCase(author.trim(), pageable);</span>
+        } else {
+<span class="nc" id="L88">            page = repository.findAll(pageable);</span>
+        }
+<span class="nc" id="L90">        page.forEach(book -&gt; book.getTags().size());     // initialises the lazy collections (@BatchSize)</span>
+<span class="nc" id="L91">        return page;</span>
+    }
+
+    /**
+     * Lab 8, variant 7: one window of keyset scrolling, newest first. The id is the tie-breaker
+     * that makes the sort keys unique — without it two books of the same year could be skipped.
+     */
+    public Window&lt;Book&gt; scroll(ScrollPosition position, int size) {
+<span class="nc bnc" id="L99" title="All 2 branches missed.">        if (position.isInitial()) {</span>
+<span class="nc" id="L100">            position = FIRST_WINDOW;</span>
+        }
+<span class="nc" id="L102">        Window&lt;Book&gt; window = repository.findBy(position, NEWEST_FIRST, Limit.of(size));</span>
+<span class="nc" id="L103">        window.forEach(book -&gt; book.getTags().size());</span>
+<span class="nc" id="L104">        return window;</span>
+    }
+
+    public Book findById(long id) {
+<span class="nc" id="L108">        return repository.findWithDetailsById(id).orElseThrow(() -&gt; new BookNotFoundException(id));</span>
+    }
+
+    @Transactional
+    @Audited(action = &quot;BOOK_CREATE&quot;, logArguments = true)
+    public Book create(BookCommand command) {
+<span class="nc" id="L114">        rejectDuplicate(command, null);    // Lab 7: 409</span>
+<span class="nc" id="L115">        Book book = new Book(command.title().trim(), command.genre(), command.year());</span>
+<span class="nc" id="L116">        book.setAvailable(command.available());</span>
+<span class="nc" id="L117">        book.setPublishedOn(command.publishedOn());</span>
+<span class="nc" id="L118">        command.tags().forEach(name -&gt; book.addTag(tag(name)));</span>
+<span class="nc" id="L119">        author(command.author()).addBook(book);          // both sides of the link, see Author.addBook</span>
+<span class="nc" id="L120">        Book saved = repository.save(book);              // IDENTITY: the INSERT runs now to obtain the id</span>
+<span class="nc" id="L121">        notifications.viaPrimary(&quot;New book in the catalogue: &quot; + saved.getTitle());</span>
+<span class="nc" id="L122">        return saved;</span>
+    }
+
+    /**
+     * Lab 8: no save() here. The book is managed by the persistence context of this transaction;
+     * Hibernate compares it with the loaded snapshot at commit and issues the UPDATE itself
+     * (with &quot;and version = ?&quot; because of @Version). createdAt is updatable = false and survives.
+     */
+    @Transactional
+    @Audited(action = &quot;BOOK_UPDATE&quot;, logArguments = true)
+    public Book update(long id, BookCommand command) {
+<span class="nc" id="L133">        Book book = findById(id);           // throws BookNotFoundException</span>
+<span class="nc" id="L134">        rejectDuplicate(command, id);</span>
+<span class="nc" id="L135">        citations.evict(id);</span>
+<span class="nc" id="L136">        book.setTitle(command.title().trim());</span>
+<span class="nc" id="L137">        book.setGenre(command.genre());</span>
+<span class="nc" id="L138">        book.setYear(command.year());</span>
+<span class="nc" id="L139">        book.setAvailable(command.available());</span>
+<span class="nc" id="L140">        book.setPublishedOn(command.publishedOn());</span>
+<span class="nc bnc" id="L141" title="All 4 branches missed.">        if (book.getAuthor() == null || !book.getAuthor().getName().equalsIgnoreCase(command.author().trim())) {</span>
+<span class="nc" id="L142">            author(command.author()).addBook(book);</span>
+        }
+<span class="nc" id="L144">        book.clearTags();</span>
+<span class="nc" id="L145">        command.tags().forEach(name -&gt; book.addTag(tag(name)));</span>
+<span class="nc" id="L146">        return book;</span>
+    }
+
+    /**
+     * Lab 7: a second DELETE of the same id answers 404 — the state of the server does not
+     * change (DELETE stays idempotent) and the client learns there was nothing to delete.
+     * Lab 8: the book is taken out of its author's list; orphanRemoval turns that into the DELETE.
+     * Lab 10, task 3.2: only an administrator may delete — checked here, not only on the URL, because
+     * BookPageController, BookRestController and deleteBulk all reach this method by different paths.
+     */
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Transactional
+    @Audited(action = &quot;BOOK_DELETE&quot;, logArguments = true)
+    public boolean delete(long id) {
+<span class="nc bnc" id="L160" title="All 2 branches missed.">        if (id &lt;= 0) {</span>
+<span class="nc" id="L161">            throw new IllegalArgumentException(&quot;Invalid identifier: &quot; + id);</span>
+        }
+<span class="nc" id="L163">        citations.evict(id);</span>
+<span class="nc" id="L164">        Optional&lt;Book&gt; found = repository.findById(id);</span>
+<span class="nc bnc" id="L165" title="All 2 branches missed.">        if (found.isEmpty()) {</span>
+<span class="nc" id="L166">            return false;</span>
+        }
+<span class="nc" id="L168">        Book book = found.get();</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">        if (book.getAuthor() != null) {</span>
+<span class="nc" id="L170">            book.getAuthor().removeBook(book);</span>
+        } else {
+<span class="nc" id="L172">            repository.delete(book);</span>
+        }
+<span class="nc" id="L174">        return true;</span>
+    }
+
+    /** Lab 8, task 3.2: the bulk update needs a read-write transaction around it. */
+    @Transactional
+    public int archiveOlderThan(int year) {
+<span class="nc" id="L180">        return repository.archiveOlderThan(year);</span>
+    }
+
+    /** Same title and same author (ignoring case) is the same book; ignoreId lets PUT keep its own. */
+    private void rejectDuplicate(BookCommand candidate, Long ignoreId) {
+<span class="nc" id="L185">        String title = candidate.title().trim();</span>
+<span class="nc" id="L186">        String author = candidate.author().trim();</span>
+<span class="nc bnc" id="L187" title="All 2 branches missed.">        boolean taken = ignoreId == null</span>
+<span class="nc" id="L188">                ? repository.existsByTitleIgnoreCaseAndAuthorNameIgnoreCase(title, author)</span>
+<span class="nc" id="L189">                : repository.existsByTitleIgnoreCaseAndAuthorNameIgnoreCaseAndIdNot(title, author, ignoreId);</span>
+<span class="nc bnc" id="L190" title="All 2 branches missed.">        if (taken) {</span>
+<span class="nc" id="L191">            throw new DuplicateTitleException(candidate.title(), candidate.author());</span>
+        }
+<span class="nc" id="L193">    }</span>
+
+    private Author author(String name) {
+<span class="nc" id="L196">        String trimmed = name.trim();</span>
+<span class="nc" id="L197">        return authors.findByNameIgnoreCase(trimmed).orElseGet(() -&gt; authors.save(new Author(trimmed, null)));</span>
+    }
+
+    private Tag tag(String name) {
+<span class="nc" id="L201">        String trimmed = name.trim().toLowerCase();</span>
+<span class="nc" id="L202">        return tags.findByNameIgnoreCase(trimmed).orElseGet(() -&gt; tags.save(new Tag(trimmed)));</span>
+    }
+
+    /**
+     * Lab 4, self-invocation experiment. viaProxy=false calls this.delete(...) — the call never
+     * leaves the object, so no BOOK_DELETE audit records appear; viaProxy=true calls self.delete(...).
+     * Lab 8: read-write, otherwise the inner deletes would join a read-only transaction and never flush.
+     * Lab 10: viaProxy=false calls this.delete() — past the proxy, so past @PreAuthorize on delete too
+     * (the lab 4 self-invocation trap again). That is why the rule is repeated on the bulk method itself.
+     */
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Transactional
+    public Map&lt;Long, Boolean&gt; deleteBulk(List&lt;Long&gt; ids, boolean viaProxy) {
+<span class="nc" id="L215">        Map&lt;Long, Boolean&gt; result = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">        for (long id : ids) {</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">            result.put(id, viaProxy ? self.delete(id) : delete(id));</span>
+<span class="nc" id="L218">        }</span>
+<span class="nc" id="L219">        return result;</span>
+    }
+
+    /** Lab 5, variant 6: &quot;Author (year). Title.&quot; — cached according to Lab 3 app.cache. */
+    public String citation(long id) {
+<span class="nc" id="L224">        return citations.get(id, () -&gt; {</span>
+<span class="nc" id="L225">            Book b = findById(id);</span>
+<span class="nc" id="L226">            return b.getAuthor().getName() + &quot; (&quot; + b.getYear() + &quot;). &quot; + b.getTitle() + &quot;.&quot;;</span>
+        });
+    }
+
+    /** Deliberately slow (about 300 ms) so that TimingAspect prints a SLOW warning. */
+    @Audited(action = &quot;BOOK_STATS&quot;)
+    public Map&lt;Genre, Long&gt; statistics() {
+<span class="nc" id="L233">        sleep(300);</span>
+<span class="nc" id="L234">        Map&lt;Genre, Long&gt; byGenre = new EnumMap&lt;&gt;(Genre.class);</span>
+<span class="nc bnc" id="L235" title="All 2 branches missed.">        for (Object[] row : repository.countPerGenre()) {</span>
+<span class="nc" id="L236">            byGenre.put((Genre) row[0], (Long) row[1]);</span>
+<span class="nc" id="L237">        }</span>
+<span class="nc" id="L238">        return byGenre;</span>
+    }
+
+    private void sleep(long ms) {
+        try {
+<span class="nc" id="L243">            Thread.sleep(ms);</span>
+<span class="nc" id="L244">        } catch (InterruptedException e) {</span>
+<span class="nc" id="L245">            Thread.currentThread().interrupt();</span>
+<span class="nc" id="L246">        }</span>
+<span class="nc" id="L247">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.api.dto</a> &gt; <span class="el_source">BookRequest.java</span></div><h1>BookRequest.java</h1><pre class="source lang-java linenums">package kz.iitu.library.api.dto;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
+import kz.iitu.library.domain.Genre;
+import kz.iitu.library.validation.NoDigits;
+
+import java.time.LocalDate;
+import java.util.List;
+
+/**
+ * Lab 7: what a client may send to POST/PUT /api/books.
+ * No id and no createdAt — those belong to the server. The Lab 6 constraints and bundles
+ * are kept, so the API and the HTML form validate the same way.
+ */
+@Schema(description = &quot;A book as sent by the client&quot;)
+<span class="nc" id="L22">public record BookRequest(</span>
+        @Schema(example = &quot;Pro Spring 6&quot;)
+        @NotBlank(message = &quot;{book.title.required}&quot;) @Size(max = 120, message = &quot;{book.title.size}&quot;) String title,
+
+        @Schema(example = &quot;Iuliana Cosmina&quot;)
+        @NotBlank(message = &quot;{book.author.required}&quot;) @NoDigits String author,
+
+        // wrapper type: Jackson 3 rejects a missing primitive before validation could report it
+        @Schema(example = &quot;2023&quot;)
+        @NotNull(message = &quot;{book.year.range}&quot;)
+        @Min(value = 1450, message = &quot;{book.year.range}&quot;) @Max(value = 2100, message = &quot;{book.year.range}&quot;) Integer year,
+
+        @NotNull(message = &quot;{book.genre.required}&quot;) Genre genre,
+
+        @Schema(example = &quot;true&quot;)
+        Boolean available,
+
+        @Schema(example = &quot;2023-03-01&quot;)
+        @PastOrPresent(message = &quot;{book.published.past}&quot;) LocalDate publishedOn,
+
+        // Lab 8: tag names; unknown ones are created (book_tag gets one row per tag)
+        @Schema(example = &quot;[\&quot;java\&quot;, \&quot;spring\&quot;]&quot;)
+        List&lt;@NotBlank String&gt; tags
+) { }
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

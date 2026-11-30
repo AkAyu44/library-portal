@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TokenValidator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">TokenValidator.java</span></div><h1>TokenValidator.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Component;
+
+import java.time.Clock;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+
+/**
+ * Lab 11, task B: everything a resource server must check before it believes a token. The checks run in
+ * this order and all of them are reported (the resource API stops at the first failure, the workbench
+ * shows every line): structure, algorithm allow-list, signature with the trusted key, issuer, audience,
+ * expiry and not-before, token purpose, and finally the scope the request needs.
+ */
+@Component
+public class TokenValidator {
+
+    static final String ALLOWED_ALGORITHM = TokenKeys.ALGORITHM;
+
+    private final TokenKeys keys;
+    private final TokenSettings settings;
+    private final Clock clock;
+
+<span class="fc" id="L26">    public TokenValidator(TokenKeys keys, TokenSettings settings, Clock clock) {</span>
+<span class="fc" id="L27">        this.keys = keys;</span>
+<span class="fc" id="L28">        this.settings = settings;</span>
+<span class="fc" id="L29">        this.clock = clock;</span>
+<span class="fc" id="L30">    }</span>
+
+    /** @param requiredScope the scope the request needs, or {@code null} when only the token itself is judged */
+    public ValidationReport validate(String token, String requiredScope) {
+        Jwt jwt;
+        try {
+<span class="nc" id="L36">            jwt = Jwt.parse(token);</span>
+<span class="nc" id="L37">        } catch (Jwt.MalformedTokenException ex) {</span>
+<span class="nc" id="L38">            List&lt;Check&gt; checks = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L39">            checks.add(Check.fail(&quot;Structure&quot;, ex.getMessage()));</span>
+<span class="nc bnc" id="L40" title="All 2 branches missed.">            for (String name : List.of(&quot;Algorithm&quot;, &quot;Signature&quot;, &quot;Issuer (iss)&quot;, &quot;Audience (aud)&quot;,</span>
+                    &quot;Expiry (exp / nbf)&quot;, &quot;Token purpose&quot;, &quot;Scope&quot;)) {
+<span class="nc" id="L42">                checks.add(Check.skipped(name, &quot;not reached: the token could not be read&quot;));</span>
+<span class="nc" id="L43">            }</span>
+<span class="nc" id="L44">            return new ValidationReport(false, checks, null);</span>
+<span class="nc" id="L45">        }</span>
+<span class="nc" id="L46">        List&lt;Check&gt; checks = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L47">        checks.add(Check.pass(&quot;Structure&quot;, &quot;3 parts, header and payload are JSON&quot;));</span>
+<span class="nc" id="L48">        checks.add(algorithm(jwt));</span>
+<span class="nc" id="L49">        checks.add(signature(jwt));</span>
+<span class="nc" id="L50">        checks.add(issuer(jwt));</span>
+<span class="nc" id="L51">        checks.add(audience(jwt));</span>
+<span class="nc" id="L52">        checks.add(expiry(jwt));</span>
+<span class="nc" id="L53">        checks.add(purpose(jwt));</span>
+<span class="nc bnc" id="L54" title="All 2 branches missed.">        checks.add(requiredScope == null ? Check.skipped(&quot;Scope&quot;, &quot;no scope required by this request&quot;)</span>
+<span class="nc" id="L55">                : scope(jwt, requiredScope));</span>
+<span class="nc" id="L56">        return new ValidationReport(checks.stream().noneMatch(Check::failed), checks, jwt);</span>
+    }
+
+    private Check algorithm(Jwt jwt) {
+<span class="nc" id="L60">        Object alg = jwt.header().get(&quot;alg&quot;);</span>
+        // the server decides which algorithm it accepts; the token's own header is never trusted to choose
+<span class="nc bnc" id="L62" title="All 2 branches missed.">        return ALLOWED_ALGORITHM.equals(alg)</span>
+<span class="nc" id="L63">                ? Check.pass(&quot;Algorithm&quot;, &quot;alg = RS256, the only algorithm this API accepts&quot;)</span>
+<span class="nc" id="L64">                : Check.fail(&quot;Algorithm&quot;, &quot;alg = &quot; + alg + &quot; is not allowed (none and HMAC are refused; only RS256)&quot;);</span>
+    }
+
+    private Check signature(Jwt jwt) {
+<span class="nc bnc" id="L68" title="All 2 branches missed.">        if (!ALLOWED_ALGORITHM.equals(jwt.header().get(&quot;alg&quot;))) {</span>
+<span class="nc" id="L69">            return Check.fail(&quot;Signature&quot;, &quot;cannot be verified: the algorithm is not allowed&quot;);</span>
+        }
+<span class="nc bnc" id="L71" title="All 2 branches missed.">        if (!TokenKeys.KEY_ID.equals(jwt.header().get(&quot;kid&quot;))) {</span>
+<span class="nc" id="L72">            return Check.fail(&quot;Signature&quot;, &quot;kid = &quot; + jwt.header().get(&quot;kid&quot;) + &quot; is not a key of the trusted issuer&quot;);</span>
+        }
+<span class="nc bnc" id="L74" title="All 2 branches missed.">        return keys.verify(jwt.signingInput(), jwt.signature())</span>
+<span class="nc" id="L75">                ? Check.pass(&quot;Signature&quot;, &quot;valid for the issuer's public key &quot; + TokenKeys.KEY_ID)</span>
+<span class="nc" id="L76">                : Check.fail(&quot;Signature&quot;, &quot;does not match the trusted issuer key: the token is forged or was changed&quot;);</span>
+    }
+
+    private Check issuer(Jwt jwt) {
+<span class="nc" id="L80">        Object iss = jwt.payload().get(&quot;iss&quot;);</span>
+<span class="nc bnc" id="L81" title="All 2 branches missed.">        return settings.issuer().equals(iss)</span>
+<span class="nc" id="L82">                ? Check.pass(&quot;Issuer (iss)&quot;, &quot;iss = &quot; + iss)</span>
+<span class="nc" id="L83">                : Check.fail(&quot;Issuer (iss)&quot;, &quot;iss = &quot; + iss + &quot;, expected &quot; + settings.issuer());</span>
+    }
+
+    private Check audience(Jwt jwt) {
+<span class="nc" id="L87">        Object aud = jwt.payload().get(&quot;aud&quot;);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">        boolean ok = aud instanceof Collection&lt;?&gt; many ? many.contains(settings.audience()) : settings.audience().equals(aud);</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">        return ok ? Check.pass(&quot;Audience (aud)&quot;, &quot;aud contains &quot; + settings.audience())</span>
+<span class="nc" id="L90">                : Check.fail(&quot;Audience (aud)&quot;, &quot;aud = &quot; + aud + &quot;, this API is &quot; + settings.audience());</span>
+    }
+
+    private Check expiry(Jwt jwt) {
+<span class="nc" id="L94">        long now = clock.instant().getEpochSecond();</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">        if (!(jwt.payload().get(&quot;exp&quot;) instanceof Number exp)) {</span>
+<span class="nc" id="L96">            return Check.fail(&quot;Expiry (exp / nbf)&quot;, &quot;no exp claim: a token that never expires is refused&quot;);</span>
+        }
+<span class="nc bnc" id="L98" title="All 2 branches missed.">        if (exp.longValue() &lt;= now) {</span>
+<span class="nc" id="L99">            return Check.fail(&quot;Expiry (exp / nbf)&quot;, &quot;expired &quot; + (now - exp.longValue()) + &quot; s ago&quot;);</span>
+        }
+<span class="nc bnc" id="L101" title="All 4 branches missed.">        if (jwt.payload().get(&quot;nbf&quot;) instanceof Number nbf &amp;&amp; nbf.longValue() &gt; now) {</span>
+<span class="nc" id="L102">            return Check.fail(&quot;Expiry (exp / nbf)&quot;, &quot;not valid yet: nbf is &quot; + (nbf.longValue() - now) + &quot; s ahead&quot;);</span>
+        }
+<span class="nc" id="L104">        return Check.pass(&quot;Expiry (exp / nbf)&quot;, &quot;valid for another &quot; + (exp.longValue() - now) + &quot; s&quot;);</span>
+    }
+
+    private Check purpose(Jwt jwt) {
+<span class="nc" id="L108">        Object typ = jwt.header().get(&quot;typ&quot;);</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">        return &quot;at+jwt&quot;.equals(typ)</span>
+<span class="nc" id="L110">                ? Check.pass(&quot;Token purpose&quot;, &quot;typ = at+jwt: an access token&quot;)</span>
+<span class="nc" id="L111">                : Check.fail(&quot;Token purpose&quot;, &quot;typ = &quot; + typ + &quot;: not an access token (an ID Token is for the client, not for an API)&quot;);</span>
+    }
+
+    private Check scope(Jwt jwt, String required) {
+<span class="nc" id="L115">        List&lt;String&gt; granted = scopesOf(jwt);</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">        return granted.contains(required)</span>
+<span class="nc" id="L117">                ? Check.pass(&quot;Scope&quot;, &quot;scope contains &quot; + required)</span>
+<span class="nc" id="L118">                : Check.fail(&quot;Scope&quot;, &quot;scope = \&quot;&quot; + String.join(&quot; &quot;, granted) + &quot;\&quot; lacks &quot; + required);</span>
+    }
+
+    static List&lt;String&gt; scopesOf(Jwt jwt) {
+<span class="nc bnc" id="L122" title="All 4 branches missed.">        return jwt.payload().get(&quot;scope&quot;) instanceof String s &amp;&amp; !s.isBlank()</span>
+<span class="nc" id="L123">                ? Arrays.asList(s.trim().split(&quot;\\s+&quot;)) : List.of();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

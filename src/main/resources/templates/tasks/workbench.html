@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tasks workbench · Library Portal</title>
+    <!-- the CSRF token for fetch(): POST, PATCH and DELETE of /api/tasks need it -->
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('tasks', '/tasks')}"></div>
+
+<main class="page">
+    <p class="eyebrow"><span>Lab 12 ·</span> <span class="nowrap">Testing Spring applications</span></p>
+    <h1>Tasks workbench</h1>
+    <p class="muted wb-intro">The task-management API that laboratory work 12 tests at every level of the pyramid.
+        Create, complete and delete tasks, then page and sort the list: every button calls <code>/api/tasks</code>,
+        the same endpoints the <code>@WebMvcTest</code>, the <code>RestTestClient</code> and the Testcontainers tests call.
+        The raw JSON is in <a th:href="@{/swagger-ui.html}">Swagger UI</a> and the
+        <a th:href="@{/console.html}">API console</a>.</p>
+
+    <div class="wb-grid">
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task 2</span>New task</h2></div>
+            <form id="create" class="wb-form">
+                <label>Title
+                    <input type="text" id="title" maxlength="200" placeholder="Write the lab report">
+                </label>
+                <button type="submit">Create (POST)</button>
+            </form>
+            <p class="hint">An empty title or one over 120 characters is refused with a 400 and the field error is shown below:
+                the same behaviour the controller tests assert.</p>
+            <div id="message" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Challenge</span>Page, filter, sort</h2></div>
+            <form id="query" class="wb-form">
+                <label>Status
+                    <select id="completed">
+                        <option value="">all</option>
+                        <option value="false">open</option>
+                        <option value="true">completed</option>
+                    </select>
+                </label>
+                <label>Sort by
+                    <select id="sort">
+                        <option>id</option><option>title</option><option>completed</option><option>createdAt</option>
+                    </select>
+                </label>
+                <label>Direction
+                    <select id="direction"><option>asc</option><option>desc</option></select>
+                </label>
+                <label>Page size <input type="number" id="size" value="5"></label>
+                <label>Page <input type="number" id="page" value="0"></label>
+                <button type="submit">Load (GET)</button>
+            </form>
+            <p class="hint">Type a page of -1, a size of 500 or a sort key such as <code>password</code>: the service throws
+                <code>InvalidPageRequestException</code> and the API answers 400.</p>
+        </section>
+    </div>
+
+    <section class="panel">
+        <div class="panel-head"><h2>Tasks</h2><span id="summary" class="muted"></span></div>
+        <div class="table-wrap">
+            <table class="wb-table" id="tasks">
+                <thead><tr><th>#</th><th>Title</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p class="hint" id="last-call"></p>
+    </section>
+</main>
+<script th:src="@{/js/tasks.js}"></script>
+</body>
+</html>

@@ -88,6 +88,16 @@ const LABS = [
         { m: 'GET', path: '/api/lab11/negative-tests', title: 'Task F: negative test cases' },
         { m: 'GET', path: '/api/lab11/audit', title: 'Task F: audit log' },
     ]},
+    { lab: 'Lab 12 · Task API under test', items: [
+        { m: 'GET', path: '/api/tasks', params: [q('completed', '', ['', 'true', 'false']), q('page', '0'), q('size', '5'),
+            q('sort', 'id', ['id', 'title', 'completed', 'createdAt']), q('direction', 'asc', ['asc', 'desc'])], title: 'Challenge: paged, sorted, filtered list' },
+        { m: 'GET', path: '/api/tasks/{id}', params: [p('id', '1')], title: 'Task 2: one task (404 when missing)' },
+        { m: 'POST', path: '/api/tasks', body: '{"title":"Write the lab 12 report"}', title: 'Task 2: create → 201 + Location' },
+        { m: 'POST', path: '/api/tasks', body: '{"title":" "}', title: 'Task 5: blank title → 400 with field errors' },
+        { m: 'PATCH', path: '/api/tasks/{id}/completed', params: [p('id', '1'), q('value', 'true', ['true', 'false'])], title: 'Task 2: update the completion status' },
+        { m: 'DELETE', path: '/api/tasks/{id}', params: [p('id', '999999')], title: 'Task 2: delete → 204 / 404' },
+        { m: 'GET', path: '/api/tasks', params: [q('size', '500')], title: 'Challenge: size over the limit → 400' },
+    ]},
 ];
 
 // Lab 10: every non-GET request needs the CSRF token of this session; a static page has no Thymeleaf

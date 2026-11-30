@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataSeeder.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.persistence</a> &gt; <span class="el_source">DataSeeder.java</span></div><h1>DataSeeder.java</h1><pre class="source lang-java linenums">package kz.iitu.library.persistence;
+
+import kz.iitu.library.domain.Author;
+import kz.iitu.library.domain.Book;
+import kz.iitu.library.domain.Genre;
+import kz.iitu.library.domain.Tag;
+import kz.iitu.library.repository.AuthorRepository;
+import kz.iitu.library.repository.TagRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.util.Map;
+
+/**
+ * Lab 8, task 2.2: seed data for the development profiles only (&quot;default&quot; is Spring's name for
+ * a run without an active profile, &quot;dev&quot; is ours from lab 3; prod never gets test data).
+ * Three authors, eight books, four tags; Joshua Bloch and Stephen Hawking own three books each,
+ * several books carry two tags. Books are saved through the author: cascade = ALL persists them.
+ */
+@Component
+@Profile({&quot;default&quot;, &quot;dev&quot;})
+public class DataSeeder implements CommandLineRunner {
+
+<span class="fc" id="L29">    private static final Logger log = LoggerFactory.getLogger(DataSeeder.class);</span>
+
+    private final AuthorRepository authors;
+    private final TagRepository tags;
+
+<span class="fc" id="L34">    public DataSeeder(AuthorRepository authors, TagRepository tags) {</span>
+<span class="fc" id="L35">        this.authors = authors;</span>
+<span class="fc" id="L36">        this.tags = tags;</span>
+<span class="fc" id="L37">    }</span>
+
+    @Override
+    @Transactional
+    public void run(String... args) {
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        if (authors.count() &gt; 0) {</span>
+<span class="nc" id="L43">            return;</span>
+        }
+<span class="fc" id="L45">        Map&lt;String, Tag&gt; tag = Map.of(</span>
+<span class="fc" id="L46">                &quot;java&quot;, tags.save(new Tag(&quot;java&quot;)),</span>
+<span class="fc" id="L47">                &quot;spring&quot;, tags.save(new Tag(&quot;spring&quot;)),</span>
+<span class="fc" id="L48">                &quot;classic&quot;, tags.save(new Tag(&quot;classic&quot;)),</span>
+<span class="fc" id="L49">                &quot;physics&quot;, tags.save(new Tag(&quot;physics&quot;)));</span>
+
+<span class="fc" id="L51">        Author bloch = new Author(&quot;Joshua Bloch&quot;, &quot;USA&quot;);</span>
+<span class="fc" id="L52">        bloch.addBook(book(&quot;Effective Java&quot;, Genre.PROGRAMMING, 2018, LocalDate.of(2018, 1, 6), true,</span>
+<span class="fc" id="L53">                tag.get(&quot;java&quot;), tag.get(&quot;classic&quot;)));</span>
+<span class="fc" id="L54">        bloch.addBook(book(&quot;Java Puzzlers&quot;, Genre.PROGRAMMING, 2005, LocalDate.of(2005, 7, 1), true,</span>
+<span class="fc" id="L55">                tag.get(&quot;java&quot;)));</span>
+<span class="fc" id="L56">        bloch.addBook(book(&quot;Java Concurrency in Practice&quot;, Genre.PROGRAMMING, 2006, LocalDate.of(2006, 5, 9), false,</span>
+<span class="fc" id="L57">                tag.get(&quot;java&quot;), tag.get(&quot;classic&quot;)));</span>
+
+<span class="fc" id="L59">        Author walls = new Author(&quot;Craig Walls&quot;, &quot;USA&quot;);</span>
+<span class="fc" id="L60">        walls.addBook(book(&quot;Spring in Action&quot;, Genre.PROGRAMMING, 2022, LocalDate.of(2022, 2, 1), false,</span>
+<span class="fc" id="L61">                tag.get(&quot;java&quot;), tag.get(&quot;spring&quot;)));</span>
+<span class="fc" id="L62">        walls.addBook(book(&quot;Spring Boot in Action&quot;, Genre.PROGRAMMING, 2015, LocalDate.of(2015, 12, 1), true,</span>
+<span class="fc" id="L63">                tag.get(&quot;spring&quot;)));</span>
+
+<span class="fc" id="L65">        Author hawking = new Author(&quot;Stephen Hawking&quot;, &quot;United Kingdom&quot;);</span>
+<span class="fc" id="L66">        hawking.addBook(book(&quot;A Brief History of Time&quot;, Genre.SCIENCE, 1988, LocalDate.of(1988, 4, 1), true,</span>
+<span class="fc" id="L67">                tag.get(&quot;physics&quot;), tag.get(&quot;classic&quot;)));</span>
+<span class="fc" id="L68">        hawking.addBook(book(&quot;The Universe in a Nutshell&quot;, Genre.SCIENCE, 2001, LocalDate.of(2001, 11, 6), true,</span>
+<span class="fc" id="L69">                tag.get(&quot;physics&quot;)));</span>
+<span class="fc" id="L70">        hawking.addBook(book(&quot;Brief Answers to the Big Questions&quot;, Genre.SCIENCE, 2018, LocalDate.of(2018, 10, 16), true,</span>
+<span class="fc" id="L71">                tag.get(&quot;physics&quot;)));</span>
+
+<span class="fc" id="L73">        authors.save(bloch);      // cascade = ALL: the INSERTs of the three books follow the author's</span>
+<span class="fc" id="L74">        authors.save(walls);</span>
+<span class="fc" id="L75">        authors.save(hawking);</span>
+<span class="fc" id="L76">        log.info(&quot;Lab 8 seed: {} authors, 8 books, {} tags&quot;, authors.count(), tags.count());</span>
+<span class="fc" id="L77">    }</span>
+
+    private static Book book(String title, Genre genre, int year, LocalDate publishedOn, boolean available,
+                             Tag... bookTags) {
+<span class="fc" id="L81">        Book book = new Book(title, genre, year);</span>
+<span class="fc" id="L82">        book.setPublishedOn(publishedOn);</span>
+<span class="fc" id="L83">        book.setAvailable(available);</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        for (Tag t : bookTags) {</span>
+<span class="fc" id="L85">            book.addTag(t);</span>
+        }
+<span class="fc" id="L87">        return book;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

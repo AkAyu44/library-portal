@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookRestController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.api</a> &gt; <span class="el_source">BookRestController.java</span></div><h1>BookRestController.java</h1><pre class="source lang-java linenums">package kz.iitu.library.api;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import kz.iitu.library.api.dto.BookMapper;
+import kz.iitu.library.api.dto.BookRequest;
+import kz.iitu.library.api.dto.BookResponse;
+import kz.iitu.library.api.dto.BookWindowResponse;
+import kz.iitu.library.domain.Book;
+import kz.iitu.library.domain.Genre;
+import kz.iitu.library.service.BookNotFoundException;
+import kz.iitu.library.service.BookService;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.ScrollPosition;
+import org.springframework.data.domain.Window;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.http.MediaType;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.net.URI;
+import java.util.List;
+import java.util.Map;
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
+
+/**
+ * Lab 5: the REST side of the catalogue — @RequestParam, @PathVariable, @RequestBody, ResponseEntity.
+ * Lab 7: the controller speaks DTOs only (BookRequest in, BookResponse out, BookMapper between),
+ * every outcome has a deliberate status code, errors are ProblemDetail from ApiExceptionHandler,
+ * the contract is documented with OpenAPI; variant 7 — GET /{id} is a HATEOAS EntityModel.
+ * Lab 8: the collection is paged and sorted; variant 7 — keyset scrolling with Window.
+ */
+@Tag(name = &quot;Books&quot;, description = &quot;The catalogue of books&quot;)
+@RestController
+@RequestMapping(&quot;/api/books&quot;)
+public class BookRestController {
+
+    private final BookService service;
+    private final BookMapper mapper;
+
+<span class="fc" id="L61">    public BookRestController(BookService service, BookMapper mapper) {</span>
+<span class="fc" id="L62">        this.service = service;</span>
+<span class="fc" id="L63">        this.mapper = mapper;</span>
+<span class="fc" id="L64">    }</span>
+
+    /**
+     * Lab 8, task 4: a page instead of the whole table. Spring MVC builds the Pageable from
+     * ?page=1&amp;size=3&amp;sort=year,desc; without parameters it is page 0, five books, sorted by title.
+     */
+    @Operation(summary = &quot;One page of books, optionally filtered by genre and/or author&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;The page: content plus size, number, totalElements, totalPages&quot;),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Sorting by a property the entity does not have&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @GetMapping
+    public Page&lt;BookResponse&gt; list(
+            @Parameter(description = &quot;Only books of this genre&quot;, example = &quot;PROGRAMMING&quot;)
+            @RequestParam(required = false) Genre genre,
+            @Parameter(description = &quot;Part of the author's name, case-insensitive&quot;, example = &quot;Bloch&quot;)
+            @RequestParam(required = false) String author,
+            @ParameterObject @PageableDefault(size = 5, sort = &quot;title&quot;) Pageable pageable) {
+<span class="nc" id="L84">        return service.find(genre, author, pageable).map(mapper::toResponse);</span>
+    }
+
+    /**
+     * Lab 8, individual variant 7: keyset scrolling, newest first. The first call has no cursor;
+     * every next call passes the year and id of the last book it received (the &quot;next&quot; object).
+     */
+    @Operation(summary = &quot;Variant 7: scroll the catalogue by keyset (year desc, id desc)&quot;)
+    @GetMapping(&quot;/scroll&quot;)
+    public BookWindowResponse scroll(
+            @Parameter(description = &quot;Books per window&quot;, example = &quot;3&quot;)
+            @RequestParam(defaultValue = &quot;3&quot;) int size,
+            @Parameter(description = &quot;Year of the last book of the previous window&quot;, example = &quot;2018&quot;)
+            @RequestParam(required = false) Integer afterYear,
+            @Parameter(description = &quot;Id of the last book of the previous window&quot;, example = &quot;8&quot;)
+            @RequestParam(required = false) Long afterId) {
+<span class="nc bnc" id="L100" title="All 4 branches missed.">        ScrollPosition position = afterYear == null || afterId == null</span>
+<span class="nc" id="L101">                ? ScrollPosition.keyset()</span>
+<span class="nc" id="L102">                : ScrollPosition.forward(Map.of(&quot;year&quot;, afterYear, &quot;id&quot;, afterId));</span>
+<span class="nc" id="L103">        Window&lt;Book&gt; window = service.scroll(position, Math.clamp(size, 1, 50));</span>
+<span class="nc" id="L104">        List&lt;BookResponse&gt; content = mapper.toResponseList(window.getContent());</span>
+<span class="nc" id="L105">        BookWindowResponse.Cursor next = null;</span>
+<span class="nc bnc" id="L106" title="All 4 branches missed.">        if (window.hasNext() &amp;&amp; !content.isEmpty()) {</span>
+<span class="nc" id="L107">            BookResponse last = content.getLast();</span>
+<span class="nc" id="L108">            next = new BookWindowResponse.Cursor(last.year(), last.id());</span>
+        }
+<span class="nc" id="L110">        return new BookWindowResponse(content, window.hasNext(), next);</span>
+    }
+
+    /** Lab 7, variant 7 (HATEOAS): the book plus links to itself, the collection and its citation. */
+    @Operation(summary = &quot;Find a book by its identifier&quot;,
+            description = &quot;Returns HAL: the book's fields and _links (self, books, citation)&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;The book was found&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;No book with this id&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @GetMapping(&quot;/{id}&quot;)
+    public EntityModel&lt;BookResponse&gt; find(
+            @Parameter(description = &quot;Identifier of the book&quot;, example = &quot;1&quot;) @PathVariable long id) {
+<span class="nc" id="L125">        BookResponse book = mapper.toResponse(service.findById(id));</span>
+<span class="nc" id="L126">        return EntityModel.of(book,</span>
+<span class="nc" id="L127">                linkTo(methodOn(BookRestController.class).find(id)).withSelfRel(),</span>
+<span class="nc" id="L128">                linkTo(BookRestController.class).withRel(&quot;books&quot;),</span>
+<span class="nc" id="L129">                linkTo(BookRestController.class).slash(id).slash(&quot;citation&quot;).withRel(&quot;citation&quot;));</span>
+    }
+
+    @Operation(summary = &quot;Add a book to the catalogue&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Created; Location holds the URI of the new book&quot;),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;The body breaks a validation rule&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;A book with this title and author already exists&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @PostMapping
+    public ResponseEntity&lt;BookResponse&gt; create(@Valid @RequestBody BookRequest request) {
+<span class="nc" id="L144">        Book saved = service.create(mapper.toCommand(request));</span>
+<span class="nc" id="L145">        return ResponseEntity</span>
+<span class="nc" id="L146">                .created(URI.create(&quot;/api/books/&quot; + saved.getId()))</span>
+<span class="nc" id="L147">                .body(mapper.toResponse(saved));</span>
+    }
+
+    @Operation(summary = &quot;Replace a book (every field of the body is written)&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;The book was replaced&quot;),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;The body breaks a validation rule&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;No book with this id&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;Another book already has this title and author&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @PutMapping(&quot;/{id}&quot;)
+    public BookResponse replace(@Parameter(description = &quot;Identifier of the book&quot;, example = &quot;1&quot;)
+                                @PathVariable long id,
+                                @Valid @RequestBody BookRequest request) {
+<span class="nc" id="L167">        return mapper.toResponse(service.update(id, mapper.toCommand(request)));</span>
+    }
+
+    /** A second DELETE of the same id answers 404 — see BookService.delete for why. */
+    @Operation(summary = &quot;Delete a book&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Deleted, no body&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;No book with this id (also on a repeated DELETE)&quot;,
+                    content = @Content(mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                            schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; delete(@Parameter(description = &quot;Identifier of the book&quot;, example = &quot;1&quot;)
+                                       @PathVariable long id) {
+<span class="nc bnc" id="L181" title="All 2 branches missed.">        if (!service.delete(id)) {</span>
+<span class="nc" id="L182">            throw new BookNotFoundException(id);</span>
+        }
+<span class="nc" id="L184">        return ResponseEntity.noContent().build();</span>
+    }
+
+    /** Lab 4: self-invocation experiment, e.g. DELETE /api/books/bulk?ids=1,2&amp;viaProxy=false */
+    @Operation(summary = &quot;Lab 4: delete several books (self-invocation experiment)&quot;)
+    @DeleteMapping(&quot;/bulk&quot;)
+    public Map&lt;Long, Boolean&gt; deleteBulk(@RequestParam List&lt;Long&gt; ids,
+                                         @RequestParam(defaultValue = &quot;true&quot;) boolean viaProxy) {
+<span class="nc" id="L192">        return service.deleteBulk(ids, viaProxy);</span>
+    }
+
+    /** Lab 5, variant 6: plain-text citation; Accept: application/json gives 406. */
+    @Operation(summary = &quot;Lab 5: the citation of a book as plain text&quot;)
+    @GetMapping(value = &quot;/{id}/citation&quot;, produces = MediaType.TEXT_PLAIN_VALUE)
+    public String citation(@PathVariable long id) {
+<span class="nc" id="L199">        return service.citation(id);</span>
+    }
+
+    /** Lab 4: a deliberately slow, audited operation (SLOW warning of TimingAspect). */
+    @Operation(summary = &quot;Lab 4: number of books per genre (deliberately slow)&quot;)
+    @GetMapping(&quot;/stats&quot;)
+    public Map&lt;Genre, Long&gt; stats() {
+<span class="nc" id="L206">        return service.statistics();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

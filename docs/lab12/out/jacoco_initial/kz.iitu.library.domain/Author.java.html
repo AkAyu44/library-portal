@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Author.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.domain</a> &gt; <span class="el_source">Author.java</span></div><h1>Author.java</h1><pre class="source lang-java linenums">package kz.iitu.library.domain;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Lab 8: the &quot;one&quot; side of book -&gt; author. The inverse side: mappedBy = &quot;author&quot; says
+ * &quot;the column is described by Book.author&quot;, so the table &quot;author&quot; has no books column.
+ */
+@Entity
+@Table(name = &quot;author&quot;)
+public class Author {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true, length = 100)
+    private String name;
+
+    @Column(length = 60)
+    private String country;
+
+    // ALL: saving or deleting an author saves or deletes its books;
+    // orphanRemoval: a book taken out of this list is deleted, not left with author_id = null
+<span class="fc" id="L36">    @OneToMany(mappedBy = &quot;author&quot;, cascade = CascadeType.ALL, orphanRemoval = true)</span>
+    private List&lt;Book&gt; books = new ArrayList&lt;&gt;();
+
+<span class="fc" id="L39">    protected Author() { }</span>
+
+<span class="fc" id="L41">    public Author(String name, String country) {</span>
+<span class="fc" id="L42">        this.name = name;</span>
+<span class="fc" id="L43">        this.country = country;</span>
+<span class="fc" id="L44">    }</span>
+
+    /** Keeps both sides in step: JPA reads only the owning side (Book.author) when it writes author_id. */
+    public void addBook(Book book) {
+<span class="fc" id="L48">        books.add(book);</span>
+<span class="fc" id="L49">        book.setAuthor(this);</span>
+<span class="fc" id="L50">    }</span>
+
+    public void removeBook(Book book) {
+<span class="nc" id="L53">        books.remove(book);</span>
+<span class="nc" id="L54">        book.setAuthor(null);</span>
+<span class="nc" id="L55">    }</span>
+
+<span class="nc" id="L57">    public Long getId() { return id; }</span>
+
+<span class="nc" id="L59">    public String getName() { return name; }</span>
+
+<span class="nc" id="L61">    public String getCountry() { return country; }</span>
+
+<span class="nc" id="L63">    public List&lt;Book&gt; getBooks() { return Collections.unmodifiableList(books); }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L67">        return &quot;Author{id=&quot; + id + &quot;, name='&quot; + name + &quot;'}&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

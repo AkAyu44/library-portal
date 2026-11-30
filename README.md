@@ -65,6 +65,22 @@ holds the Lab 7 demonstration requests for the IntelliJ HTTP client.
 | 9 | Transactions and schema versioning: `@Transactional`, rollback rules, propagation, isolation, `@Version`, Flyway | `db/migration/V1..V5`, `domain/{Account,TransferAudit}`, `service/{TransferService,TransferAuditService,AccountService}`, `transaction/*Lab`, `api/Lab9Controller` → `/api/lab9/*`, `web/TransactionPageController` → `/transactions`, `static/console.html`; report: `docs/lab09/` | — (no individual variant); PostgreSQL instead of H2, Flyway |
 | 10 | Security: own `SecurityFilterChain`, users in the database, BCrypt, URL and method rules, CSRF | `security/*` (`SecurityConfiguration`, `DatabaseUserDetailsService`, `AppUser`, `MethodSecurityConfiguration`, `AdminUserService`), `db/migration/V6__security.sql`, `@PreAuthorize` on `BookService.delete`, `web/{LoginController,AdminController,SecurityPageController}` → `/login`, `/admin`, `/security`, `api/Lab10Controller` → `/api/lab10/*`; report: `docs/lab10/` | **V7** remember-me with a persistent token table — `V7__remember_me.sql`, `persistent_logins` |
 | 11 | Tokens: JWT inspection and validation, OAuth 2.1 / OIDC code flow with PKCE, RBAC, ABAC, protected API with audit log | `token/*` (`TokenValidator`, `TokenIssuer`, `AuthorizationServer`, `OAuthController`, `Rbac`, `Abac`, `InvoiceAccess`, `AuditTrail`, `Lab11Controller`), `templates/tokens`, `templates/oauth`, `static/js/tokens*.js` → `/tokens`, `/oauth2/*`, `/.well-known/openid-configuration`, `/api/lab11/*`; report: `docs/lab11/` | none (the handout has no individual variant) |
+| 12 | Testing: JUnit 5, Mockito, `@WebMvcTest`/MockMvc, `@DataJpaTest`, `RestTestClient`, Testcontainers, JaCoCo | `tasks/*` (`Task`, `TaskRepository`, `TaskService`, `TaskController`, `TasksPageController`), `V8__create_tasks.sql`, `templates/tasks`, `static/js/tasks.js` → `/tasks`, `/api/tasks`; tests `src/test/java/kz/iitu/library/tasks/`; report: `docs/lab12/` | none (the handout has no individual variant) |
+
+### Lab 12: how to run the tests
+
+PostgreSQL must be running (`pg_ctl -D <pgdata> start`); the tests use the `springlab_test` database, never the data of the running application.
+The Testcontainers test needs Docker; without Docker it is skipped and the rest stays green.
+
+| What | Command |
+|---|---|
+| everything (unit + slice + integration) and the JaCoCo report | `./mvnw clean test` → `target/site/jacoco/index.html` |
+| unit tests only (no Spring, milliseconds) | `./mvnw test -Dgroups=unit` |
+| slice tests (`@WebMvcTest`, `@DataJpaTest`, `RestTestClient` with a mock MVC) | `./mvnw test -Dgroups=slice` |
+| integration tests (full context, real HTTP server, Testcontainers) | `./mvnw test -Dgroups=integration` |
+| one class | `./mvnw test -Dtest=TaskServiceTests` |
+
+The tests of the task API are in `src/test/java/kz/iitu/library/tasks/`; the task API itself is `/api/tasks` and the page `/tasks`.
 
 ### Lab 7: the contract of `/api/books`
 

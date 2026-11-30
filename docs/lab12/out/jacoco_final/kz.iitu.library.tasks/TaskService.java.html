@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.tasks</a> &gt; <span class="el_source">TaskService.java</span></div><h1>TaskService.java</h1><pre class="source lang-java linenums">package kz.iitu.library.tasks;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Lab 12: the business logic the unit tests (task 3), the Mockito tests (task 4) and the coverage report
+ * (task 9) look at. The Clock is injected so a test can fix &quot;now&quot;; the repository is injected through the
+ * constructor so a test can replace it with a mock.
+ */
+@Service
+@Transactional(readOnly = true)
+public class TaskService {
+
+    public static final int MAX_PAGE_SIZE = 50;
+    /** Sort keys the list accepts: anything else would reach the database as an unknown property. */
+<span class="fc" id="L25">    public static final Set&lt;String&gt; SORTABLE = Set.of(&quot;id&quot;, &quot;title&quot;, &quot;completed&quot;, &quot;createdAt&quot;);</span>
+
+    private final TaskRepository repository;
+    private final Clock clock;
+
+<span class="fc" id="L30">    public TaskService(TaskRepository repository, Clock clock) {</span>
+<span class="fc" id="L31">        this.repository = repository;</span>
+<span class="fc" id="L32">        this.clock = clock;</span>
+<span class="fc" id="L33">    }</span>
+
+    @Transactional
+    public Task create(String title) {
+<span class="fc bfc" id="L37" title="All 4 branches covered.">        if (title == null || title.isBlank()) {</span>
+<span class="fc" id="L38">            throw new IllegalArgumentException(&quot;A task needs a title&quot;);</span>
+        }
+<span class="fc" id="L40">        return repository.save(new Task(title.strip(), LocalDateTime.now(clock)));</span>
+    }
+
+    public Task get(long id) {
+<span class="fc" id="L44">        return repository.findById(id).orElseThrow(() -&gt; new TaskNotFoundException(id));</span>
+    }
+
+    public List&lt;Task&gt; all() {
+<span class="fc" id="L48">        return repository.findAll();</span>
+    }
+
+    /** Additional challenge: a validated, paged, sorted and optionally filtered list. */
+    public Page&lt;Task&gt; page(Boolean completed, int page, int size, String sortBy, Sort.Direction direction) {
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (page &lt; 0) {</span>
+<span class="fc" id="L54">            throw new InvalidPageRequestException(&quot;page must be 0 or greater, got &quot; + page);</span>
+        }
+<span class="fc bfc" id="L56" title="All 4 branches covered.">        if (size &lt; 1 || size &gt; MAX_PAGE_SIZE) {</span>
+<span class="fc" id="L57">            throw new InvalidPageRequestException(&quot;size must be between 1 and &quot; + MAX_PAGE_SIZE + &quot;, got &quot; + size);</span>
+        }
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        if (!SORTABLE.contains(sortBy)) {</span>
+<span class="fc" id="L60">            throw new InvalidPageRequestException(&quot;cannot sort by '&quot; + sortBy + &quot;'; allowed: &quot; + SORTABLE);</span>
+        }
+<span class="fc" id="L62">        PageRequest request = PageRequest.of(page, size, Sort.by(direction, sortBy));</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        return completed == null ? repository.findAll(request) : repository.findByCompleted(completed, request);</span>
+    }
+
+    @Transactional
+    public Task setCompleted(long id, boolean completed) {
+<span class="fc" id="L68">        Task task = get(id);</span>
+<span class="fc" id="L69">        task.setCompleted(completed);</span>
+<span class="fc" id="L70">        return repository.save(task);</span>
+    }
+
+    @Transactional
+    public void delete(long id) {
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        if (!repository.existsById(id)) {</span>
+<span class="fc" id="L76">            throw new TaskNotFoundException(id);</span>
+        }
+<span class="fc" id="L78">        repository.deleteById(id);</span>
+<span class="fc" id="L79">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

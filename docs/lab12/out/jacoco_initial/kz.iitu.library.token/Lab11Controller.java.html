@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Lab11Controller.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">Lab11Controller.java</span></div><h1>Lab11Controller.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Lab 11: JSON for the token workbench (tasks A–F) and the protected invoice API of task F. */
+@RestController
+@RequestMapping(&quot;/api/lab11&quot;)
+@Tag(name = &quot;Lab 11 · Tokens&quot;)
+public class Lab11Controller {
+
+    /** The unsigned teaching sample of task A, claim for claim from the handout. */
+    static final String SAMPLE_HEADER = &quot;{\&quot;alg\&quot;:\&quot;RS256\&quot;,\&quot;typ\&quot;:\&quot;JWT\&quot;,\&quot;kid\&quot;:\&quot;training-key-01\&quot;}&quot;;
+    static final String SAMPLE_PAYLOAD = &quot;{\&quot;iss\&quot;:\&quot;https://identity.example.edu\&quot;,\&quot;sub\&quot;:\&quot;user-1042\&quot;,&quot;
+            + &quot;\&quot;aud\&quot;:\&quot;https://api.example.edu\&quot;,\&quot;iat\&quot;:1794301200,\&quot;exp\&quot;:1794304800,&quot;
+            + &quot;\&quot;scope\&quot;:\&quot;invoices:read profile\&quot;,\&quot;roles\&quot;:[\&quot;finance-analyst\&quot;],\&quot;department\&quot;:\&quot;finance\&quot;}&quot;;
+    static final String SAMPLE_SIGNATURE = &quot;c2FtcGxlLXVuc2lnbmVkLW5vdC1hLXZhbGlkLXNpZ25hdHVyZQ&quot;;
+
+<span class="fc" id="L34">    private static final Map&lt;String, String&gt; CLAIM_MEANING = Map.ofEntries(</span>
+<span class="fc" id="L35">            Map.entry(&quot;iss&quot;, &quot;issuer: who created and signed the token&quot;),</span>
+<span class="fc" id="L36">            Map.entry(&quot;sub&quot;, &quot;subject: whom the token is about&quot;),</span>
+<span class="fc" id="L37">            Map.entry(&quot;aud&quot;, &quot;audience: which API the token is meant for&quot;),</span>
+<span class="fc" id="L38">            Map.entry(&quot;iat&quot;, &quot;issued at (Unix seconds)&quot;),</span>
+<span class="fc" id="L39">            Map.entry(&quot;nbf&quot;, &quot;not before: invalid until this time&quot;),</span>
+<span class="fc" id="L40">            Map.entry(&quot;exp&quot;, &quot;expiry: invalid from this time on&quot;),</span>
+<span class="fc" id="L41">            Map.entry(&quot;jti&quot;, &quot;token identifier, safe to put in logs&quot;),</span>
+<span class="fc" id="L42">            Map.entry(&quot;scope&quot;, &quot;permissions the client was granted (space separated)&quot;),</span>
+<span class="fc" id="L43">            Map.entry(&quot;roles&quot;, &quot;ROLE: a named set of permissions (RBAC input)&quot;),</span>
+<span class="fc" id="L44">            Map.entry(&quot;department&quot;, &quot;ATTRIBUTE: a property of the user (ABAC input)&quot;),</span>
+<span class="fc" id="L45">            Map.entry(&quot;client_id&quot;, &quot;the client application the token was issued to&quot;),</span>
+<span class="fc" id="L46">            Map.entry(&quot;nonce&quot;, &quot;binds an ID Token to the client's login request&quot;),</span>
+<span class="fc" id="L47">            Map.entry(&quot;name&quot;, &quot;ID Token: display name of the user&quot;),</span>
+<span class="fc" id="L48">            Map.entry(&quot;auth_time&quot;, &quot;ID Token: when the user authenticated&quot;));</span>
+
+    private final TokenValidator validator;
+    private final TokenIssuer issuer;
+    private final Directory directory;
+    private final Rbac rbac;
+    private final Abac abac;
+    private final Invoices invoices;
+    private final InvoiceAccess access;
+    private final AuditTrail audit;
+    private final TokenSettings settings;
+
+    public Lab11Controller(TokenValidator validator, TokenIssuer issuer, Directory directory, Rbac rbac, Abac abac,
+<span class="fc" id="L61">                           Invoices invoices, InvoiceAccess access, AuditTrail audit, TokenSettings settings) {</span>
+<span class="fc" id="L62">        this.validator = validator;</span>
+<span class="fc" id="L63">        this.issuer = issuer;</span>
+<span class="fc" id="L64">        this.directory = directory;</span>
+<span class="fc" id="L65">        this.rbac = rbac;</span>
+<span class="fc" id="L66">        this.abac = abac;</span>
+<span class="fc" id="L67">        this.invoices = invoices;</span>
+<span class="fc" id="L68">        this.access = access;</span>
+<span class="fc" id="L69">        this.audit = audit;</span>
+<span class="fc" id="L70">        this.settings = settings;</span>
+<span class="fc" id="L71">    }</span>
+
+    // ------------------------------------------------------------------------------------ task A
+
+    @Operation(summary = &quot;Lab 11, task A: the unsigned sample token of the handout&quot;)
+    @GetMapping(&quot;/sample&quot;)
+    public Map&lt;String, Object&gt; sample() {
+<span class="nc" id="L78">        String token = Jwt.encode(SAMPLE_HEADER.getBytes(StandardCharsets.UTF_8)) + &quot;.&quot;</span>
+<span class="nc" id="L79">                + Jwt.encode(SAMPLE_PAYLOAD.getBytes(StandardCharsets.UTF_8)) + &quot;.&quot; + SAMPLE_SIGNATURE;</span>
+<span class="nc" id="L80">        return Map.of(&quot;token&quot;, token, &quot;note&quot;, &quot;synthetic and unsigned: it proves nothing&quot;);</span>
+    }
+
+<span class="nc" id="L83">    public record TokenText(String token) { }</span>
+
+    @Operation(summary = &quot;Lab 11, tasks A and B: take a token apart and validate it&quot;)
+    @PostMapping(&quot;/inspect&quot;)
+    public Map&lt;String, Object&gt; inspect(@RequestBody TokenText body) {
+<span class="nc" id="L88">        ValidationReport report = validator.validate(body.token(), InvoiceAccess.SCOPE);</span>
+<span class="nc" id="L89">        Map&lt;String, Object&gt; out = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">        out.put(&quot;decodable&quot;, report.jwt() != null);</span>
+<span class="nc" id="L91">        out.put(&quot;accepted&quot;, report.accepted());</span>
+<span class="nc" id="L92">        out.put(&quot;checks&quot;, report.checks());</span>
+<span class="nc bnc" id="L93" title="All 2 branches missed.">        if (report.jwt() != null) {</span>
+<span class="nc" id="L94">            Jwt jwt = report.jwt();</span>
+<span class="nc" id="L95">            out.put(&quot;parts&quot;, jwt.parts());</span>
+<span class="nc" id="L96">            out.put(&quot;header&quot;, jwt.header());</span>
+<span class="nc" id="L97">            out.put(&quot;payload&quot;, jwt.payload());</span>
+<span class="nc" id="L98">            out.put(&quot;signatureBytes&quot;, jwt.signature().length);</span>
+<span class="nc" id="L99">            List&lt;Map&lt;String, Object&gt;&gt; claims = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L100">            jwt.payload().forEach((name, value) -&gt; claims.add(Map.of(&quot;claim&quot;, name, &quot;value&quot;, String.valueOf(value),</span>
+<span class="nc" id="L101">                    &quot;meaning&quot;, CLAIM_MEANING.getOrDefault(name, &quot;custom claim&quot;))));</span>
+<span class="nc" id="L102">            out.put(&quot;claims&quot;, claims);</span>
+        }
+<span class="nc" id="L104">        return out;</span>
+    }
+
+    // ------------------------------------------------------------------------------------ task B
+
+    @Operation(summary = &quot;Lab 11, task B: mint a token for a person, optionally defective (training only)&quot;)
+    @PostMapping(&quot;/mint&quot;)
+    public Map&lt;String, Object&gt; mint(@RequestParam(defaultValue = &quot;alex&quot;) String person,
+                                    @RequestParam(defaultValue = &quot;VALID&quot;) TokenIssuer.Defect defect) {
+<span class="nc" id="L113">        Person who = directory.byId(person).orElseThrow(() -&gt; new IllegalArgumentException(&quot;unknown person &quot; + person));</span>
+<span class="nc" id="L114">        return Map.of(&quot;person&quot;, who, &quot;defect&quot;, defect, &quot;description&quot;, defect.description(),</span>
+<span class="nc" id="L115">                &quot;token&quot;, issuer.defective(who, defect));</span>
+    }
+
+<span class="nc" id="L118">    private record Scenario(String check, String scenario, TokenIssuer.Defect defect, String reportedCheck) { }</span>
+
+    @Operation(summary = &quot;Lab 11, task B: the six scenarios of the validation checklist, run for real&quot;)
+    @GetMapping(&quot;/checklist&quot;)
+    public List&lt;Map&lt;String, Object&gt;&gt; checklist() {
+<span class="nc" id="L123">        Person alex = directory.byId(&quot;alex&quot;).orElseThrow();</span>
+<span class="nc" id="L124">        List&lt;Scenario&gt; scenarios = List.of(</span>
+                new Scenario(&quot;Signature&quot;, &quot;Signature cannot be verified with a trusted issuer key&quot;, TokenIssuer.Defect.FOREIGN_KEY, &quot;Signature&quot;),
+                new Scenario(&quot;Issuer (iss)&quot;, &quot;Issuer differs from the configured identity provider&quot;, TokenIssuer.Defect.WRONG_ISSUER, &quot;Issuer (iss)&quot;),
+                new Scenario(&quot;Audience (aud)&quot;, &quot;Token is intended for another API&quot;, TokenIssuer.Defect.WRONG_AUDIENCE, &quot;Audience (aud)&quot;),
+                new Scenario(&quot;Expiry (exp)&quot;, &quot;Current time is later than exp&quot;, TokenIssuer.Defect.EXPIRED, &quot;Expiry (exp / nbf)&quot;),
+                new Scenario(&quot;Scope&quot;, &quot;Token lacks invoices:read for a read request&quot;, TokenIssuer.Defect.NO_SCOPE, &quot;Scope&quot;),
+                new Scenario(&quot;Token purpose&quot;, &quot;An ID Token is presented to an API as an access token&quot;, TokenIssuer.Defect.ID_TOKEN, &quot;Token purpose&quot;));
+<span class="nc" id="L131">        List&lt;Map&lt;String, Object&gt;&gt; rows = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        for (Scenario s : scenarios) {</span>
+<span class="nc" id="L133">            ValidationReport report = validator.validate(issuer.defective(alex, s.defect()), InvoiceAccess.SCOPE);</span>
+<span class="nc" id="L134">            Check hit = report.checks().stream().filter(c -&gt; c.name().equals(s.reportedCheck())).findFirst().orElseThrow();</span>
+<span class="nc" id="L135">            boolean scope = s.check().equals(&quot;Scope&quot;);</span>
+<span class="nc" id="L136">            Map&lt;String, Object&gt; row = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L137">            row.put(&quot;check&quot;, s.check());</span>
+<span class="nc" id="L138">            row.put(&quot;scenario&quot;, s.scenario());</span>
+<span class="nc bnc" id="L139" title="All 2 branches missed.">            row.put(&quot;expected&quot;, scope ? &quot;Deny request&quot; : &quot;Reject&quot;);</span>
+<span class="nc bnc" id="L140" title="All 4 branches missed.">            row.put(&quot;actual&quot;, report.accepted() ? &quot;ACCEPTED&quot; : (scope ? &quot;DENIED&quot; : &quot;REJECTED&quot;));</span>
+<span class="nc" id="L141">            row.put(&quot;detail&quot;, hit.detail());</span>
+<span class="nc bnc" id="L142" title="All 4 branches missed.">            row.put(&quot;pass&quot;, !report.accepted() &amp;&amp; hit.failed());</span>
+<span class="nc" id="L143">            rows.add(row);</span>
+<span class="nc" id="L144">        }</span>
+<span class="nc" id="L145">        return rows;</span>
+    }
+
+    // ------------------------------------------------------------------------------------ task D
+
+<span class="nc" id="L150">    private record RbacRequest(String user, String role, String action) { }</span>
+
+    @Operation(summary = &quot;Lab 11, task D: the RBAC policy and the four requests of the handout&quot;)
+    @GetMapping(&quot;/rbac&quot;)
+    public Map&lt;String, Object&gt; rbacTable() {
+<span class="nc" id="L155">        List&lt;Map&lt;String, Object&gt;&gt; rows = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L156" title="All 2 branches missed.">        for (RbacRequest r : List.of(new RbacRequest(&quot;Alex&quot;, &quot;viewer&quot;, &quot;invoices:read&quot;),</span>
+                new RbacRequest(&quot;Alex&quot;, &quot;viewer&quot;, &quot;invoices:update&quot;),
+                new RbacRequest(&quot;Sam&quot;, &quot;finance-analyst&quot;, &quot;reports:read&quot;),
+                new RbacRequest(&quot;Riley&quot;, &quot;billing-admin&quot;, &quot;users:manage&quot;))) {
+<span class="nc" id="L160">            Rbac.Decision d = rbac.decide(List.of(r.role()), r.action());</span>
+<span class="nc" id="L161">            rows.add(Map.of(&quot;user&quot;, r.user(), &quot;role&quot;, r.role(), &quot;action&quot;, r.action(),</span>
+<span class="nc bnc" id="L162" title="All 2 branches missed.">                    &quot;decision&quot;, d.allowed() ? &quot;ALLOW&quot; : &quot;DENY&quot;, &quot;reason&quot;, d.reason()));</span>
+<span class="nc" id="L163">        }</span>
+<span class="nc" id="L164">        return Map.of(&quot;policy&quot;, Rbac.POLICY, &quot;requests&quot;, rows);</span>
+    }
+
+    @Operation(summary = &quot;Lab 11, task D: ask the RBAC policy about any role and permission&quot;)
+    @GetMapping(&quot;/rbac/check&quot;)
+    public Map&lt;String, Object&gt; rbacCheck(@RequestParam String role, @RequestParam String permission) {
+<span class="nc" id="L170">        Rbac.Decision d = rbac.decide(List.of(role), permission);</span>
+<span class="nc bnc" id="L171" title="All 2 branches missed.">        return Map.of(&quot;decision&quot;, d.allowed() ? &quot;ALLOW&quot; : &quot;DENY&quot;, &quot;reason&quot;, d.reason());</span>
+    }
+
+    // ------------------------------------------------------------------------------------ task E
+
+<span class="nc" id="L176">    private record AbacCase(int n, String dept, String invoiceDept, String classification, boolean managed) { }</span>
+
+    @Operation(summary = &quot;Lab 11, task E: the four ABAC cases of the handout&quot;)
+    @GetMapping(&quot;/abac&quot;)
+    public List&lt;Map&lt;String, Object&gt;&gt; abacTable() {
+<span class="nc" id="L181">        List&lt;Map&lt;String, Object&gt;&gt; rows = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">        for (AbacCase c : List.of(new AbacCase(1, &quot;finance&quot;, &quot;finance&quot;, &quot;internal&quot;, true),</span>
+                new AbacCase(2, &quot;sales&quot;, &quot;finance&quot;, &quot;internal&quot;, true),
+                new AbacCase(3, &quot;finance&quot;, &quot;finance&quot;, &quot;confidential&quot;, true),
+                new AbacCase(4, &quot;finance&quot;, &quot;finance&quot;, &quot;public&quot;, false))) {
+<span class="nc" id="L186">            Abac.Outcome o = abac.evaluate(new Abac.Input(c.dept(), c.invoiceDept(), c.classification(), c.managed(), null));</span>
+<span class="nc" id="L187">            Map&lt;String, Object&gt; row = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L188">            row.put(&quot;case&quot;, c.n());</span>
+<span class="nc" id="L189">            row.put(&quot;department&quot;, c.dept());</span>
+<span class="nc" id="L190">            row.put(&quot;invoice&quot;, c.invoiceDept() + &quot; / &quot; + c.classification());</span>
+<span class="nc" id="L191">            row.put(&quot;managed&quot;, c.managed());</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">            row.put(&quot;decision&quot;, o.allowed() ? &quot;ALLOW&quot; : &quot;DENY&quot;);</span>
+<span class="nc" id="L193">            row.put(&quot;reason&quot;, o.reason());</span>
+<span class="nc" id="L194">            row.put(&quot;conditions&quot;, o.conditions());</span>
+<span class="nc" id="L195">            rows.add(row);</span>
+<span class="nc" id="L196">        }</span>
+<span class="nc" id="L197">        return rows;</span>
+    }
+
+    @Operation(summary = &quot;Lab 11, task E: evaluate the ABAC policy for any attributes; hour adds the time-window extension&quot;)
+    @GetMapping(&quot;/abac/check&quot;)
+    public Map&lt;String, Object&gt; abacCheck(@RequestParam String subjectDepartment, @RequestParam String resourceDepartment,
+                                         @RequestParam String classification, @RequestParam boolean deviceManaged,
+                                         @RequestParam(required = false) Integer hour) {
+<span class="nc" id="L205">        Abac.Outcome o = abac.evaluate(new Abac.Input(subjectDepartment, resourceDepartment, classification, deviceManaged, hour));</span>
+<span class="nc bnc" id="L206" title="All 2 branches missed.">        return Map.of(&quot;decision&quot;, o.allowed() ? &quot;ALLOW&quot; : &quot;DENY&quot;, &quot;reason&quot;, o.reason(),</span>
+<span class="nc" id="L207">                &quot;policyVersion&quot;, o.policyVersion(), &quot;conditions&quot;, o.conditions());</span>
+    }
+
+    // ------------------------------------------------------------------------------------ task F
+
+    @Operation(summary = &quot;Lab 11, task F: GET /invoices/{id} — the protected resource; send Authorization: Bearer &lt;token&gt;&quot;)
+    @GetMapping(&quot;/invoices/{id}&quot;)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; invoice(
+            @PathVariable String id,
+            @RequestHeader(value = &quot;Authorization&quot;, required = false) String authorization,
+            @RequestHeader(value = &quot;X-Device-Managed&quot;, defaultValue = &quot;false&quot;) boolean deviceManaged) {
+<span class="nc" id="L218">        InvoiceAccess.Result result = access.read(authorization, id, deviceManaged);</span>
+<span class="nc" id="L219">        Map&lt;String, Object&gt; body = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L220">        body.put(&quot;decision&quot;, result.decision());</span>
+<span class="nc" id="L221">        body.put(&quot;reason&quot;, result.reason());</span>
+<span class="nc" id="L222">        body.put(&quot;checks&quot;, result.checks());</span>
+<span class="nc bnc" id="L223" title="All 2 branches missed.">        if (result.invoice() != null) {</span>
+<span class="nc" id="L224">            body.put(&quot;invoice&quot;, result.invoice());</span>
+        }
+<span class="nc" id="L226">        ResponseEntity.BodyBuilder response = ResponseEntity.status(result.status());</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">        if (result.status() == 401) {</span>
+<span class="nc" id="L228">            response.header(&quot;WWW-Authenticate&quot;, &quot;Bearer realm=\&quot;invoices\&quot;, error=\&quot;invalid_token\&quot;&quot;);</span>
+<span class="nc bnc" id="L229" title="All 4 branches missed.">        } else if (result.status() == 403 &amp;&amp; result.reason().startsWith(&quot;Scope&quot;)) {</span>
+<span class="nc" id="L230">            response.header(&quot;WWW-Authenticate&quot;,</span>
+                    &quot;Bearer realm=\&quot;invoices\&quot;, error=\&quot;insufficient_scope\&quot;, scope=\&quot;invoices:read\&quot;&quot;);
+        }
+<span class="nc" id="L233">        return response.body(body);</span>
+    }
+
+<span class="nc" id="L236">    private record Negative(String name, String authorization, String invoice, boolean managed, int expected) { }</span>
+
+    @Operation(summary = &quot;Lab 11, task F.3: the negative test cases, run against the real decision process&quot;)
+    @GetMapping(&quot;/negative-tests&quot;)
+    public List&lt;Map&lt;String, Object&gt;&gt; negativeTests() {
+<span class="nc" id="L241">        Person alex = directory.byId(&quot;alex&quot;).orElseThrow();</span>
+<span class="nc" id="L242">        Person sally = directory.byId(&quot;sally&quot;).orElseThrow();</span>
+<span class="nc" id="L243">        List&lt;Negative&gt; cases = List.of(</span>
+                new Negative(&quot;no token at all&quot;, null, &quot;INV-1001&quot;, true, 401),
+<span class="nc" id="L245">                new Negative(&quot;expired token&quot;, bearer(alex, TokenIssuer.Defect.EXPIRED), &quot;INV-1001&quot;, true, 401),</span>
+<span class="nc" id="L246">                new Negative(&quot;token with a changed payload&quot;, bearer(alex, TokenIssuer.Defect.TAMPERED), &quot;INV-1001&quot;, true, 401),</span>
+<span class="nc" id="L247">                new Negative(&quot;ID Token used as access token&quot;, bearer(alex, TokenIssuer.Defect.ID_TOKEN), &quot;INV-1001&quot;, true, 401),</span>
+<span class="nc" id="L248">                new Negative(&quot;alg = none&quot;, bearer(alex, TokenIssuer.Defect.ALG_NONE), &quot;INV-1001&quot;, true, 401),</span>
+<span class="nc" id="L249">                new Negative(&quot;token without invoices:read&quot;, bearer(alex, TokenIssuer.Defect.NO_SCOPE), &quot;INV-1001&quot;, true, 403),</span>
+<span class="nc" id="L250">                new Negative(&quot;sales user, finance invoice (ABAC)&quot;, bearer(sally, TokenIssuer.Defect.VALID), &quot;INV-1001&quot;, true, 403),</span>
+<span class="nc" id="L251">                new Negative(&quot;confidential invoice (ABAC)&quot;, bearer(alex, TokenIssuer.Defect.VALID), &quot;INV-1003&quot;, true, 403),</span>
+<span class="nc" id="L252">                new Negative(&quot;unmanaged device (ABAC)&quot;, bearer(alex, TokenIssuer.Defect.VALID), &quot;INV-1004&quot;, false, 403),</span>
+<span class="nc" id="L253">                new Negative(&quot;positive control: valid token, internal invoice&quot;, bearer(alex, TokenIssuer.Defect.VALID), &quot;INV-1001&quot;, true, 200));</span>
+<span class="nc" id="L254">        List&lt;Map&lt;String, Object&gt;&gt; rows = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L255" title="All 2 branches missed.">        for (Negative n : cases) {</span>
+<span class="nc" id="L256">            InvoiceAccess.Result r = access.read(n.authorization(), n.invoice(), n.managed());</span>
+<span class="nc" id="L257">            Map&lt;String, Object&gt; row = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L258">            row.put(&quot;case&quot;, n.name());</span>
+<span class="nc" id="L259">            row.put(&quot;invoice&quot;, n.invoice());</span>
+<span class="nc" id="L260">            row.put(&quot;expected&quot;, n.expected());</span>
+<span class="nc" id="L261">            row.put(&quot;actual&quot;, r.status());</span>
+<span class="nc" id="L262">            row.put(&quot;reason&quot;, r.reason());</span>
+<span class="nc bnc" id="L263" title="All 2 branches missed.">            row.put(&quot;pass&quot;, r.status() == n.expected());</span>
+<span class="nc" id="L264">            rows.add(row);</span>
+<span class="nc" id="L265">        }</span>
+<span class="nc" id="L266">        return rows;</span>
+    }
+
+    private String bearer(Person person, TokenIssuer.Defect defect) {
+<span class="nc" id="L270">        return &quot;Bearer &quot; + issuer.defective(person, defect);</span>
+    }
+
+    @Operation(summary = &quot;Lab 11, task F.4: the audit log (no bearer tokens in it)&quot;)
+    @GetMapping(&quot;/audit&quot;)
+    public List&lt;AuditTrail.Entry&gt; auditLog() {
+<span class="nc" id="L276">        return audit.latest();</span>
+    }
+
+    @Operation(summary = &quot;Lab 11: people, invoices and settings the workbench shows&quot;)
+    @GetMapping(&quot;/directory&quot;)
+    public Map&lt;String, Object&gt; people() {
+<span class="nc" id="L282">        return Map.of(&quot;people&quot;, directory.all(), &quot;invoices&quot;, invoices.all(),</span>
+<span class="nc" id="L283">                &quot;issuer&quot;, settings.issuer(), &quot;audience&quot;, settings.audience());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

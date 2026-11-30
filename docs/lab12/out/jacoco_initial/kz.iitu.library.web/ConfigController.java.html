@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConfigController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.web</a> &gt; <span class="el_source">ConfigController.java</span></div><h1>ConfigController.java</h1><pre class="source lang-java linenums">package kz.iitu.library.web;
+
+import kz.iitu.library.config.AppProperties;
+import kz.iitu.library.config.EnvironmentBanner;
+import org.springframework.core.env.Environment;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Lab 3: shows the resolved configuration, the active profile and the profile-scoped banner. */
+@RestController
+@RequestMapping(&quot;/api&quot;)
+public class ConfigController {
+
+    private final AppProperties props;
+    private final EnvironmentBanner banner;
+    private final Environment environment;
+
+<span class="fc" id="L23">    public ConfigController(AppProperties props, EnvironmentBanner banner, Environment environment) {</span>
+<span class="fc" id="L24">        this.props = props;</span>
+<span class="fc" id="L25">        this.banner = banner;</span>
+<span class="fc" id="L26">        this.environment = environment;</span>
+<span class="fc" id="L27">    }</span>
+
+    @GetMapping(&quot;/config&quot;)
+    public Map&lt;String, Object&gt; config() {
+<span class="nc" id="L31">        Map&lt;String, Object&gt; result = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L32">        result.put(&quot;owner&quot;, props.owner());</span>
+<span class="nc" id="L33">        result.put(&quot;group&quot;, props.group());</span>
+<span class="nc" id="L34">        result.put(&quot;mailFrom&quot;, props.mail().from());</span>
+<span class="nc" id="L35">        result.put(&quot;mailRetryCount&quot;, props.mail().retryCount());</span>
+<span class="nc" id="L36">        result.put(&quot;mailTimeout&quot;, props.mail().timeout().toString());</span>
+<span class="nc" id="L37">        result.put(&quot;mailEnabled&quot;, props.mail().enabled());</span>
+<span class="nc" id="L38">        result.put(&quot;cacheTtl&quot;, props.cache().ttl().toString());</span>
+<span class="nc" id="L39">        result.put(&quot;cacheMaxEntries&quot;, props.cache().maxEntries());</span>
+<span class="nc" id="L40">        result.put(&quot;serverPort&quot;, environment.getProperty(&quot;server.port&quot;));</span>
+<span class="nc" id="L41">        result.put(&quot;activeProfiles&quot;, Arrays.asList(environment.getActiveProfiles()));</span>
+<span class="nc" id="L42">        result.put(&quot;banner&quot;, banner.describe());</span>
+<span class="nc" id="L43">        return result;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

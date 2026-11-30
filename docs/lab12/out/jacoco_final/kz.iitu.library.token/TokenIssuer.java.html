@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TokenIssuer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">TokenIssuer.java</span></div><h1>TokenIssuer.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Component;
+
+import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+
+/**
+ * Lab 11: the token endpoint's pen. {@link #access} and {@link #id} build the two kinds of token the
+ * OpenID Connect flow returns; {@link #defective} builds the broken variants of tasks B and F on purpose —
+ * each one differs from a valid access token in exactly one respect.
+ */
+@Component
+public class TokenIssuer {
+
+    /** One way of getting a token wrong. */
+<span class="nc" id="L25">    public enum Defect {</span>
+<span class="nc" id="L26">        VALID(&quot;valid token&quot;),</span>
+<span class="nc" id="L27">        EXPIRED(&quot;expired token (exp in the past)&quot;),</span>
+<span class="nc" id="L28">        WRONG_ISSUER(&quot;issued by another identity provider&quot;),</span>
+<span class="nc" id="L29">        WRONG_AUDIENCE(&quot;intended for another API&quot;),</span>
+<span class="nc" id="L30">        NO_SCOPE(&quot;lacks the invoices:read scope&quot;),</span>
+<span class="nc" id="L31">        ID_TOKEN(&quot;an ID Token presented as an access token&quot;),</span>
+<span class="nc" id="L32">        FOREIGN_KEY(&quot;signed with a key the API does not trust&quot;),</span>
+<span class="nc" id="L33">        TAMPERED(&quot;payload edited after signing (roles changed)&quot;),</span>
+<span class="nc" id="L34">        ALG_NONE(&quot;alg = none, no signature&quot;),</span>
+<span class="nc" id="L35">        ALG_HS256(&quot;alg = HS256 (key-confusion attempt)&quot;);</span>
+
+        private final String description;
+
+<span class="nc" id="L39">        Defect(String description) {</span>
+<span class="nc" id="L40">            this.description = description;</span>
+<span class="nc" id="L41">        }</span>
+
+        public String description() {
+<span class="nc" id="L44">            return description;</span>
+        }
+    }
+
+    private final TokenKeys keys;
+    private final TokenSettings settings;
+    private final Clock clock;
+
+<span class="fc" id="L52">    public TokenIssuer(TokenKeys keys, TokenSettings settings, Clock clock) {</span>
+<span class="fc" id="L53">        this.keys = keys;</span>
+<span class="fc" id="L54">        this.settings = settings;</span>
+<span class="fc" id="L55">        this.clock = clock;</span>
+<span class="fc" id="L56">    }</span>
+
+    public String access(Person person, List&lt;String&gt; scopes) {
+<span class="nc" id="L59">        return build(accessHeader(), accessClaims(person, scopes), keys::sign);</span>
+    }
+
+    /** The OIDC ID Token: for the client («aud» is the client id), carries who signed in, never sent to the API. */
+    public String id(Person person, String clientId, String nonce) {
+<span class="nc" id="L64">        Instant now = clock.instant();</span>
+<span class="nc" id="L65">        Map&lt;String, Object&gt; claims = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L66">        claims.put(&quot;iss&quot;, settings.issuer());</span>
+<span class="nc" id="L67">        claims.put(&quot;sub&quot;, person.id());</span>
+<span class="nc" id="L68">        claims.put(&quot;aud&quot;, clientId);</span>
+<span class="nc" id="L69">        claims.put(&quot;iat&quot;, now.getEpochSecond());</span>
+<span class="nc" id="L70">        claims.put(&quot;exp&quot;, now.plus(TokenSettings.ACCESS_TTL).getEpochSecond());</span>
+<span class="nc bnc" id="L71" title="All 4 branches missed.">        if (nonce != null &amp;&amp; !nonce.isBlank()) {</span>
+<span class="nc" id="L72">            claims.put(&quot;nonce&quot;, nonce);</span>
+        }
+<span class="nc" id="L74">        claims.put(&quot;name&quot;, person.name());</span>
+<span class="nc" id="L75">        claims.put(&quot;auth_time&quot;, now.getEpochSecond());</span>
+<span class="nc" id="L76">        Map&lt;String, Object&gt; header = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L77">        header.put(&quot;alg&quot;, TokenKeys.ALGORITHM);</span>
+<span class="nc" id="L78">        header.put(&quot;typ&quot;, &quot;JWT&quot;);</span>
+<span class="nc" id="L79">        header.put(&quot;kid&quot;, TokenKeys.KEY_ID);</span>
+<span class="nc" id="L80">        return build(header, claims, keys::sign);</span>
+    }
+
+    public String defective(Person person, Defect defect) {
+<span class="nc" id="L84">        List&lt;String&gt; scopes = List.of(&quot;invoices:read&quot;, &quot;profile&quot;);</span>
+<span class="nc" id="L85">        Map&lt;String, Object&gt; header = accessHeader();</span>
+<span class="nc" id="L86">        Map&lt;String, Object&gt; claims = accessClaims(person, scopes);</span>
+<span class="nc" id="L87">        Instant now = clock.instant();</span>
+<span class="nc bnc" id="L88" title="All 11 branches missed.">        switch (defect) {</span>
+<span class="nc" id="L89">            case VALID -&gt; { }</span>
+            case EXPIRED -&gt; {
+<span class="nc" id="L91">                claims.put(&quot;iat&quot;, now.minusSeconds(7200).getEpochSecond());</span>
+<span class="nc" id="L92">                claims.put(&quot;nbf&quot;, now.minusSeconds(7200).getEpochSecond());</span>
+<span class="nc" id="L93">                claims.put(&quot;exp&quot;, now.minusSeconds(3600).getEpochSecond());</span>
+<span class="nc" id="L94">            }</span>
+<span class="nc" id="L95">            case WRONG_ISSUER -&gt; claims.put(&quot;iss&quot;, &quot;https://evil-idp.example.net&quot;);</span>
+<span class="nc" id="L96">            case WRONG_AUDIENCE -&gt; claims.put(&quot;aud&quot;, &quot;https://payroll.example.edu&quot;);</span>
+<span class="nc" id="L97">            case NO_SCOPE -&gt; claims.put(&quot;scope&quot;, &quot;profile&quot;);</span>
+            case ID_TOKEN -&gt; {
+<span class="nc" id="L99">                return id(person, TokenSettings.CLIENT_ID, null);</span>
+            }
+            case FOREIGN_KEY -&gt; {
+<span class="nc" id="L102">                return build(header, claims, keys::signWithForeignKey);</span>
+            }
+            case TAMPERED -&gt; {
+<span class="nc" id="L105">                String good = build(header, claims, keys::sign);</span>
+<span class="nc" id="L106">                String[] parts = good.split(&quot;\\.&quot;);</span>
+<span class="nc" id="L107">                Map&lt;String, Object&gt; forged = new LinkedHashMap&lt;&gt;(claims);</span>
+<span class="nc" id="L108">                forged.put(&quot;roles&quot;, List.of(&quot;billing-admin&quot;));</span>
+<span class="nc" id="L109">                return Jwt.encodeJson(header) + &quot;.&quot; + Jwt.encodeJson(forged) + &quot;.&quot; + parts[2];</span>
+            }
+            case ALG_NONE -&gt; {
+<span class="nc" id="L112">                header.put(&quot;alg&quot;, &quot;none&quot;);</span>
+<span class="nc" id="L113">                return Jwt.encodeJson(header) + &quot;.&quot; + Jwt.encodeJson(claims) + &quot;.&quot;;</span>
+            }
+            case ALG_HS256 -&gt; {
+<span class="nc" id="L116">                header.put(&quot;alg&quot;, &quot;HS256&quot;);</span>
+                // the attacker &quot;signs&quot; with the publicly known key bytes as an HMAC secret
+<span class="nc" id="L118">                return build(header, claims, input -&gt; hmac(input, keys.publicKey().getEncoded()));</span>
+            }
+<span class="nc" id="L120">            default -&gt; throw new IllegalArgumentException(defect.name());</span>
+        }
+<span class="nc" id="L122">        return build(header, claims, keys::sign);</span>
+    }
+
+    private Map&lt;String, Object&gt; accessHeader() {
+<span class="nc" id="L126">        Map&lt;String, Object&gt; header = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L127">        header.put(&quot;alg&quot;, TokenKeys.ALGORITHM);</span>
+<span class="nc" id="L128">        header.put(&quot;typ&quot;, &quot;at+jwt&quot;);              // RFC 9068: the token's purpose is written in its header</span>
+<span class="nc" id="L129">        header.put(&quot;kid&quot;, TokenKeys.KEY_ID);</span>
+<span class="nc" id="L130">        return header;</span>
+    }
+
+    private Map&lt;String, Object&gt; accessClaims(Person person, List&lt;String&gt; scopes) {
+<span class="nc" id="L134">        Instant now = clock.instant();</span>
+<span class="nc" id="L135">        Map&lt;String, Object&gt; claims = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L136">        claims.put(&quot;iss&quot;, settings.issuer());</span>
+<span class="nc" id="L137">        claims.put(&quot;sub&quot;, person.id());</span>
+<span class="nc" id="L138">        claims.put(&quot;aud&quot;, settings.audience());</span>
+<span class="nc" id="L139">        claims.put(&quot;iat&quot;, now.getEpochSecond());</span>
+<span class="nc" id="L140">        claims.put(&quot;nbf&quot;, now.getEpochSecond());</span>
+<span class="nc" id="L141">        claims.put(&quot;exp&quot;, now.plus(TokenSettings.ACCESS_TTL).getEpochSecond());</span>
+<span class="nc" id="L142">        claims.put(&quot;jti&quot;, UUID.randomUUID().toString());</span>
+<span class="nc" id="L143">        claims.put(&quot;client_id&quot;, TokenSettings.CLIENT_ID);</span>
+<span class="nc" id="L144">        claims.put(&quot;scope&quot;, String.join(&quot; &quot;, scopes));</span>
+<span class="nc" id="L145">        claims.put(&quot;roles&quot;, person.roles());</span>
+<span class="nc" id="L146">        claims.put(&quot;department&quot;, person.department());</span>
+<span class="nc" id="L147">        return claims;</span>
+    }
+
+    private static String build(Map&lt;String, Object&gt; header, Map&lt;String, Object&gt; claims,
+                                java.util.function.Function&lt;String, byte[]&gt; signer) {
+<span class="nc" id="L152">        String input = Jwt.encodeJson(header) + &quot;.&quot; + Jwt.encodeJson(claims);</span>
+<span class="nc" id="L153">        return input + &quot;.&quot; + Jwt.encode(signer.apply(input));</span>
+    }
+
+    private static byte[] hmac(String input, byte[] secret) {
+        try {
+<span class="nc" id="L158">            Mac mac = Mac.getInstance(&quot;HmacSHA256&quot;);</span>
+<span class="nc" id="L159">            mac.init(new SecretKeySpec(secret, &quot;HmacSHA256&quot;));</span>
+<span class="nc" id="L160">            return mac.doFinal(input.getBytes(StandardCharsets.US_ASCII));</span>
+<span class="nc" id="L161">        } catch (java.security.GeneralSecurityException ex) {</span>
+<span class="nc" id="L162">            throw new IllegalStateException(ex);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

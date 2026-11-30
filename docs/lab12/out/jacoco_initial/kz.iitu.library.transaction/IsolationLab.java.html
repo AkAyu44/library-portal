@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>IsolationLab.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.transaction</a> &gt; <span class="el_source">IsolationLab.java</span></div><h1>IsolationLab.java</h1><pre class="source lang-java linenums">package kz.iitu.library.transaction;
+
+import jakarta.persistence.EntityManager;
+import kz.iitu.library.domain.Account;
+import kz.iitu.library.repository.AccountRepository;
+import org.springframework.dao.ConcurrencyFailureException;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Lab 9, task C: two independent transactions on the same row, on PostgreSQL.
+ * T1 (the isolation level under test) reads the balance; T2 runs with REQUIRES_NEW — the outer
+ * transaction is suspended and T2 gets its own connection — adds 50.00 and commits; T1 reads again
+ * and finally tries to update the same row. Everything happens in one thread, in a fixed order,
+ * so the result is the same on every run (two real threads would need latches for the same order).
+ * The experiment works on its own probe account, created before and deleted after.
+ */
+@Component
+public class IsolationLab {
+
+<span class="fc" id="L28">    private static final BigDecimal START = new BigDecimal(&quot;100.00&quot;);</span>
+<span class="fc" id="L29">    private static final BigDecimal CONCURRENT_DELTA = new BigDecimal(&quot;50.00&quot;);</span>
+
+    private final AccountRepository accounts;
+    private final EntityManager entityManager;
+    private final PlatformTransactionManager transactionManager;
+    private final TransactionTemplate plain;
+
+    public IsolationLab(AccountRepository accounts, EntityManager entityManager,
+<span class="fc" id="L37">                        PlatformTransactionManager transactionManager) {</span>
+<span class="fc" id="L38">        this.accounts = accounts;</span>
+<span class="fc" id="L39">        this.entityManager = entityManager;</span>
+<span class="fc" id="L40">        this.transactionManager = transactionManager;</span>
+<span class="fc" id="L41">        this.plain = new TransactionTemplate(transactionManager);</span>
+<span class="fc" id="L42">    }</span>
+
+    public LabReport run(Isolation isolation) {
+<span class="nc bnc" id="L45" title="All 2 branches missed.">        if (isolation == Isolation.DEFAULT) {</span>
+<span class="nc" id="L46">            throw new IllegalArgumentException(&quot;Choose an explicit level: READ_COMMITTED, REPEATABLE_READ or SERIALIZABLE&quot;);</span>
+        }
+<span class="nc" id="L48">        Long id = plain.execute(status -&gt; accounts.save(new Account(&quot;Isolation probe&quot;, START)).getId());</span>
+<span class="nc" id="L49">        List&lt;String&gt; steps = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L50">        String[] verdict = new String[1];</span>
+        try {
+<span class="nc" id="L52">            TransactionTemplate t1 = new TransactionTemplate(transactionManager);</span>
+<span class="nc" id="L53">            t1.setIsolationLevel(isolation.value());</span>
+<span class="nc" id="L54">            TransactionTemplate t2 = new TransactionTemplate(transactionManager);</span>
+<span class="nc" id="L55">            t2.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);</span>
+<span class="nc" id="L56">            t2.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);</span>
+
+<span class="nc" id="L58">            t1.executeWithoutResult(status -&gt; {</span>
+                // proof that the level reached the connection, asked from PostgreSQL itself
+<span class="nc" id="L60">                steps.add(&quot;T1 begins, PostgreSQL reports transaction_isolation = &quot; + currentIsolation());</span>
+<span class="nc" id="L61">                BigDecimal first = accounts.balanceOf(id);</span>
+<span class="nc" id="L62">                steps.add(&quot;T1 first read: balance = &quot; + first);</span>
+
+<span class="nc" id="L64">                t2.executeWithoutResult(s -&gt; accounts.addToBalance(id, CONCURRENT_DELTA));</span>
+<span class="nc" id="L65">                steps.add(&quot;T2 (REQUIRES_NEW, own connection): balance + &quot; + CONCURRENT_DELTA + &quot;, COMMIT&quot;);</span>
+
+<span class="nc" id="L67">                BigDecimal second = accounts.balanceOf(id);</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">                boolean repeatable = first.compareTo(second) == 0;</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">                steps.add(&quot;T1 second read: balance = &quot; + second + (repeatable</span>
+<span class="nc" id="L70">                        ? &quot; — the same value: T1 still reads its snapshot&quot;</span>
+<span class="nc" id="L71">                        : &quot; — a different value: non-repeatable read&quot;));</span>
+
+                try {
+<span class="nc" id="L74">                    accounts.addToBalance(id, BigDecimal.ONE);</span>
+<span class="nc" id="L75">                    steps.add(&quot;T1 updates the same row (+1.00): accepted, works on the committed value&quot;);</span>
+<span class="nc bnc" id="L76" title="All 2 branches missed.">                    verdict[0] = (repeatable ? &quot;Repeatable&quot; : &quot;Non-repeatable read&quot;) + &quot;; the UPDATE was accepted&quot;;</span>
+<span class="nc" id="L77">                } catch (ConcurrencyFailureException e) {</span>
+<span class="nc" id="L78">                    steps.add(&quot;T1 updates the same row (+1.00): &quot; + e.getClass().getSimpleName() + &quot; — &quot;</span>
+<span class="nc" id="L79">                            + e.getMostSpecificCause().getMessage().lines().findFirst().orElse(&quot;&quot;));</span>
+<span class="nc" id="L80">                    status.setRollbackOnly();</span>
+<span class="nc bnc" id="L81" title="All 2 branches missed.">                    verdict[0] = (repeatable ? &quot;Repeatable&quot; : &quot;Non-repeatable read&quot;)</span>
+                            + &quot;; the UPDATE was refused — T1 must be retried as a whole&quot;;
+<span class="nc" id="L83">                }</span>
+<span class="nc" id="L84">            });</span>
+<span class="nc" id="L85">            steps.add(&quot;Final balance in the database: &quot; + plain.execute(s -&gt; accounts.balanceOf(id)));</span>
+        } finally {
+<span class="nc" id="L87">            plain.executeWithoutResult(status -&gt; accounts.deleteById(id));</span>
+        }
+<span class="nc" id="L89">        return new LabReport(&quot;Task C · &quot; + isolation + &quot; on PostgreSQL&quot;, verdict[0], steps);</span>
+    }
+
+    private Object currentIsolation() {
+<span class="nc" id="L93">        return entityManager.createNativeQuery(&quot;show transaction_isolation&quot;).getSingleResult();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

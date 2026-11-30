@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Lab9Controller.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.api</a> &gt; <span class="el_source">Lab9Controller.java</span></div><h1>Lab9Controller.java</h1><pre class="source lang-java linenums">package kz.iitu.library.api;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import kz.iitu.library.domain.Account;
+import kz.iitu.library.domain.TransferAudit;
+import kz.iitu.library.repository.TransferAuditRepository;
+import kz.iitu.library.service.AccountService;
+import kz.iitu.library.transaction.IsolationLab;
+import kz.iitu.library.transaction.LabReport;
+import kz.iitu.library.transaction.MigrationHistory;
+import kz.iitu.library.transaction.OptimisticLockLab;
+import kz.iitu.library.transaction.TransactionLab;
+import kz.iitu.library.transaction.TransferMode;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+
+/**
+ * Lab 9: one endpoint per task, each returning the timeline of what happened (LabReport).
+ * Experiments that change data are POST; a link in the browser can only send GET.
+ * The same experiments, with forms and buttons, are on the workbench page /transactions.
+ */
+@Tag(name = &quot;Lab 9&quot;, description = &quot;Transactions: rollback, propagation, isolation, optimistic locking, Flyway&quot;)
+@RestController
+@RequestMapping(&quot;/api/lab9&quot;)
+public class Lab9Controller {
+
+    /** An account as the API shows it: the version is part of it, a client sends it back on PUT. */
+<span class="nc" id="L45">    public record AccountView(Long id, String ownerName, BigDecimal balance, String status, Long version) {</span>
+        static AccountView of(Account a) {
+<span class="nc" id="L47">            return new AccountView(a.getId(), a.getOwnerName(), a.getBalance(), a.getStatus().name(), a.getVersion());</span>
+        }
+    }
+
+<span class="nc" id="L51">    public record AuditView(Long id, String message, String propagation, Instant createdAt) {</span>
+        static AuditView of(TransferAudit a) {
+<span class="nc" id="L53">            return new AuditView(a.getId(), a.getMessage(), a.getPropagation(), a.getCreatedAt());</span>
+        }
+    }
+
+    /** PUT body: the new owner and the version the client read — the optimistic-lock token. */
+<span class="nc" id="L58">    public record RenameRequest(@NotBlank @Size(max = 120) String ownerName, @NotNull Long version) { }</span>
+
+    private final AccountService accounts;
+    private final TransferAuditRepository audits;
+    private final TransactionLab transactions;
+    private final IsolationLab isolation;
+    private final OptimisticLockLab optimisticLock;
+    private final MigrationHistory migrations;
+
+    public Lab9Controller(AccountService accounts, TransferAuditRepository audits, TransactionLab transactions,
+<span class="fc" id="L68">                          IsolationLab isolation, OptimisticLockLab optimisticLock, MigrationHistory migrations) {</span>
+<span class="fc" id="L69">        this.accounts = accounts;</span>
+<span class="fc" id="L70">        this.audits = audits;</span>
+<span class="fc" id="L71">        this.transactions = transactions;</span>
+<span class="fc" id="L72">        this.isolation = isolation;</span>
+<span class="fc" id="L73">        this.optimisticLock = optimisticLock;</span>
+<span class="fc" id="L74">        this.migrations = migrations;</span>
+<span class="fc" id="L75">    }</span>
+
+    @Operation(summary = &quot;The accounts with their balances and @Version values&quot;)
+    @GetMapping(&quot;/accounts&quot;)
+    public List&lt;AccountView&gt; accounts() {
+<span class="nc" id="L80">        return accounts.findAll().stream().map(AccountView::of).toList();</span>
+    }
+
+    @Operation(summary = &quot;Task D in a REST API: rename with the version you read; a stale version answers 409&quot;)
+    @PutMapping(&quot;/accounts/{id}&quot;)
+    public AccountView rename(@PathVariable Long id, @Valid @RequestBody RenameRequest request) {
+<span class="nc" id="L86">        return AccountView.of(accounts.rename(id, request.ownerName(), request.version()));</span>
+    }
+
+    @Operation(summary = &quot;Task A: a transfer in one of the four modes (normal, runtime failure, checked, rollbackFor)&quot;)
+    @PostMapping(&quot;/transfer&quot;)
+    public LabReport transfer(@RequestParam Long from, @RequestParam Long to, @RequestParam BigDecimal amount,
+                              @RequestParam(defaultValue = &quot;NORMAL&quot;) TransferMode mode) {
+<span class="nc" id="L93">        return transactions.transfer(from, to, amount, mode);</span>
+    }
+
+    @Operation(summary = &quot;Task B: the outer transaction fails after the inner audit (REQUIRED or REQUIRES_NEW)&quot;)
+    @PostMapping(&quot;/propagation&quot;)
+    public LabReport propagation(@RequestParam(defaultValue = &quot;REQUIRES_NEW&quot;) Propagation inner) {
+<span class="nc" id="L99">        return transactions.propagation(inner);</span>
+    }
+
+    @Operation(summary = &quot;Task B, extension: a MANDATORY method called without a transaction&quot;)
+    @PostMapping(&quot;/propagation/mandatory&quot;)
+    public LabReport mandatory() {
+<span class="nc" id="L105">        return transactions.mandatoryWithoutTransaction();</span>
+    }
+
+    @Operation(summary = &quot;Task B: the last audit rows&quot;)
+    @GetMapping(&quot;/audit&quot;)
+    public List&lt;AuditView&gt; audit() {
+<span class="nc" id="L111">        return audits.findTop10ByOrderByIdDesc().stream().map(AuditView::of).toList();</span>
+    }
+
+    @Operation(summary = &quot;Task C: read, concurrent commit, read again, update — at the given isolation level&quot;)
+    @PostMapping(&quot;/isolation&quot;)
+    public LabReport isolation(@RequestParam(defaultValue = &quot;READ_COMMITTED&quot;) Isolation level) {
+<span class="nc" id="L117">        return isolation.run(level);</span>
+    }
+
+    @Operation(summary = &quot;Task D: two persistence contexts, the stale one fails on @Version&quot;)
+    @PostMapping(&quot;/optimistic-lock&quot;)
+    public LabReport optimisticLock() {
+<span class="nc" id="L123">        return optimisticLock.run();</span>
+    }
+
+    @Operation(summary = &quot;Task E: the rows of flyway_schema_history&quot;)
+    @GetMapping(&quot;/migrations&quot;)
+    public List&lt;MigrationHistory.Migration&gt; migrations() {
+<span class="nc" id="L129">        return migrations.applied();</span>
+    }
+
+    @Operation(summary = &quot;Puts Alice and Bob back to 1000.00 and 500.00&quot;)
+    @PostMapping(&quot;/reset&quot;)
+    public List&lt;AccountView&gt; reset() {
+<span class="nc" id="L135">        accounts.resetDemoBalances();</span>
+<span class="nc" id="L136">        return accounts();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

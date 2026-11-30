@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Invoices.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.token</a> &gt; <span class="el_source">Invoices.java</span></div><h1>Invoices.java</h1><pre class="source lang-java linenums">package kz.iitu.library.token;
+
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.Optional;
+
+/** Lab 11: four synthetic invoices; they line up with the four cases of task E. */
+@Component
+<span class="fc" id="L10">public class Invoices {</span>
+
+<span class="fc" id="L12">    private static final List&lt;Invoice&gt; ALL = List.of(</span>
+            new Invoice(&quot;INV-1001&quot;, &quot;finance&quot;, &quot;internal&quot;, &quot;Faculty of Business&quot;, 1200),
+            new Invoice(&quot;INV-1002&quot;, &quot;sales&quot;, &quot;internal&quot;, &quot;Library shop&quot;, 340),
+            new Invoice(&quot;INV-1003&quot;, &quot;finance&quot;, &quot;confidential&quot;, &quot;Research grant&quot;, 98000),
+            new Invoice(&quot;INV-1004&quot;, &quot;finance&quot;, &quot;public&quot;, &quot;Open-day catering&quot;, 450));
+
+    public List&lt;Invoice&gt; all() {
+<span class="nc" id="L19">        return ALL;</span>
+    }
+
+    public Optional&lt;Invoice&gt; find(String id) {
+<span class="nc" id="L23">        return ALL.stream().filter(i -&gt; i.id().equals(id)).findFirst();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

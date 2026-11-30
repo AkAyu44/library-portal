@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SystemController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.api</a> &gt; <span class="el_source">SystemController.java</span></div><h1>SystemController.java</h1><pre class="source lang-java linenums">package kz.iitu.library.api;
+
+import kz.iitu.library.audit.AuditLog;
+import kz.iitu.library.lifecycle.LifecycleDemo;
+import kz.iitu.library.notify.NotificationService;
+import kz.iitu.library.scope.TicketOffice;
+import kz.iitu.library.service.BookService;
+import kz.iitu.library.service.CitationCache;
+import org.springframework.aop.support.AopUtils;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Demonstration endpoints for the &quot;inside of Spring&quot;: IoC (Lab 2) and AOP proxies (Lab 4). */
+@RestController
+@RequestMapping(&quot;/api/system&quot;)
+public class SystemController {
+
+    private final NotificationService notifications;
+    private final LifecycleDemo lifecycle;
+    private final TicketOffice ticketOffice;
+    private final BookService bookService;
+    private final CitationCache citationCache;
+    private final AuditLog auditLog;
+
+    public SystemController(NotificationService notifications, LifecycleDemo lifecycle,
+                            TicketOffice ticketOffice, BookService bookService,
+<span class="fc" id="L34">                            CitationCache citationCache, AuditLog auditLog) {</span>
+<span class="fc" id="L35">        this.notifications = notifications;</span>
+<span class="fc" id="L36">        this.lifecycle = lifecycle;</span>
+<span class="fc" id="L37">        this.ticketOffice = ticketOffice;</span>
+<span class="fc" id="L38">        this.bookService = bookService;</span>
+<span class="fc" id="L39">        this.citationCache = citationCache;</span>
+<span class="fc" id="L40">        this.auditLog = auditLog;</span>
+<span class="fc" id="L41">    }</span>
+
+    // ---- Lab 2 ----
+    @GetMapping(&quot;/notify&quot;)
+    public Map&lt;String, Object&gt; notify(@RequestParam(defaultValue = &quot;Hello&quot;) String text) {
+<span class="nc" id="L46">        Map&lt;String, Object&gt; result = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L47">        result.put(&quot;primary&quot;, notifications.viaPrimary(text));</span>
+<span class="nc" id="L48">        result.put(&quot;console&quot;, notifications.viaConsole(text));</span>
+<span class="nc" id="L49">        result.put(&quot;all&quot;, notifications.viaAll(text));</span>
+<span class="nc" id="L50">        result.put(&quot;order&quot;, notifications.order());</span>
+<span class="nc" id="L51">        result.put(&quot;beanNames&quot;, notifications.names());</span>
+<span class="nc" id="L52">        return result;</span>
+    }
+
+    @GetMapping(&quot;/notify/html&quot;)
+    public String html(@RequestParam String text) {
+<span class="nc" id="L57">        return notifications.viaHtml(text);</span>
+    }
+
+    @GetMapping(&quot;/lifecycle&quot;)
+    public List&lt;String&gt; lifecycle() {
+<span class="nc" id="L62">        return lifecycle.events();</span>
+    }
+
+    @GetMapping(&quot;/scopes&quot;)
+    public Map&lt;String, Object&gt; scopes() {
+<span class="nc" id="L67">        return ticketOffice.demo();</span>
+    }
+
+    // ---- Lab 4 ----
+    @GetMapping(&quot;/proxy&quot;)
+    public Map&lt;String, Object&gt; proxy() {
+<span class="nc" id="L73">        Map&lt;String, Object&gt; result = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L74">        result.put(&quot;isAopProxy&quot;, AopUtils.isAopProxy(bookService));</span>
+<span class="nc" id="L75">        result.put(&quot;isCglib&quot;, AopUtils.isCglibProxy(bookService));</span>
+<span class="nc" id="L76">        result.put(&quot;className&quot;, bookService.getClass().getName());</span>
+<span class="nc" id="L77">        result.put(&quot;superClass&quot;, bookService.getClass().getSuperclass().getSimpleName());</span>
+<span class="nc" id="L78">        return result;</span>
+    }
+
+    @GetMapping(&quot;/audit&quot;)
+    public List&lt;AuditLog.Entry&gt; audit() {
+<span class="nc" id="L83">        return auditLog.latest();</span>
+    }
+
+    @DeleteMapping(&quot;/audit&quot;)
+    public void clearAudit() {
+<span class="nc" id="L88">        auditLog.clear();</span>
+<span class="nc" id="L89">    }</span>
+
+    // ---- Lab 3 (variant 7 cache) ----
+    @GetMapping(&quot;/cache&quot;)
+    public Map&lt;String, Object&gt; cache() {
+<span class="nc" id="L94">        return citationCache.stats();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RememberMeTokens.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">library-portal</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.library.security</a> &gt; <span class="el_source">RememberMeTokens.java</span></div><h1>RememberMeTokens.java</h1><pre class="source lang-java linenums">package kz.iitu.library.security;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
+import org.springframework.stereotype.Component;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * Lab 10, variant 7: a read-only view of persistent_logins for the workbench and the admin page.
+ * The token column is never shown — it is the secret half of the cookie; the series is shortened.
+ */
+@Component
+public class RememberMeTokens {
+
+    private static final int SHOWN_CHARS = 8;
+
+    /** One remembered browser. */
+<span class="nc" id="L20">    public record Row(String username, String series, LocalDateTime lastUsed, LocalDateTime expiresAt) {</span>
+        public boolean expired() {
+<span class="nc" id="L22">            return expiresAt.isBefore(LocalDateTime.now());</span>
+        }
+    }
+
+    private final JdbcTemplate jdbc;
+    private final PersistentTokenRepository repository;
+
+<span class="fc" id="L29">    public RememberMeTokens(JdbcTemplate jdbc, PersistentTokenRepository repository) {</span>
+<span class="fc" id="L30">        this.jdbc = jdbc;</span>
+<span class="fc" id="L31">        this.repository = repository;</span>
+<span class="fc" id="L32">    }</span>
+
+    public List&lt;Row&gt; all() {
+<span class="nc" id="L35">        return jdbc.query(&quot;select username, series, last_used from persistent_logins order by last_used desc&quot;,</span>
+<span class="nc" id="L36">                (rs, n) -&gt; row(rs.getString(1), rs.getString(2), rs.getTimestamp(3).toLocalDateTime()));</span>
+    }
+
+    public List&lt;Row&gt; of(String username) {
+<span class="nc" id="L40">        return all().stream().filter(r -&gt; r.username().equals(username)).toList();</span>
+    }
+
+    /** Signs every remembered browser of this user out (the same call logout makes). */
+    public void revoke(String username) {
+<span class="nc" id="L45">        repository.removeUserTokens(username);</span>
+<span class="nc" id="L46">    }</span>
+
+    private static Row row(String username, String series, LocalDateTime lastUsed) {
+<span class="nc bnc" id="L49" title="All 2 branches missed.">        String shown = series.length() &gt; SHOWN_CHARS ? series.substring(0, SHOWN_CHARS) + &quot;…&quot; : series;</span>
+<span class="nc" id="L50">        return new Row(username, shown, lastUsed, lastUsed.plus(SecurityConfiguration.REMEMBER_ME_VALIDITY));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
