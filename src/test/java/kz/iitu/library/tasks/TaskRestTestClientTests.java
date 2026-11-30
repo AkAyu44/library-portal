@@ -25,7 +25,6 @@ import static org.mockito.Mockito.when;
  *       port, real HTTP, the real security filter chain. It proves what the mock cannot: an anonymous call is 401.</li>
  * </ul>
  */
-@Tag("slice")
 class TaskRestTestClientTests {
 
     private static Task task(long id, String title) {
@@ -35,6 +34,7 @@ class TaskRestTestClientTests {
     }
 
     @Test
+    @Tag("slice")
     @DisplayName("mock MVC environment: GET one task, status and body")
     void read_inMockMvcEnvironment() {
         TaskService service = org.mockito.Mockito.mock(TaskService.class);
@@ -50,6 +50,7 @@ class TaskRestTestClientTests {
     }
 
     @Test
+    @Tag("slice")
     @DisplayName("mock MVC environment: POST creates a task, 201 with Location")
     void create_inMockMvcEnvironment() {
         TaskService service = org.mockito.Mockito.mock(TaskService.class);
