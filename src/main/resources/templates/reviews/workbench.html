@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reviews workbench · Library Portal</title>
+    <!-- the CSRF token for fetch(): POST, PUT and DELETE need it -->
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div th:replace="~{fragments/layout :: navbar('reviews', '/reviews')}"></div>
+
+<main class="page">
+    <p class="eyebrow"><span>Lab 13 ·</span> <span class="nowrap">Cache, @Async, @Scheduled</span></p>
+    <h1>Reviews workbench</h1>
+    <p class="muted wb-intro">Variant 7: <code>ReviewService.forBook</code> cached with Caffeine, the review moderation check
+        moved off the request thread with <code>@Async</code>, and the weekly digest (Monday 09:00, Asia/Almaty) with
+        <code>@Scheduled</code>. Every button calls the real API and shows the number it produced: SQL statements, milliseconds,
+        thread names. The throughput experiments of tasks 4 and 5 are command-line runs; their results are in the report.</p>
+
+    <div class="wb-grid">
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task 1</span>Cache</h2></div>
+            <form id="read-form" class="wb-form">
+                <label>Book id <input type="number" id="book-id" value="1"></label>
+                <button type="submit">Read the reviews of the book</button>
+            </form>
+            <p class="hint">Press it twice. The first read runs one <code>select</code> (database); the second runs none (cache).
+                Add a review below and read again: the write evicted the entry, so the select is back.</p>
+            <div id="read-result" class="result" aria-live="polite"></div>
+            <div class="panel-head"><h3>Add a review</h3></div>
+            <form id="add-form" class="wb-form">
+                <label>Reviewer <input type="text" id="reviewer" value="Aigerim"></label>
+                <label>Rating <input type="number" id="rating" min="1" max="5" value="5"></label>
+                <label>Text <input type="text" id="text" value="Clear and useful"></label>
+                <button type="submit">POST (evicts, then moderates asynchronously)</button>
+            </form>
+            <p class="hint">A text with <code>http://</code> or the word <code>spam</code> is rejected by the moderation and disappears from the list.</p>
+            <div class="panel-head"><h3>The cache from outside</h3>
+                <button type="button" id="cache-btn" class="btn-small">GET /api/lab13/cache</button></div>
+            <pre id="cache-out" class="result"></pre>
+        </section>
+
+        <section class="panel">
+            <div class="panel-head"><h2><span class="card-kicker">Task 2</span>@Async</h2></div>
+            <form id="moderate-form" class="wb-form">
+                <label>Review id <input type="number" id="review-id" value=""></label>
+                <label>Mode
+                    <select id="mode"><option value="async">async (through the proxy)</option>
+                        <option value="self">self (self-invocation: the mistake)</option></select>
+                </label>
+                <button type="submit">POST /api/reviews/{id}/moderate</button>
+            </form>
+            <p class="hint">async answers 202 in a few milliseconds; self takes the whole 2 seconds because the call never
+                reached the proxy. The reviews table below fills the id for you.</p>
+            <div id="moderate-result" class="result" aria-live="polite"></div>
+            <div class="panel-head"><h3>The pool</h3>
+                <button type="button" id="flood-btn" class="btn-small">Submit 55 slow tasks</button>
+                <button type="button" id="executor-btn" class="btn-small">Pool state</button></div>
+            <pre id="executor-out" class="result"></pre>
+        </section>
+    </div>
+
+    <section class="panel">
+        <div class="panel-head"><h2><span class="card-kicker">Task 3</span>@Scheduled</h2>
+            <button type="button" id="scheduler-btn" class="btn-small">GET /api/lab13/scheduler</button></div>
+        <pre id="scheduler-out" class="result"></pre>
+        <p class="hint">The cron is <code>0 0 9 * * MON</code> with <code>zone = Asia/Almaty</code>. To see the job run, start the
+            application with <code>--app.reviews.digest-cron="*/10 * * * * *"</code>: the log then shows a line every ten
+            seconds on a <code>sched-</code> thread.</p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><h2>Reviews of the book</h2></div>
+        <div class="table-wrap">
+            <table class="wb-table" id="reviews">
+                <thead><tr><th>#</th><th>Reviewer</th><th>Rating</th><th>Text</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p class="hint" id="last-call"></p>
+    </section>
+</main>
+<script th:src="@{/js/reviews.js}"></script>
+</body>
+</html>

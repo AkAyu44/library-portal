@@ -1,0 +1,17 @@
+### task 2: the moderation check takes 2 seconds (stands in for a call to a moderation service)
+self-invocation (the mistake)  : HTTP 200 in 2.019041s
+@Async through the proxy       : HTTP 202 in 0.008390s
+
+responses:
+{"mode":"self","requestThread":"http-nio-8080-exec-4","ranOn":"http-nio-8080-exec-4","tookMillis":2006,"note":"self-invocation: no proxy, so no @Async — the request waited for the whole check"}
+{"mode":"async","requestThread":"http-nio-8080-exec-6","note":"accepted: the check runs on an async- thread, see the log; the review stays PENDING until it ends"}
+
+### the application log: the request thread (http-nio-...) and the async- thread
+INFO 26888 --- [library-portal] [io-8080-exec-10] k.i.library.reviews.ModerationService    : moderating review 1 on http-nio-8080-exec-10
+INFO 26888 --- [library-portal] [io-8080-exec-10] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2004 ms on http-nio-8080-exec-10
+INFO 26888 --- [library-portal] [        async-3] k.i.library.reviews.ModerationService    : moderating review 1 on async-3
+INFO 26888 --- [library-portal] [nio-8080-exec-4] k.i.library.reviews.ModerationService    : moderating review 1 on http-nio-8080-exec-4
+INFO 26888 --- [library-portal] [        async-3] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2006 ms on async-3
+INFO 26888 --- [library-portal] [nio-8080-exec-4] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2006 ms on http-nio-8080-exec-4
+INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : moderating review 1 on async-4
+INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2006 ms on async-4

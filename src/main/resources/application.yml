@@ -27,6 +27,24 @@ spring:
     web:
       pageable:
         max-page-size: 50        # ?size=100000 cannot ask for the whole table
+  # Lab 13, task 1 (variant 7: ReviewService.forBook, Caffeine): one cache, bounded in size and in time;
+  # recordStats feeds hit/miss counts to /api/lab13/cache
+  cache:
+    cache-names: reviews
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m,recordStats
+  task:
+    # Lab 13, task 2: the pool behind @Async. Up to 4 threads run; the next 50 tasks wait in the queue;
+    # only when the queue is full does the pool grow towards 8; beyond that tasks are rejected.
+    execution:
+      thread-name-prefix: async-
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 50
+    # Lab 13, task 3: the thread of @Scheduled jobs is named, so the log shows who ran the job
+    scheduling:
+      thread-name-prefix: sched-
 
 server:
   port: 8080
@@ -57,7 +75,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions,beans
+        include: health,env,configprops,conditions,beans,caches
   endpoint:
     env:
       show-values: always

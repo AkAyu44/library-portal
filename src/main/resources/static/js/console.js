@@ -88,6 +88,17 @@ const LABS = [
         { m: 'GET', path: '/api/lab11/negative-tests', title: 'Task F: negative test cases' },
         { m: 'GET', path: '/api/lab11/audit', title: 'Task F: audit log' },
     ]},
+    { lab: 'Lab 13 · Cache, @Async, @Scheduled', items: [
+        { m: 'GET', path: '/api/lab13/read/{bookId}', params: [p('bookId', '1')], title: 'Task 1: cached read — SQL count, 1 then 0' },
+        { m: 'GET', path: '/api/reviews', params: [q('bookId', '1')], title: 'Task 1: reviews of a book (cached)' },
+        { m: 'POST', path: '/api/reviews', body: '{"bookId":1,"reviewer":"Aigerim","rating":5,"text":"Clear and useful"}', title: 'Task 1+2: add (evicts), moderation runs async' },
+        { m: 'POST', path: '/api/reviews/{id}/moderate', params: [p('id', '1'), q('mode', 'async', ['async', 'self'])], title: 'Task 2: async vs self-invocation' },
+        { m: 'GET', path: '/api/lab13/cache', title: 'Task 1: the cache seen from outside' },
+        { m: 'GET', path: '/api/lab13/executor', title: 'Task 2: the @Async pool' },
+        { m: 'POST', path: '/api/lab13/flood', params: [q('tasks', '55'), q('seconds', '3')], title: 'Defence: 55 slow tasks at once' },
+        { m: 'GET', path: '/api/lab13/scheduler', title: 'Task 3: weekly digest trigger and last run' },
+        { m: 'GET', path: '/actuator/caches', title: 'Task 1: Actuator caches (ADMIN)' },
+    ]},
     { lab: 'Lab 12 · Task API under test', items: [
         { m: 'GET', path: '/api/tasks', params: [q('completed', '', ['', 'true', 'false']), q('page', '0'), q('size', '5'),
             q('sort', 'id', ['id', 'title', 'completed', 'createdAt']), q('direction', 'asc', ['asc', 'desc'])], title: 'Challenge: paged, sorted, filtered list' },

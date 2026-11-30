@@ -1,0 +1,35 @@
+### task 1: the same read twice (book 6). SQL statements are counted by the application
+POST /api/reviews -> {"id":1,"bookId":6,"reviewer":"Aigerim","rating":5,"text":"Clear and useful","status":"PENDING","createdAt":"2026-11-30T23:42:01.7018054"}
+
+read 1 (after the write, the entry was evicted):
+{"bookId":6,"sqlStatements":1,"source":"database","elapsedMicros":4283,"reviews":1,"averageRating":5.0}
+read 2 (same request again):
+{"bookId":6,"sqlStatements":0,"source":"cache (no SQL)","elapsedMicros":729,"reviews":1,"averageRating":5.0}
+PUT /api/reviews/1 (an update evicts):
+{"id":1,"bookId":6,"reviewer":"Aigerim","rating":4,"text":"Clear, useful and short","status":"PENDING","createdAt":"2026-11-30T23:42:01.701805"}
+read 3 (after the update):
+{"bookId":6,"sqlStatements":1,"source":"database","elapsedMicros":4161,"reviews":1,"averageRating":4.0}
+read 4 (again):
+{"bookId":6,"sqlStatements":0,"source":"cache (no SQL)","elapsedMicros":158,"reviews":1,"averageRating":4.0}
+### the SQL lines the application logged between the first read and the last (select ... from reviews)
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+        r1_0.book_id=? 
+        r1_0.id
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+(select statements on the reviews table in that window: 6)

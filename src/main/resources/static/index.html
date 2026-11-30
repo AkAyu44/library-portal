@@ -28,6 +28,12 @@
     <!-- Lab 9: the convenient interfaces; the cards below stay as the direct links to every endpoint -->
     <section class="cards" aria-label="Convenient interfaces">
         <article class="card card-feature">
+            <h2 class="card-title"><span class="card-kicker">Lab 13 · workbench</span>Reviews</h2>
+            <p class="note">Cache, @Async and @Scheduled on the reviews of a book: the SQL count of a read, the thread
+                of a moderation check and the weekly digest, behind buttons.</p>
+            <a class="button" href="reviews">Open the reviews workbench</a>
+        </article>
+        <article class="card card-feature">
             <h2 class="card-title"><span class="card-kicker">Lab 12 · workbench</span>Tasks</h2>
             <p class="note">The task API that the testing lab covers with unit, slice and integration tests:
                 create, complete, delete, page and sort tasks from a page.</p>
@@ -227,6 +233,28 @@
             </ul>
         </article>
 
+        <article class="card card-wide">
+            <div class="card-head">
+                <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <h2 class="card-title"><span class="card-kicker">Lab 13</span>Cache, @Async, @Scheduled: reviews</h2>
+            </div>
+            <ul class="endpoints endpoints-row">
+                <li><a class="endpoint" href="reviews">/reviews</a>
+                    <span class="note">Lab 13 workbench</span></li>
+                <li><a class="endpoint" href="api/reviews?bookId=1">/api/reviews?bookId=</a>
+                    <span class="note">Lab 13: cached read of a book's reviews</span></li>
+                <li><a class="endpoint" href="api/lab13/read/1">/api/lab13/read/{bookId}</a>
+                    <span class="note">Lab 13: the same read with its SQL count</span></li>
+                <li><a class="endpoint" href="api/lab13/cache">/api/lab13/cache</a>
+                    <span class="note">Lab 13: the cache from outside</span></li>
+                <li><a class="endpoint" href="api/lab13/executor">/api/lab13/executor</a>
+                    <span class="note">Lab 13: the @Async pool</span></li>
+                <li><a class="endpoint" href="api/lab13/scheduler">/api/lab13/scheduler</a>
+                    <span class="note">Lab 13: the weekly digest</span></li>
+            </ul>
+        </article>
         <article class="card card-wide">
             <div class="card-head">
                 <span class="card-icon" aria-hidden="true">

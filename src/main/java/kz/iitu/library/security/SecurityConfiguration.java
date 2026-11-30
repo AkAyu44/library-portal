@@ -68,7 +68,7 @@ public class SecurityConfiguration {
                 .requestMatchers("/admin/**", "/actuator/**").hasRole("ADMIN")
                 // the demonstrations of labs 1–10 for any signed-in user
                 // Lab 12: /tasks is the workbench of the task API (/api/tasks is covered by /api/**)
-                .requestMatchers("/api/**", "/transactions/**", "/tasks", "/console.html",
+                .requestMatchers("/api/**", "/transactions/**", "/tasks", "/reviews", "/console.html",
                         "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").hasAnyRole("USER", "ADMIN")
                 // an endpoint nobody wrote a rule for is closed, not open
                 .anyRequest().denyAll())

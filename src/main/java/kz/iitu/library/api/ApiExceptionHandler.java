@@ -4,6 +4,7 @@ import kz.iitu.library.service.AccountNotFoundException;
 import kz.iitu.library.service.BookNotFoundException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import kz.iitu.library.service.DuplicateTitleException;
+import kz.iitu.library.reviews.ReviewNotFoundException;
 import kz.iitu.library.tasks.TaskNotFoundException;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -81,6 +82,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         problem.setType(URI.create(ERRORS + "task-not-found"));
         problem.setTitle("Task not found");
         problem.setProperty("taskId", ex.getId());
+        return problem;
+    }
+
+    /** Lab 13: a review that does not exist. */
+    @ExceptionHandler(ReviewNotFoundException.class)
+    public ProblemDetail handleReviewNotFound(ReviewNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setType(URI.create(ERRORS + "review-not-found"));
+        problem.setTitle("Review not found");
+        problem.setProperty("reviewId", ex.getId());
         return problem;
     }
 

@@ -1,0 +1,18 @@
+# Lab 13, task 4: the measuring profile.  ./mvnw spring-boot:run -Dspring-boot.run.profiles=perf
+# (or: java -jar target/library-portal-1.0.0.jar --spring.profiles.active=perf).
+# It also registers /api/slow and the security rule that opens it (perf/SlowController, perf/PerfSecurity);
+# without this profile neither exists.
+server:
+  tomcat:
+    threads:
+      max: 25                    # variant 7: the deliberately small pool; Little's law ceiling = 25 / 0.3 s ≈ 83 req/s
+app:
+  perf:
+    delay-ms: 300                # variant 7: the delay of the slow endpoint
+spring:
+  jpa:
+    show-sql: false              # the console would otherwise be part of what is measured
+logging:
+  level:
+    root: WARN
+    kz.iitu.library: WARN

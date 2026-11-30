@@ -116,6 +116,15 @@
             <artifactId>spring-boot-starter-security-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Lab 13, variant 7: Spring Cache with Caffeine as the store (versions from the Spring Boot BOM) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.github.ben-manes.caffeine</groupId>
+            <artifactId>caffeine</artifactId>
+        </dependency>
         <!-- Lab 12: Testcontainers (versions come from the Spring Boot BOM) and @ServiceConnection -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

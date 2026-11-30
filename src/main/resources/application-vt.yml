@@ -1,0 +1,6 @@
+# Lab 13, task 4: virtual threads for every request. Used on top of perf:  --spring.profiles.active=perf,vt
+# Tomcat then runs each request on a virtual thread; server.tomcat.threads.max no longer limits concurrency.
+spring:
+  threads:
+    virtual:
+      enabled: true

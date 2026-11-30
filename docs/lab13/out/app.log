@@ -1,0 +1,1615 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-30T23:41:18.835+05:00  INFO 26888 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : Starting LibraryPortalApplication v1.0.0 using Java 25.0.2 with PID 26888 (C:\Users\kuatw\code\library-portal\target\library-portal-1.0.0.jar started by kuatw in C:\Users\kuatw\code\library-portal)
+2026-11-30T23:41:18.841+05:00  INFO 26888 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T23:41:20.756+05:00  INFO 26888 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30T23:41:20.845+05:00  INFO 26888 --- [library-portal] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 77 ms. Found 8 JPA repository interfaces.
+2026-11-30T23:41:22.346+05:00  INFO 26888 --- [library-portal] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-30T23:41:22.366+05:00  INFO 26888 --- [library-portal] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T23:41:22.367+05:00  INFO 26888 --- [library-portal] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-30T23:41:22.412+05:00  INFO 26888 --- [library-portal] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3475 ms
+2026-11-30T23:41:23.091+05:00  INFO 26888 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T23:41:23.327+05:00  INFO 26888 --- [library-portal] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3856d0cb
+2026-11-30T23:41:23.328+05:00  INFO 26888 --- [library-portal] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T23:41:23.357+05:00  INFO 26888 --- [library-portal] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/springlab (PostgreSQL 16.14)
+2026-11-30T23:41:23.482+05:00  INFO 26888 --- [library-portal] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.054s)
+2026-11-30T23:41:23.506+05:00  INFO 26888 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 9
+2026-11-30T23:41:23.511+05:00  INFO 26888 --- [library-portal] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-30T23:41:23.685+05:00  INFO 26888 --- [library-portal] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-30T23:41:23.791+05:00  INFO 26888 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-30T23:41:24.438+05:00  INFO 26888 --- [library-portal] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30T23:41:24.548+05:00  INFO 26888 --- [library-portal] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/springlab]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.14
+	Default catalog/schema: springlab/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-30T23:41:25.876+05:00  INFO 26888 --- [library-portal] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30T23:41:25.934+05:00  INFO 26888 --- [library-portal] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30T23:41:26.085+05:00  INFO 26888 --- [library-portal] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-30T23:41:27.203+05:00  INFO 26888 --- [library-portal] [           main] kz.iitu.library.notify.HtmlNotifier      : HTML notifier initialized
+2026-11-30T23:41:27.447+05:00  INFO 26888 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-30 23:41:27 1. Constructor called
+2026-11-30T23:41:27.448+05:00  INFO 26888 --- [library-portal] [           main] k.iitu.library.lifecycle.LifecycleDemo   : [LIFECYCLE] 2026-11-30 23:41:27 2. @PostConstruct executed
+2026-11-30T23:41:28.441+05:00  INFO 26888 --- [library-portal] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-11-30T23:41:28.733+05:00  INFO 26888 --- [library-portal] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-11-30T23:41:29.634+05:00  INFO 26888 --- [library-portal] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 6 endpoints beneath base path '/actuator'
+2026-11-30T23:41:29.747+05:00  INFO 26888 --- [library-portal] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-30T23:41:29.767+05:00  INFO 26888 --- [library-portal] [           main] k.iitu.library.LibraryPortalApplication  : Started LibraryPortalApplication in 11.591 seconds (process running for 12.297)
+Hibernate: 
+    select
+        count(*) 
+    from
+        author a1_0
+2026-11-30T23:41:29.956+05:00  INFO 26888 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Bean definitions in total: 681
+2026-11-30T23:41:29.956+05:00  INFO 26888 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Notifier implementations: [console, email, html, noop]
+2026-11-30T23:41:29.957+05:00  INFO 26888 --- [library-portal] [           main] kz.iitu.library.config.ContainerReport   : Type of the bookService bean: kz.iitu.library.service.BookService$$SpringCGLIB$$1
+2026-11-30T23:41:29.957+05:00  WARN 26888 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-30T23:41:29.958+05:00  WARN 26888 --- [library-portal] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:41:30.092+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 0 new reviews in the last 7 days, 0 pending (thread sched-1)
+2026-11-30T23:41:30.504+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T23:41:30.504+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T23:41:30.506+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-30T23:41:31.465+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 1, sort: title: ASC]]
+2026-11-30T23:41:31.466+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 1, sort: title: ASC]]
+2026-11-30T23:41:31.467+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.title 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id=?
+2026-11-30T23:41:31.523+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-30T23:41:31.524+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 57 ms
+2026-11-30T23:41:31.525+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 21 containing kz.iitu.library.domain.Book instances
+2026-11-30T23:41:31.525+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:41:40.008+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 0 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:41:50.005+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 0 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:42:00.009+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 0 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+2026-11-30T23:42:01.493+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.AuditAspect       : [AUDIT] start BOOK_LIST [null, null, Page request [number: 0, size 1, sort: title: ASC]]
+2026-11-30T23:42:01.493+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] -> BookService.find(..) args=[null, null, Page request [number: 0, size 1, sort: title: ASC]]
+2026-11-30T23:42:01.493+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] -> BookService.find(..)
+Hibernate: 
+    select
+        b1_0.id,
+        b1_0.archived,
+        a1_0.id,
+        a1_0.country,
+        a1_0.name,
+        b1_0.available,
+        b1_0.created_at,
+        b1_0.genre,
+        b1_0.published_on,
+        b1_0.title,
+        b1_0.version,
+        b1_0.year 
+    from
+        book b1_0 
+    left join
+        author a1_0 
+            on a1_0.id=b1_0.author_id 
+    order by
+        b1_0.title 
+    offset
+        ? rows 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        count(b1_0.id) 
+    from
+        book b1_0
+Hibernate: 
+    select
+        t1_0.book_id,
+        t1_1.id,
+        t1_1.name 
+    from
+        book_tag t1_0 
+    join
+        tag t1_1 
+            on t1_1.id=t1_0.tag_id 
+    where
+        t1_0.book_id=?
+2026-11-30T23:42:01.501+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] k.iitu.library.aspect.CallTracingAspect  : [TRACE] <- BookService.find(..)
+2026-11-30T23:42:01.502+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.TimingAspect      : [TIME] BookService.find(..) - 8 ms
+2026-11-30T23:42:01.502+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.LoggingAspect     : [LOG] <- BookService.find(..) returned=Page 1 of 21 containing kz.iitu.library.domain.Book instances
+2026-11-30T23:42:01.502+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] kz.iitu.library.aspect.AuditAspect       : [AUDIT] BOOK_LIST success
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    insert 
+    into
+        reviews
+        (book_id, created_at, rating, reviewer, status, body) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-11-30T23:42:01.754+05:00  INFO 26888 --- [library-portal] [        async-1] k.i.library.reviews.ModerationService    : moderating review 1 on async-1
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    update
+        reviews 
+    set
+        book_id=?,
+        created_at=?,
+        rating=?,
+        reviewer=?,
+        status=?,
+        body=? 
+    where
+        id=?
+2026-11-30T23:42:03.782+05:00  INFO 26888 --- [library-portal] [        async-1] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2028 ms on async-1
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    update
+        reviews 
+    set
+        book_id=?,
+        created_at=?,
+        rating=?,
+        reviewer=?,
+        status=?,
+        body=? 
+    where
+        id=?
+2026-11-30T23:42:05.119+05:00  INFO 26888 --- [library-portal] [        async-2] k.i.library.reviews.ModerationService    : moderating review 1 on async-2
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    update
+        reviews 
+    set
+        book_id=?,
+        created_at=?,
+        rating=?,
+        reviewer=?,
+        status=?,
+        body=? 
+    where
+        id=?
+2026-11-30T23:42:07.130+05:00  INFO 26888 --- [library-portal] [        async-2] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2011 ms on async-2
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:08.624+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] k.i.library.reviews.ModerationService    : moderating review 1 on http-nio-8080-exec-10
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:42:10.004+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 1 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:10.629+05:00  INFO 26888 --- [library-portal] [io-8080-exec-10] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2004 ms on http-nio-8080-exec-10
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:10.688+05:00  INFO 26888 --- [library-portal] [        async-3] k.i.library.reviews.ModerationService    : moderating review 1 on async-3
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:10.749+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-4] k.i.library.reviews.ModerationService    : moderating review 1 on http-nio-8080-exec-4
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:12.694+05:00  INFO 26888 --- [library-portal] [        async-3] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2006 ms on async-3
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:12.755+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-4] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2006 ms on http-nio-8080-exec-4
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:12.827+05:00  INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : moderating review 1 on async-4
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:42:14.834+05:00  INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : review 1 -> APPROVED after 2006 ms on async-4
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:42:20.006+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 1 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:42:30.005+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 1 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:42:40.004+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 1 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    delete 
+    from
+        reviews 
+    where
+        id=?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:42:50.003+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 0 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:43:00.007+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 0 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    insert 
+    into
+        reviews
+        (book_id, created_at, rating, reviewer, status, body) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-11-30T23:43:09.621+05:00  INFO 26888 --- [library-portal] [        async-5] k.i.library.reviews.ModerationService    : moderating review 2 on async-5
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:43:10.003+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 1 new reviews in the last 7 days, 1 pending (thread sched-1)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    update
+        reviews 
+    set
+        book_id=?,
+        created_at=?,
+        rating=?,
+        reviewer=?,
+        status=?,
+        body=? 
+    where
+        id=?
+2026-11-30T23:43:11.630+05:00  INFO 26888 --- [library-portal] [        async-5] k.i.library.reviews.ModerationService    : review 2 -> APPROVED after 2008 ms on async-5
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:43:12.789+05:00  INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : moderating review 2 on async-4
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:43:12.837+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] k.i.library.reviews.ModerationService    : moderating review 2 on http-nio-8080-exec-6
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:43:14.795+05:00  INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : review 2 -> APPROVED after 2006 ms on async-4
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:43:14.843+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-6] k.i.library.reviews.ModerationService    : review 2 -> APPROVED after 2006 ms on http-nio-8080-exec-6
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:43:20.006+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 1 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:43:30.007+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 1 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    insert 
+    into
+        reviews
+        (book_id, created_at, rating, reviewer, status, body) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:43:40.003+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 2 new reviews in the last 7 days, 1 pending (thread sched-1)
+2026-11-30T23:43:47.880+05:00  INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : moderating review 3 on async-4
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    update
+        reviews 
+    set
+        book_id=?,
+        created_at=?,
+        rating=?,
+        reviewer=?,
+        status=?,
+        body=? 
+    where
+        id=?
+2026-11-30T23:43:49.888+05:00  INFO 26888 --- [library-portal] [        async-4] k.i.library.reviews.ModerationService    : review 3 -> APPROVED after 2007 ms on async-4
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:43:50.004+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 2 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:44:00.006+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 2 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:44:10.005+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 2 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        book b1_0 
+    where
+        b1_0.id=?
+Hibernate: 
+    insert 
+    into
+        reviews
+        (book_id, created_at, rating, reviewer, status, body) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-11-30T23:44:15.834+05:00  INFO 26888 --- [library-portal] [        async-1] k.i.library.reviews.ModerationService    : moderating review 4 on async-1
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    update
+        reviews 
+    set
+        book_id=?,
+        created_at=?,
+        rating=?,
+        reviewer=?,
+        status=?,
+        body=? 
+    where
+        id=?
+2026-11-30T23:44:17.843+05:00  INFO 26888 --- [library-portal] [        async-1] k.i.library.reviews.ModerationService    : review 4 -> APPROVED after 2008 ms on async-1
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:44:18.996+05:00  INFO 26888 --- [library-portal] [        async-2] k.i.library.reviews.ModerationService    : moderating review 2 on async-2
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:44:19.054+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-4] k.i.library.reviews.ModerationService    : moderating review 2 on http-nio-8080-exec-4
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:44:20.004+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:44:21.003+05:00  INFO 26888 --- [library-portal] [        async-2] k.i.library.reviews.ModerationService    : review 2 -> APPROVED after 2006 ms on async-2
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.id=?
+2026-11-30T23:44:21.060+05:00  INFO 26888 --- [library-portal] [nio-8080-exec-4] k.i.library.reviews.ModerationService    : review 2 -> APPROVED after 2005 ms on http-nio-8080-exec-4
+Hibernate: 
+    select
+        r1_0.id,
+        r1_0.book_id,
+        r1_0.created_at,
+        r1_0.rating,
+        r1_0.reviewer,
+        r1_0.status,
+        r1_0.body 
+    from
+        reviews r1_0 
+    where
+        r1_0.book_id=? 
+        and r1_0.status<>? 
+    order by
+        r1_0.id
+Hibernate: 
+    select
+        au1_0.id,
+        au1_0.enabled,
+        au1_0.password_hash,
+        au1_0.username 
+    from
+        app_user au1_0 
+    where
+        au1_0.username=?
+Hibernate: 
+    select
+        r1_0.user_id,
+        r1_0.role 
+    from
+        user_role r1_0 
+    where
+        r1_0.user_id=?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:44:30.006+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:44:40.006+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:44:50.005+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:45:00.007+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:45:10.004+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:45:20.006+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:45:30.003+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:45:40.005+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:45:50.003+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:46:00.005+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:46:10.007+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:46:20.005+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.created_at>?
+Hibernate: 
+    select
+        count(r1_0.id) 
+    from
+        reviews r1_0 
+    where
+        r1_0.status=?
+2026-11-30T23:46:30.004+05:00  INFO 26888 --- [library-portal] [        sched-1] kz.iitu.library.reviews.DigestJob        : weekly digest: 3 new reviews in the last 7 days, 0 pending (thread sched-1)

@@ -1,0 +1,6 @@
+### the cache seen from outside
+GET /api/lab13/cache (hits and misses counted by Caffeine, the key is the book id):
+{"cacheManager":"CaffeineCacheManager","cacheNames":["reviews"],"keys":[6],"estimatedSize":1,"hits":2,"misses":3,"evictions":0,"hitRate":0.4,"valueType":"BookReviews"}
+
+GET /actuator/caches (as admin, Actuator endpoint exposed in application.yml):
+{"cacheManagers":{"cacheManager":{"caches":{"reviews":{"target":"com.github.benmanes.caffeine.cache.BoundedLocalCache$BoundedLocalManualCache"}}}}}
