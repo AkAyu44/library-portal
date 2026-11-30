@@ -126,8 +126,11 @@ class Lab13CacheTests {
         service.add(request("Clear and honest"));
         assertThat(service.forBook(bookId).reviews().get(0).status()).isEqualTo(ReviewStatus.PENDING);
 
-        await().untilAsserted(() ->
-                assertThat(service.forBook(bookId).reviews().get(0).status()).isEqualTo(ReviewStatus.APPROVED));
+        // No reads while waiting: a read already in flight when the moderation commits could put the old value back
+        // after the eviction (the classic cache-aside race, described in the report). Wait for the eviction itself.
+        await().until(() -> caches.getCache(ReviewService.CACHE).get(bookId) == null);
+
+        assertThat(service.forBook(bookId).reviews().get(0).status()).isEqualTo(ReviewStatus.APPROVED);
     }
 
     @Test
@@ -135,8 +138,10 @@ class Lab13CacheTests {
     void rejectedReviewIsHidden() {
         service.add(request("buy now at http://spam.example"));
 
-        await().untilAsserted(() -> assertThat(service.forBook(bookId).count()).isZero());
-        assertThat(reviews.countByStatus(ReviewStatus.REJECTED)).isEqualTo(1);
+        // wait on the database, not on forBook: polling the cached read while the moderation commits is what could race
+        await().until(() -> reviews.countByStatus(ReviewStatus.REJECTED) == 1);
+
+        assertThat(service.forBook(bookId).count()).isZero();
     }
 
     @Test

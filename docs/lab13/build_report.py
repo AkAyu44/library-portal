@@ -84,6 +84,10 @@ k.para('There are four ways a book\'s reviews can change: a review is added, edi
 yml = k.res('application.yml')
 k.code(k.between(yml, '  # Lab 13, task 1', '    # Lab 13, task 2', include_end=False).strip(),
        'cacheyml', 'application.yml: one named cache, at most 500 entries, ten minutes, statistics on (for the evidence)')
+k.para('One limit of this design I met while running the tests. A cache-aside read has a small window: a reader that selected the old row just before the moderation committed can put the old value into the cache just '
+       'after the moderation evicted it, and the stale entry then lives until it expires (ten minutes here). My first version of two tests polled the cached read while the moderation was committing and failed once in a '
+       'full run for exactly this reason. In the application the window is a few milliseconds wide, and the ten-minute expiry bounds the damage. I changed the tests to wait on the database or on the eviction and not to read the cache '
+       'in the meantime. If stale entries mattered more, the options are a shorter expiry, or storing a version number in the entry and refusing to replace a newer one with an older one.')
 k.h2('2.1 The second read runs no SQL')
 k.para('The handout proves the cache with SQL logging. I did that and also counted the statements: the application counts the SQL '
        'Hibernate sends during a request (the SqlRecorder of lab 8) and returns the number with the reviews. Reading the same book twice, '

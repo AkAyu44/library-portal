@@ -73,5 +73,7 @@ C:\Users\kuatw\tools\oha\oha-windows-amd64.exe -n 2000 -c 200 --no-tui http://lo
 
 ## Тесты
 
-`.\mvnw clean test` даёт 180 тестов, из них 1 пропущен (Testcontainers без Docker). Тесты лабы 13: `Lab13CacheTests`, `Lab13AsyncTests`, `Lab13ExecutorTests`,
+`.\mvnw clean test` даёт 180 тестов (с запущенным Docker ни один не пропущен; без Docker пропускается один Testcontainers-тест из лабы 12).
+Известное ограничение кэша (может спросить лектор): чтение, начатое до коммита модерации, может положить старое значение в кэш уже после вытеснения;
+запись живёт до истечения (10 минут). Лечится коротким временем жизни или версией в записи кэша. Тесты лабы 13: `Lab13CacheTests`, `Lab13AsyncTests`, `Lab13ExecutorTests`,
 `Lab13SchedulingTests`, `Lab13ApiTests`. Артефакты: `probe.sh` (кэш, @Async, @Scheduled → `docs/lab13/out/*.txt`), `perf.sh` (замеры), `shots.py`, `evidence.py`, `build_report.py`.
